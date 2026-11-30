@@ -30,30 +30,30 @@
     {
       "type": "output",
       "level": "info",
-      "text": "Seed: 1946149944394360307",
+      "text": "Seed: 4024285939644059867",
       "at": 812
     },
     {
       "type": "input",
       "text": "setblock 0 64 0 stone",
-      "at": 1343
+      "at": 1344
     },
     {
       "type": "output",
       "level": "info",
       "text": "Changed the block at 0, 64, 0",
-      "at": 1483
+      "at": 1484
     },
     {
       "type": "input",
       "text": "fill 0 64 0 2 64 2 glass",
-      "at": 2016
+      "at": 2018
     },
     {
       "type": "output",
       "level": "info",
       "text": "Successfully filled 9 block(s)",
-      "at": 2156
+      "at": 2158
     },
     {
       "type": "input",
@@ -67,11 +67,11 @@
       "at": 2829
     }
   ],
-  "capturedAt": "2026-11-23T15:20:28.845Z",
+  "capturedAt": "2026-11-30T16:08:22.628Z",
   "core": {
     "repo": "chunkwake/core",
     "branch": "ver/26.3",
-    "coreSha": "8f4945b9b761e5ea55465dd875503d7957640f12"
+    "coreSha": "c661c39905544c9f932e22c5a7d9a5527df1277a"
   },
   "binary": {
     "version": "26.3",
