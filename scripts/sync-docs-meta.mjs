@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Collect the last git date for every docs file so pages can show an honest
+ * Collect the last git date for every docs file so pages can show an
  * "updated" label without querying GitHub at runtime.
  */
 import { execFileSync } from 'node:child_process';

@@ -9,7 +9,7 @@ export function LocaleSwitch({ lang }: { lang: string }) {
   const target = pathname.replace(/^\/(ru|en)(?=\/|$)/, `/${other}`) || `/${other}`;
 
   return (
-    <div className="cw-locale" role="group" aria-label="Language">
+    <div className="cw-locale" role="group" aria-label={lang === 'en' ? 'Language' : 'Язык'}>
       <Link
         href={lang === 'ru' ? pathname : target}
         className={lang === 'ru' ? 'is-active' : ''}

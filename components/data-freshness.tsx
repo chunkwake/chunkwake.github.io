@@ -5,13 +5,13 @@ const ui = {
   ru: {
     label: 'Данные из core',
     branch: coreSource.branch,
-    note: 'Матрица, команды и релизы обновляются автоматически.',
+    note: 'Матрица обновляется при сборке сайта.',
     title: 'Снимок ветки core, из которого собран сайт',
   },
   en: {
     label: 'Core data',
     branch: coreSource.branch,
-    note: 'Matrix, commands and releases refresh automatically.',
+    note: 'The matrix refreshes when the site is built.',
     title: 'Snapshot of the core branch this site was built from',
   },
 } as const;

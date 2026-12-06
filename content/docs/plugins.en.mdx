@@ -6,7 +6,7 @@ icon: Puzzle
 
 ## How it works
 
-The server starts a JVM through JNI inside the `chunkwake` process. The official `paper-api.jar` is on the classpath together with our behaviour implementation, `api-impl`. A plugin sees `Bukkit.getServer()`, `JavaPlugin`, events and schedulers exactly as it does on Paper.
+The server starts a JVM through JNI inside the `chunkwake` process. The official `paper-api.jar` is on the classpath together with the behaviour implementation, `api-impl`. A plugin sees `Bukkit.getServer()`, `JavaPlugin`, events and schedulers exactly as it does on Paper.
 
 If an event has no listeners, Rust never sends it to the JVM, so unused events cost almost nothing.
 
@@ -82,23 +82,23 @@ Ordinary plugins are not disabled as they are on Folia. Plugins with `folia-supp
 
 `PersistentDataContainer` (typed NBT as JSON through `custom_data`), `Metadatable`, registries, tags, attributes and plugin channels are available. Vanilla `net.minecraft.*` classes are on the classpath for plugins that need NMS.
 
-> **Compatibility boundary.** Plugins that reach into CraftBukkit, Netty or `ServerLevel` internals may not work in full. Replicating a Java server without a Java server is not possible, and this is not promised.
+> **Compatibility boundary.** Plugins that use CraftBukkit, Netty or `ServerLevel` internals may not work fully. The compatibility table states what was actually verified.
 
 What has already been verified on a live server, with versions and limits, is on the [plugin compatibility page](/en/compatibility).
 
 ## NMS and CraftEngine
 
-Plugins that need vanilla classes get a generated `net.minecraft.*` layer: registries, block states, packets, `CraftWorld`, `CraftPlayer`, registry events. It is not a complete copy of a Java server, only the classes and methods that live plugins actually reached for. The stub generator handles top-level and nested classes, so coverage grows from real failures instead of hand-written guesses.
+Plugins that need vanilla classes get a generated `net.minecraft.*` layer: registries, block states, packets, `CraftWorld`, `CraftPlayer`, registry events. It contains the classes and methods that live plugins needed, not a full copy of a Java server. The stub generator handles top-level and nested classes, so coverage grows from real failures instead of hand-written guesses.
 
-The layer now gets through CraftEngine 26.9.2: the data pack loads 45 recipes and 40 blocks, and `CEProbe`/`CEStateProbe` check state, collision, drops and persistence after restart. ProtocolLib 5.4.0 enables and receives packet events; Skript 2.17.1 and Pl3xMap 26.3 are also in the gate.
+The layer has been checked with CraftEngine 26.9.2: the data pack loads 45 recipes and 40 blocks, and `CEProbe`/`CEStateProbe` check state, collision, drops and persistence after restart. ProtocolLib 5.4.0 enables and receives packet events; Skript 2.17.1 and Pl3xMap 26.3 are also in the gate.
 
 ## Plugin gate
 
-Compatibility is tested on a live gate: jars are put into `plugins/`, the server starts, then a bot runs the plugin commands. The restored run of 2026-11-24 was **100 of 100**, 104 jars including libraries, with no failed/loaderr/skipped/panics.
+Compatibility is tested on a live gate: jars are put into `plugins/`, the server starts, then a bot runs the plugin commands. The gate of 2026-11-24 was **100 of 100**, 104 jars including libraries, with no failed/loaderr/skipped/panics.
 
 The set was rebuilt from available 26.3 plugins and is not byte-identical to the old 83/83. Some plugins are not in it: `QuickShop-Hikari` conflicts with WorldEdit/FAWE, `journeymap` is a client mod, and a few others did not pass this gate. The list and reasons are on the [compatibility page](/en/compatibility).
 
-The gate checks loading, enabling and the absence of runtime errors. It does not prove full parity for arbitrary plugins.
+The gate checks loading, enabling and the absence of runtime errors. It does not prove full compatibility with arbitrary plugins.
 
 Verified versions and exact limits are on the [compatibility page](/en/compatibility) and in the [feature matrix](/en/docs/feature-matrix).
 

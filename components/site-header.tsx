@@ -9,7 +9,7 @@ export function SiteHeader({ lang, copy }: { lang: string; copy: SiteCopy }) {
   return (
     <header className="cw-header">
       <div className="cw-header-inner">
-        <Link href={`/${lang}`} className="cw-brand" aria-label="Chunkwake home">
+        <Link href={`/${lang}`} className="cw-brand" aria-label={lang === 'en' ? 'Chunkwake home' : 'Chunkwake — на главную'}>
           <Logo />
         </Link>
 
@@ -35,9 +35,9 @@ export function SiteHeader({ lang, copy }: { lang: string; copy: SiteCopy }) {
 
         <div className="cw-header-side">
           <SiteSearch lang={lang} label={lang === 'en' ? 'Search' : 'Поиск'} />
-          <span className="cw-stage" title="Early stage">
+          <span className="cw-stage" title={lang === 'en' ? 'Early stage' : 'Ранняя стадия'}>
             <span className="cw-stage-dot" />
-            early
+            {lang === 'en' ? 'early' : 'ранняя'}
           </span>
           <LocaleSwitch lang={lang} />
           <a className="cw-icon-link" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub">

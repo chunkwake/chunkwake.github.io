@@ -15,13 +15,13 @@ A server owner usually has to choose: plugins **or** multithreading. Paper runs 
 Chunkwake tries to remove that choice:
 
 - a Rust engine with no GC pauses;
-- the real `paper-api.jar` and events in Paper order;
+- the official `paper-api.jar` and events in Paper order;
 - Folia schedulers available to every plugin;
 - one binary with game data and the API embedded.
 
 ## Two rules
 
-1. **Compatibility beats speed.** If faster would mean "a plugin sees a different event order", Paper semantics win.
+1. **Compatibility comes before speed.** If faster would mean "a plugin sees a different event order", Paper semantics win.
 2. **Vanilla is the reference.** Behaviour is checked against `server.jar` and Paper bytecode. A difference from vanilla is a bug.
 
 ## Next

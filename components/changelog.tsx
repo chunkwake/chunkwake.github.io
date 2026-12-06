@@ -49,8 +49,8 @@ const categoryLabels: Record<string, Record<Lang, string>> = {
 const ui = {
   ru: {
     eyebrow: 'Журнал',
-    title: 'Что меняется в core',
-    lead: 'Лента коммитов ветки `ver/26.3`: без пересказов и релизных пауз. Свежие правки — сверху; ссылка ведёт на коммит в GitHub.',
+    title: 'Последние коммиты',
+    lead: 'Ветка `ver/26.3`, свежие сверху; ссылка ведёт на коммит в GitHub.',
     count: 'коммитов',
     last: 'последний',
     note: 'Показываются последние 80 коммитов. Заголовки — авторские, поэтому на английской странице они остаются на языке оригинала.',
@@ -59,8 +59,8 @@ const ui = {
   },
   en: {
     eyebrow: 'Log',
-    title: 'What changes in core',
-    lead: 'The commit feed of `ver/26.3`, without rewrites or release pauses. Newest first; each link opens the commit on GitHub.',
+    title: 'Latest commits',
+    lead: 'The `ver/26.3` branch, newest first; each link opens the commit on GitHub.',
     count: 'commits',
     last: 'latest',
     note: 'The last 80 commits are shown. Titles are author-written, so they stay in their original language on this page.',

@@ -9,7 +9,7 @@ export function SiteFooter({ lang, copy }: { lang: string; copy: SiteCopy }) {
     <footer className="cw-footer">
       <div className="cw-footer-inner">
         <div className="cw-footer-brand">
-          <Link href={`/${lang}`} aria-label="Chunkwake home">
+          <Link href={`/${lang}`} aria-label={lang === 'en' ? 'Chunkwake home' : 'Chunkwake — на главную'}>
             <Logo />
           </Link>
           <p>{f.tagline}</p>
@@ -38,7 +38,7 @@ export function SiteFooter({ lang, copy }: { lang: string; copy: SiteCopy }) {
           <Link href={`/${lang}/docs/lab`}>{lang === 'en' ? 'Laboratory' : 'Лаборатория'}</Link>
           <Link href={`/${lang}/docs/architecture`}>{f.links.architecture}</Link>
           <Link href={`/${lang}/compatibility`}>{lang === 'en' ? 'Compatibility' : 'Совместимость'}</Link>
-          <Link href={`/${lang}/changelog`}>{lang === 'en' ? 'Changelog' : 'Журнал'}</Link>
+          <Link href={`/${lang}/changelog`}>{lang === 'en' ? 'Development log' : 'Журнал разработки'}</Link>
           <Link href={`/${lang}/benchmarks`}>{f.links.benchmarks}</Link>
           <Link href={`/${lang}/status`}>{f.links.status}</Link>
           <Link href={`/${lang}/support`}>{f.links.support}</Link>
@@ -50,7 +50,7 @@ export function SiteFooter({ lang, copy }: { lang: string; copy: SiteCopy }) {
             {f.links.license}
           </a>
           <a href={links.contributing} target="_blank" rel="noreferrer">
-            Contributing
+            {lang === 'en' ? 'Contributing' : 'Участие'}
           </a>
         </div>
       </div>

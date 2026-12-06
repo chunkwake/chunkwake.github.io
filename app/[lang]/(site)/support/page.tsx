@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return pageMetadata({
     lang,
     path: '/support',
-    title: copy.support.title,
+    title: lang === 'en' ? 'Support' : 'Поддержка',
     description: copy.support.lead,
   });
 }

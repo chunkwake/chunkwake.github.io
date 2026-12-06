@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return pageMetadata({
     lang,
     path: '/download',
-    title: copy.download.title,
+    title: lang === 'en' ? 'Download' : 'Загрузка',
     description: copy.download.lead,
   });
 }
@@ -26,7 +26,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ lang:
   return (
     <div className="cw-page">
       <header className="cw-page-head">
-        <div className="cw-eyebrow">download</div>
+        <div className="cw-eyebrow">{lang === 'en' ? 'download' : 'загрузка'}</div>
         <h1>{copy.download.title}</h1>
         <p>{copy.download.lead}</p>
         <DataFreshness lang={lang} />

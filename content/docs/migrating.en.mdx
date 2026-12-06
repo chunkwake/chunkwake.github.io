@@ -6,7 +6,7 @@ icon: ArrowRightLeft
 
 Chunkwake runs ordinary Paper and Folia plugins, reads and writes Anvil worlds both ways and uses the same `server.properties`. But this is not a one-file replacement: the core is different, some Paper settings are not imported, and NMS plugins must be checked individually.
 
-> **Copy first.** Do not migrate a live server without a backup and a test clone. Chunkwake is early-stage, and the feature matrix is honest about what is not ready.
+> **Copy first.** Do not migrate a live server without a backup and a test clone. Chunkwake is early-stage, and the feature matrix shows what is not ready.
 
 ## What carries over
 
@@ -21,7 +21,7 @@ Chunkwake runs ordinary Paper and Folia plugins, reads and writes Anvil worlds b
 | Item | What to do |
 |---|---|
 | `config/paper-global.yml`, `config/paper-world-defaults.yml`, `spigot.yml`, `bukkit.yml` | Not read. Move only supported values into `server.properties` and `chunkwake config set` |
-| Plugins reaching into NMS, CraftBukkit, Netty or `ServerLevel` | Test one by one. Vanilla classes are on the classpath, but full compatibility is not promised |
+| Plugins reaching into NMS, CraftBukkit, Netty or `ServerLevel` | Test one by one. Vanilla classes are on the classpath, but full compatibility is not claimed |
 | Legacy/BungeeCord forwarding | Not implemented. Use Velocity with `modern` forwarding |
 | Custom core patches and Paper forks | No equivalent; look for API behaviour or the feature matrix |
 | External plugin databases | Copy them separately; Chunkwake does not touch them |
@@ -38,7 +38,7 @@ Tick the completed items. Progress is stored locally in your browser and is not 
 
 Open the [feature matrix](/en/docs/feature-matrix) and the [verified plugin list](/en/compatibility). "Partial" and "not started" rows show what is not yet ready for a production server.
 
-Pay special attention to:
+Check separately:
 
 - plugins with NMS/CraftBukkit;
 - plugins that assume one global thread;
@@ -143,7 +143,7 @@ chunkwake doctor --dir /srv/chunkwake
 chunkwake --dir /srv/chunkwake
 ```
 
-The first start extracts game data (≈27 MB) and the plugin API (≈37 MB). Later starts are fast.
+The first start extracts game data (≈27 MB) and the plugin API (≈37 MB). Later starts do not extract the archive again.
 
 Check:
 
@@ -218,7 +218,7 @@ On Folia, ordinary plugins are disabled unless they declare `folia-supported`. O
 
 - `GlobalRegionScheduler`, `RegionScheduler`, `AsyncScheduler` and `EntityScheduler` are available to everyone;
 - ordinary plugins keep working;
-- Folia's regional model is not forced on plugins that do not expect it.
+- Folia's regional model is not forced on plugins that do not use it.
 
 Still, code that assumes "one main thread for the whole world" or relies on ordering between regions needs testing.
 

@@ -42,7 +42,7 @@ export function CompatibilitySection({ lang, copy }: { lang: string; copy: SiteC
               <tr key={row.name} className={row.name === 'Chunkwake' ? 'is-current' : undefined}>
                 <td>
                   <span className="cw-table-name">{row.name}</span>
-                  {row.name === 'Chunkwake' ? <span className="cw-table-tag">this</span> : null}
+                  {row.name === 'Chunkwake' ? <span className="cw-table-tag">{lang === 'en' ? 'this' : 'это'}</span> : null}
                 </td>
                 <td>
                   <span className="cw-cell-status">
@@ -254,7 +254,7 @@ export function CtaSection({ lang, copy }: { lang: string; copy: SiteCopy }) {
             </Link>
           </div>
         </div>
-        <CommandLine command={copy.cta.command}  />
+        <CommandLine command={copy.cta.command} lang={lang === 'en' ? 'en' : 'ru'} />
       </div>
     </section>
   );

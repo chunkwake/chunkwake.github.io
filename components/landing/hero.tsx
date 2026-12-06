@@ -7,8 +7,8 @@ export function Hero({ lang, copy }: { lang: string; copy: SiteCopy }) {
   const totals = featureMatrix.totals;
   const badge =
     lang === 'en'
-      ? `Early stage · ${totals.ready} mechanics ready · ${totals.partial} partial`
-      : `Ранняя стадия · ${totals.ready} механик готово · ${totals.partial} частично`;
+      ? `Early stage · ${totals.ready} ready · ${totals.partial} partial`
+      : `Ранняя стадия · готово ${totals.ready} · частично ${totals.partial}`;
 
   return (
     <section className="cw-hero">
@@ -29,7 +29,7 @@ export function Hero({ lang, copy }: { lang: string; copy: SiteCopy }) {
 
           <p className="cw-hero-lead">{copy.hero.lead}</p>
 
-          <CommandLine command={copy.hero.command}  />
+          <CommandLine command={copy.hero.command} lang={lang === 'en' ? 'en' : 'ru'} />
 
           <div className="cw-hero-actions">
             <Link

@@ -12,8 +12,8 @@ import {
 
 const ui = {
   ru: {
-    tested: 'подробно',
-    works: 'работает',
+    tested: 'плагинов',
+    works: 'рабочих',
     partial: 'частично',
     unsupported: 'не работает',
     gateStat: 'гейт',
@@ -25,9 +25,9 @@ const ui = {
     gateEnabled: 'включилось',
     gateFailures: 'Не включились',
     gateExcluded: 'Не входят в стенд',
-    gateVerified: 'Ещё проверено',
+    gateVerified: 'Также проверены',
     noteTitle: 'Граница совместимости',
-    note: 'Плагины, которые заходят во внутренности CraftBukkit, Netty или `ServerLevel`, могут работать не полностью. Полностью повторить Java-сервер без Java-сервера нельзя, и это не обещается: для каждого плагина в таблице указано, что именно проверено.',
+    note: 'Плагины, которые используют внутренности CraftBukkit, Netty или `ServerLevel`, могут работать не полностью. В таблице для каждого плагина указано, что именно проверено.',
     howTitle: 'Как проверяем',
     how: [
       'Собираем релизную сборку и запускаем реальный сервер с `plugins/*.jar`.',
@@ -40,8 +40,8 @@ const ui = {
     about: 'О запуске плагинов',
   },
   en: {
-    tested: 'detailed',
-    works: 'works',
+    tested: 'plugins',
+    works: 'working',
     partial: 'partial',
     unsupported: 'unsupported',
     gateStat: 'gate',
@@ -55,7 +55,7 @@ const ui = {
     gateExcluded: 'Not in the gate',
     gateVerified: 'Also verified',
     noteTitle: 'Compatibility boundary',
-    note: 'Plugins that reach into CraftBukkit, Netty or `ServerLevel` internals may not work fully. Reimplementing a Java server without Java is not possible, and this is not promised: each row states what was actually verified.',
+    note: 'Plugins that use CraftBukkit, Netty or `ServerLevel` internals may not work fully. Each row states what was actually verified.',
     howTitle: 'How we test',
     how: [
       'Build a release binary and start a real server with `plugins/*.jar`.',

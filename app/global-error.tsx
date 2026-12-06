@@ -12,11 +12,11 @@ export default function GlobalError({
       <body className="cw-body">
         <div className="cw-404">
           <span className="cw-404-code">error · critical</span>
-          <h1>Приложение упало</h1>
-          <p>Обновите страницу. Если ошибка повторяется, откройте issue в репозитории.</p>
+          <h1>Сайт не загрузился</h1>
+          <p>Обновите страницу. Если ошибка повторяется, сообщите о ней в репозитории.</p>
           <div className="cw-hero-actions">
             <button type="button" className="cw-btn cw-btn-primary" onClick={reset}>
-              Обновить
+              Перезагрузить
             </button>
             <a className="cw-btn" href="https://github.com/chunkwake/core/issues">
               Issues

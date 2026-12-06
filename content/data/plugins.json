@@ -8,8 +8,8 @@
     "enabled": 100,
     "jars": 104,
     "note": {
-      "ru": "Восстановленный стенд 24.11.2026: 100 из 100 включились, 104 jar'а с библиотеками, без failed/loaderr/skipped/panics. Набор собран заново из доступных плагинов 26.3 и не совпадает побайтно со старым 83/83.",
-      "en": "The restored gate of 2026-11-24: 100 of 100 enabled, 104 jars including libraries, no failed/loaderr/skipped/panics. The set was rebuilt from available 26.3 plugins and is not byte-identical to the old 83/83."
+      "ru": "Гейт 24.11.2026: 100 из 100 включились, 104 jar'а с библиотеками, без failed/loaderr/skipped/panics. Набор собран заново из доступных плагинов 26.3 и не совпадает побайтно со старым 83/83.",
+      "en": "The gate of 2026-11-24: 100 of 100 enabled, 104 jars including libraries, no failed/loaderr/skipped/panics. The set was rebuilt from available 26.3 plugins and is not byte-identical to the old 83/83."
     },
     "failures": [],
     "excluded": [
@@ -345,20 +345,20 @@
       },
       "details": {
         "ru": [
-          "В восстановленном гейте 24.11 ProtocolLib 5.4.0 входит в 100/100; ошибка `network.EnumProtocol` больше не возникает.",
+          "В гейте 24.11 ProtocolLib 5.4.0 входит в 100/100; ошибка `network.EnumProtocol` больше не возникает.",
           "События пакетов работают: `set_equipment` перекодируется после изменения слота плагином; чат и другие пакеты идут через общий слой."
         ],
         "en": [
-          "In the restored gate of 24.11, ProtocolLib 5.4.0 is part of 100/100; the `network.EnumProtocol` error no longer occurs.",
+          "In the gate of 24.11, ProtocolLib 5.4.0 is part of 100/100; the `network.EnumProtocol` error no longer occurs.",
           "Packet events work: `set_equipment` is re-encoded after a plugin changes a slot; chat and other packets go through the shared layer."
         ]
       },
       "limits": {
         "ru": [
-          "Полный packet API не обещается: часть пакетов идёт raw-passthrough, сложные NMS-структуры могут отличаться."
+          "Полный packet API не покрыт: часть пакетов идёт raw-passthrough, сложные NMS-структуры могут отличаться."
         ],
         "en": [
-          "The full packet API is not promised: some packets use raw passthrough and complex NMS structures may differ."
+          "The full packet API is not covered: some packets use raw passthrough and complex NMS structures may differ."
         ]
       }
     },
@@ -413,11 +413,11 @@
       },
       "limits": {
         "ru": [
-          "Полная parity произвольных content packs не доказана: новые моды могут найти новые NMS-стабы.",
+          "Полная совместимость с произвольными content packs не доказана: новые моды могут найти новые NMS-стабы.",
           "Это проверка загрузки и проб, а не всех возможностей CraftEngine."
         ],
         "en": [
-          "Full parity for arbitrary content packs is not proven: new mods may need new NMS stubs.",
+          "Full compatibility with arbitrary content packs is not proven: new mods may need new NMS stubs.",
           "This covers loading and probes, not every CraftEngine feature."
         ]
       }

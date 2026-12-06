@@ -182,7 +182,7 @@ By default it shows groups, not internal phases:
 | Plugins | plugin code in the tick |
 | Service | world clock and other small work |
 
-The exact 18 phases remain under the "Details" switch and in JSON. Time is shown in **ms per tick**, not as a per-second sum. Measurement is one `Instant` read per phase and two per tick, so the profile is always on, not only under `/debug start`.
+The exact 18 phases are available under the "Details" switch and in JSON. Time is shown in **ms per tick**, not as a per-second sum. Measurement is one `Instant` read per phase and two per tick, so the profile is always on, not only under `/debug start`.
 
 What it lacks compared with `spark`: call stacks, specific blocks and chunks. The breakdown answers "where does tick time go", not "which mob is slow". For that, use `/debug start` and the profile file.
 

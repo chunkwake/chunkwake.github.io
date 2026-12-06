@@ -26,22 +26,22 @@ const icons = {
 
 const ui = {
   ru: {
-    eyebrow: 'Бенчмарк',
-    title: 'Один стенд. Два сервера.',
-    lead: 'Не синтетика: одинаковый мир, одинаковые боты и одинаковые сценарии. Переключайте замеры и смотрите, где именно появляется разница.',
+    eyebrow: 'Замеры',
+    title: 'Chunkwake и ваниль на одном стенде.',
+    lead: 'Одинаковый мир, боты и сценарии на обоих серверах. Переключайте замеры и смотрите, где появляется разница.',
     vanilla: 'Ваниль 26.3',
     chunkwake: 'Chunkwake',
     method:
       'Ryzen 9 7945HX, release: лабораторный стенд на 20 ботах (обзор 2, разминка 20 с, замер 45 с) и A/B p99 на 1000 коровах (5 раундов, обзор 8).',
     source: 'Полная методика и сырые данные',
-    replay: 'Проиграть заново',
+    replay: 'Повторить',
     lower: 'Ниже — лучше',
     speed: 'Анимация ускорена, пропорции между замерами сохранены.',
   },
   en: {
-    eyebrow: 'Benchmark',
-    title: 'One bench. Two servers.',
-    lead: 'Not synthetic: the same world, the same bots and the same scenarios. Switch metrics and see where the difference actually shows up.',
+    eyebrow: 'Benchmarks',
+    title: 'Chunkwake and vanilla on one bench.',
+    lead: 'The same world, bots and scenarios on both servers. Switch metrics to see where the difference appears.',
     vanilla: 'Vanilla 26.3',
     chunkwake: 'Chunkwake',
     method:
@@ -86,7 +86,7 @@ export function BenchmarkLab({ lang }: { lang: string }) {
 
   // A single "race" takes 1.4 s for the slower server. The faster bar gets
   // a duration proportional to the measured ratio, with a small floor so it
-  // stays visible. This keeps the animation honest without an 11-second wait.
+  // stays visible. This keeps the animation proportional without an 11-second wait.
   const raceMs = 1400;
   const chunkwakeDuration = Math.max(90, Math.round((metric.chunkwake / metric.vanilla) * raceMs));
 

@@ -10,9 +10,9 @@ const meta = {
     title: 'Совместимость плагинов',
     description:
       'Плагины Paper, проверенные на Chunkwake: BlueMap, LuckPerms, WorldEdit, EssentialsX, Vault, PlaceholderAPI, ViaVersion и Velocity. Версии, результаты и ограничения.',
-    eyebrow: 'compatibility',
+    eyebrow: 'совместимость',
     heading: 'Совместимость плагинов',
-    lead: 'Список плагинов, которые включаются и работают на живом сервере Chunkwake. Версии, дата проверки и известные ограничения — без обещаний «всё поддерживается».',
+    lead: 'Плагины, которые включаются и работают на живом сервере Chunkwake. Версии, дата проверки и известные ограничения.',
   },
   en: {
     title: 'Plugin compatibility',
@@ -20,7 +20,7 @@ const meta = {
       'Paper plugins verified on Chunkwake: BlueMap, LuckPerms, WorldEdit, EssentialsX, Vault, PlaceholderAPI, ViaVersion and Velocity. Versions, results and limits.',
     eyebrow: 'compatibility',
     heading: 'Plugin compatibility',
-    lead: 'Plugins that enable and work on a live Chunkwake server. Versions, test dates and known limits, without a blanket "everything is supported".',
+    lead: 'Plugins that enable and work on a live Chunkwake server. Versions, test dates and known limits.',
   },
 } as const;
 
@@ -46,7 +46,7 @@ export default async function CompatibilityPage({ params }: { params: Promise<{ 
         <div className="cw-eyebrow">{text.eyebrow}</div>
         <h1>{text.heading}</h1>
         <p>{text.lead}</p>
-        <DataFreshness lang={lang} note />
+        <DataFreshness lang={lang} />
       </header>
       <PluginCompatibility lang={lang} />
     </div>

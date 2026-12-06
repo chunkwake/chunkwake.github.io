@@ -17,7 +17,7 @@ const ui = {
   ru: {
     eyebrow: 'Замеры',
     title: 'Что показывает стенд',
-    lead: 'Полная методика, железо, сырые числа и оговорки. Цифры ниже — не обещание для любого сервера, а сравнение одинаковых сценариев на одной машине.',
+    lead: 'Методика, железо, сырые числа и оговорки.',
     statStartup: 'Запуск',
     statJoin: 'Вход 20 ботов, p95',
     statCows: '1000 коров, p99',
@@ -112,7 +112,7 @@ py -3 scripts/analyze_ab_p99.py`,
   en: {
     eyebrow: 'Benchmarks',
     title: 'What the bench shows',
-    lead: 'Full method, hardware, raw numbers and caveats. These figures are not a promise for every server: they compare identical scenarios on one machine.',
+    lead: 'Method, hardware, raw numbers and caveats.',
     statStartup: 'Startup',
     statJoin: '20 bots joining, p95',
     statCows: '1000 cows, p99',

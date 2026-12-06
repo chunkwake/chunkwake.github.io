@@ -34,7 +34,7 @@ export const stageCountsM7 = stageCounts('M7');
 
 export const stateLabels: Record<MilestoneState, Record<Lang, string>> = {
   done: { ru: 'пройдено', en: 'complete' },
-  active: { ru: 'развивается', en: 'active' },
+  active: { ru: 'в работе', en: 'active' },
   current: { ru: 'текущий фокус', en: 'current focus' },
   next: { ru: 'дальше', en: 'next' },
   planned: { ru: 'план', en: 'planned' },
@@ -123,8 +123,8 @@ export const milestones: Milestone[] = [
     state: 'current',
     title: { ru: 'Мир, редстоун и остальная ваниль', en: 'Worldgen, redstone and the rest of vanilla' },
     summary: {
-      ru: 'Итеративно закрываются генерация, структуры, мобы, боссы, жители, рыбалка, достижения и game events. Это текущий фокус.',
-      en: 'Generation, structures, mobs, bosses, villagers, fishing, advancements and game events are being closed iteratively. This is the current focus.',
+      ru: 'Генерация, структуры, мобы, боссы, жители, рыбалка, достижения и game events ещё в работе. Это текущий фокус.',
+      en: 'Generation, structures, mobs, bosses, villagers, fishing, advancements and game events are still in progress. This is the current focus.',
     },
   },
   {
@@ -141,8 +141,8 @@ export const milestones: Milestone[] = [
     state: 'planned',
     title: { ru: 'Публичная альфа', en: 'Public alpha' },
     summary: {
-      ru: 'Публичный релиз после стабилизации и закрытия критичных механик. Даты не обещаются: статус важнее календаря.',
-      en: 'A public release after stabilisation and the remaining critical mechanics. No dates are promised: status beats the calendar.',
+      ru: 'Публичный релиз после стабилизации и оставшихся критичных механик. Сроки не заданы.',
+      en: 'A public release after stabilisation and the remaining critical mechanics. No dates are set.',
     },
   },
   {

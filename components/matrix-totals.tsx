@@ -12,9 +12,8 @@ export function MatrixTotals() {
   if (isEn) {
     return (
       <p>
-        According to the project&apos;s feature matrix: <strong>{totals.ready}</strong> mechanic families
-        ready, <strong>{totals.partial}</strong> partial, <strong>{totals.missing}</strong> not started.
-        The exact line-by-line status is on the{' '}
+        Feature matrix: <strong>{totals.ready}</strong> mechanics ready, <strong>{totals.partial}</strong>{' '}
+        partial, <strong>{totals.missing}</strong> not started. Line-by-line status is on the{' '}
         <Link href="/en/docs/feature-matrix">feature matrix page</Link>.
       </p>
     );
@@ -22,9 +21,9 @@ export function MatrixTotals() {
 
   return (
     <p>
-      По фич-матрице проекта: <strong>{totals.ready}</strong> семейств механик готово,{' '}
-      <strong>{totals.partial}</strong> частично, <strong>{totals.missing}</strong> не начато. Построчные
-      статусы — на <Link href="/ru/docs/feature-matrix">странице фич-матрицы</Link>.
+      В фич-матрице: <strong>{totals.ready}</strong> механик готово, <strong>{totals.partial}</strong>{' '}
+      частично, <strong>{totals.missing}</strong> не начато. Построчные статусы — на{' '}
+      <Link href="/ru/docs/feature-matrix">странице фич-матрицы</Link>.
     </p>
   );
 }

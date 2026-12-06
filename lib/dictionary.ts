@@ -147,8 +147,6 @@ export interface SiteCopy {
     reqRust: string;
     reqJdk: string;
     reqJava: string;
-    osDetected: string;
-    osUnknown: string;
   };
   docs: {
     label: string;
@@ -160,7 +158,7 @@ const ru: SiteCopy = {
   meta: {
     title: 'Chunkwake — сервер Minecraft на Rust',
     description:
-      'Серверное ядро Minecraft 26.3 на Rust: ванильное поведение и плагины Paper/Folia через настоящий paper-api.jar в JVM внутри процесса.',
+      'Серверное ядро Minecraft 26.3 на Rust: ванильное поведение и плагины Paper/Folia через paper-api.jar в JVM внутри процесса.',
   },
   nav: {
     docs: 'Документация',
@@ -175,10 +173,10 @@ const ru: SiteCopy = {
     title: 'Сервер Minecraft на Rust.',
     titleAccent: 'Плагины Paper',
     titleTail: 'работают без переписывания.',
-    lead: 'Движок, сеть, генерация и свет — на Rust, без GC-пауз. Настоящий paper-api.jar живёт в JVM внутри процесса сервера. Всё в одном бинарнике: данные игры и API плагинов уже внутри.',
+    lead: 'Движок, сеть, генерация и свет написаны на Rust; в ядре нет GC-пауз. Официальный paper-api.jar работает в JVM внутри процесса сервера. Данные игры и API плагинов встроены в один бинарник.',
     command: 'chunkwake setup --dir ./server',
     primary: 'Быстрый старт',
-    secondary: 'Скачать сборку',
+    secondary: 'Загрузка',
     platforms: 'Windows x86_64 · Linux x86_64 (musl) · Java 25+ только для плагинов',
   },
   terminal: {
@@ -196,19 +194,19 @@ const ru: SiteCopy = {
   },
   stats: {
     eyebrow: 'Замеры',
-    title: 'Быстрее, потому что нет лишнего.',
+    title: 'Запуск, тик и память на одном стенде.',
     note: 'Ryzen 9 7945HX, release-сборка, сравнение с server.jar 26.3: 20 ботов, разминка 20 с, замер 45 с. Полная методика — в docs/perf.md.',
     items: [
-      { value: '0.6–0.9', unit: 'с', label: 'Запуск сервера', sub: 'у ванили 6.6–11 с' },
+      { value: '0.6–0.9', unit: 'с', label: 'Запуск сервера', sub: 'у ванили 6.6–11.4 с' },
       { value: '20', unit: 'TPS', label: '2500 коров', sub: '3.9–5.6 мс MSPT · у ванили 4.4–8.6 TPS' },
-      { value: '182–236', unit: 'МиБ', label: 'Пик памяти', sub: 'у ванили 845–913 МиБ' },
+      { value: '182–236', unit: 'МиБ', label: 'Пик памяти', sub: 'у ванили 845–929 МиБ' },
       { value: '6.9', unit: 'КБ', label: 'Чанк на диске', sub: 'deflate 6 · у ванили 8.7 КБ' },
     ],
   },
   compat: {
     eyebrow: 'Совместимость',
-    title: 'Обычные плагины Paper на многопоточном ядре.',
-    lead: 'Chunkwake запускает плагины Paper и при этом строит движок вокруг Rust и tokio.',
+    title: 'Плагины Paper на ядре Rust и tokio.',
+    lead: 'Обычные плагины Paper запускаются; совместимость с NMS и CraftBukkit частичная.',
     head: ['Ядро', 'Плагины Paper/Folia', 'Многопоточность'],
     rows: [
       {
@@ -227,12 +225,12 @@ const ru: SiteCopy = {
         threads: { status: 'partial', label: 'По этапам' },
       },
     ],
-    note: 'Граница совместимости — плагины, которые лезут во внутренности NMS и CraftBukkit. Ванильные классы лежат в classpath, часть таких плагинов работает; полностью это не обещается.',
+    note: 'Граница совместимости — плагины, которые используют внутренности NMS и CraftBukkit. Ванильные классы лежат в classpath, часть таких плагинов работает; полной совместимости нет.',
   },
   features: {
     eyebrow: 'Что уже работает',
-    title: 'Мир, механики и плагины уже работают.',
-    lead: 'Генерация мира, редстоун, мобы, инвентарь и плагины уже реализованы. Построчная матрица со статусами — в документации.',
+    title: 'Мир, механики, плагины и эксплуатация.',
+    lead: 'Здесь короткий список; полный статус — в фич-матрице.',
     columns: [
       {
         title: 'Мир',
@@ -260,7 +258,7 @@ const ru: SiteCopy = {
         title: 'Плагины',
         kicker: 'jvm',
         items: [
-          { label: 'Настоящий paper-api.jar', status: 'ready' },
+          { label: 'Официальный paper-api.jar', status: 'ready' },
           { label: 'События в порядке Paper', status: 'ready' },
           { label: 'Планировщики Folia', status: 'ready' },
           { label: 'Maven libraries, loader/bootstrapper', status: 'ready' },
@@ -282,8 +280,8 @@ const ru: SiteCopy = {
   },
   plugins: {
     eyebrow: 'Разработчикам плагинов',
-    title: 'Плагины собираются и работают как на Paper.',
-    lead: 'В classpath лежит официальный paper-api.jar. Реализовано поведение API, поэтому код собирается и работает как на Paper.',
+    title: 'Обычные плагины собираются и работают как на Paper.',
+    lead: 'В classpath лежит официальный paper-api.jar; поведение API реализовано в api-impl.',
     bullets: [
       'Bukkit и Paper события в порядке Paper, с отменой и подменой данных.',
       'GlobalRegionScheduler, RegionScheduler, AsyncScheduler и EntityScheduler для всех плагинов.',
@@ -321,7 +319,7 @@ api-version: "26.3"`,
   architecture: {
     eyebrow: 'Устройство',
     title: 'Ядро на Rust, плагины в JVM.',
-    lead: 'Ядро и мир живут в Rust. Плагины — в настоящей JVM рядом, через JNI-мост. Если на событие нет слушателей, Rust его никуда не отправляет.',
+    lead: 'Тик и мир остаются в Rust. JNI-мост передаёт в JVM только события со слушателями и запросы плагинов.',
     tree: `crates/
 ├── protocol    пакеты 26.3, NBT, текстовые компоненты
 ├── net         соединения, игра, команды, события
@@ -330,7 +328,7 @@ api-version: "26.3"`,
 ├── bridge      JVM через JNI, встроенный API
 ├── server      бинарник: CLI, setup, консоль, бэкапы
 ├── metrics     метрики и дашборд
-└── lab         сравнение с ванилью и бенчмарки
+└── lab         сравнение с ванилью и замеры
 
 java/
 ├── api-impl    Bukkit / Paper / Folia поверх Rust
@@ -359,11 +357,11 @@ java/
       },
       jvm: {
         label: 'JVM · paper-api',
-        tip: 'Настоящая JVM: официальный paper-api.jar и api-impl рядом.',
+        tip: 'JVM с официальным paper-api.jar и api-impl.',
       },
       plugins: {
         label: 'plugins/*.jar',
-        tip: 'Обычные плагины Paper из plugins/. Переписывать ничего не нужно.',
+        tip: 'Обычные плагины Paper из plugins/.',
       },
     },
     hoverHint: 'наведи на узел',
@@ -371,7 +369,7 @@ java/
   roadmap: {
     eyebrow: 'Дальше',
     title: 'Что запланировано.',
-    lead: 'Этих возможностей пока нет в релизе. Описание — в ARCHITECTURE.md.',
+    lead: 'В релиз пока не входят; описание — в ARCHITECTURE.md.',
     items: [
       { tag: 'STM-тик', title: 'Параллельный тик с Paper-семантикой', text: 'Плагины видят один главный поток, а исполняются параллельно.' },
       { tag: 'Islands', title: 'Динамические острова вместо регионов', text: 'Мир делится по нагрузке, а не по фиксированной сетке Folia.' },
@@ -381,14 +379,14 @@ java/
     more: 'Все этапы и текущий фокус',
   },
   cta: {
-    title: 'Попробуй на своём сервере.',
-    lead: 'Сборка релиза появится здесь, как только выйдет первый тег. Пока — из исходников за пару минут.',
+    title: 'Запустите на своём сервере.',
+    lead: 'Публичного релиза пока нет: соберите сервер из исходников.',
     command: 'chunkwake setup --dir ./server',
     docs: 'Открыть документацию',
     download: 'Страница загрузки',
   },
   footer: {
-    tagline: 'Сервер Minecraft Java Edition 26.3 на Rust. Совместим с плагинами Paper и Folia.',
+    tagline: 'Сервер Minecraft Java Edition 26.3 на Rust. Плагины Paper и Folia работают через paper-api.jar.',
     project: 'Проект',
     docs: 'Документация',
     legal: 'Лицензия',
@@ -412,7 +410,7 @@ java/
   support: {
     eyebrow: 'Поддержка',
     title: 'Поддержать проект.',
-    lead: 'Если проект полезен, поддержите его криптовалютой.',
+    lead: 'Переводы в BTC, USDT в сети TON и TRX в сети TRON.',
     network: 'Сеть',
     address: 'Адрес',
     scan: 'QR-код для сканирования',
@@ -421,10 +419,10 @@ java/
     warning: 'Переводите только указанную монету в указанной сети.',
   },
   download: {
-    title: 'Скачать Chunkwake',
+    title: 'Загрузка Chunkwake',
     lead: 'Один бинарник: данные игры и API плагинов встроены. Java нужна только для запуска плагинов.',
     emptyTitle: 'Релизов пока нет',
-    emptyText: 'Первая сборка появится здесь после тега. Пока сервер собирается из исходников одной командой; готовые артефакты CI лежат в Actions, но скачать их можно только с аккаунтом GitHub.',
+    emptyText: 'Первая сборка появится после тега. Пока соберите сервер из исходников; артефакты CI в Actions доступны только с аккаунтом GitHub.',
     windows: 'Windows x86_64',
     linux: 'Linux x86_64',
     source: 'Собрать из исходников',
@@ -440,8 +438,6 @@ java/
     reqRust: 'Rust stable',
     reqJdk: 'JDK 21+ — только для сборки данных игры',
     reqJava: 'Java 25+ — только для запуска плагинов',
-    osDetected: 'ОС определена автоматически',
-    osUnknown: 'Windows x86_64 / Linux x86_64 (musl)',
   },
   docs: {
     label: 'Документация',
@@ -453,7 +449,7 @@ const en: SiteCopy = {
   meta: {
     title: 'Chunkwake — a Minecraft server in Rust',
     description:
-      'A Minecraft 26.3 server core written in Rust: vanilla behaviour and Paper/Folia plugins through a real paper-api.jar in an in-process JVM.',
+      'A Minecraft 26.3 server core written in Rust: vanilla behaviour and Paper/Folia plugins through paper-api.jar in an in-process JVM.',
   },
   nav: {
     docs: 'Documentation',
@@ -468,7 +464,7 @@ const en: SiteCopy = {
     title: 'A Minecraft server in Rust.',
     titleAccent: 'Paper plugins',
     titleTail: 'run without a rewrite.',
-    lead: 'Engine, networking, worldgen and lighting are Rust, with no GC pauses. A real paper-api.jar lives in a JVM inside the server process. One binary: game data and the plugin API are embedded.',
+    lead: 'Engine, networking, world generation and lighting are written in Rust; the core has no GC pauses. The official paper-api.jar runs in a JVM inside the server process. Game data and the plugin API are embedded in one binary.',
     command: 'chunkwake setup --dir ./server',
     primary: 'Quick start',
     secondary: 'Download',
@@ -489,19 +485,19 @@ const en: SiteCopy = {
   },
   stats: {
     eyebrow: 'Benchmarks',
-    title: 'Faster because there is less in the way.',
+    title: 'Startup, tick and memory on one bench.',
     note: 'Ryzen 9 7945HX, release build, compared with server.jar 26.3: 20 bots, 20 s warmup, 45 s measurement. Full method in docs/perf.md.',
     items: [
-      { value: '0.6–0.9', unit: 's', label: 'Server startup', sub: 'vanilla takes 6.6–11 s' },
+      { value: '0.6–0.9', unit: 's', label: 'Server startup', sub: 'vanilla takes 6.6–11.4 s' },
       { value: '20', unit: 'TPS', label: '2500 cows', sub: '3.9–5.6 ms MSPT · vanilla 4.4–8.6 TPS' },
-      { value: '182–236', unit: 'MiB', label: 'Peak memory', sub: 'vanilla 845–913 MiB' },
+      { value: '182–236', unit: 'MiB', label: 'Peak memory', sub: 'vanilla 845–929 MiB' },
       { value: '6.9', unit: 'KB', label: 'Chunk on disk', sub: 'deflate 6 · vanilla 8.7 KB' },
     ],
   },
   compat: {
     eyebrow: 'Compatibility',
-    title: 'Ordinary Paper plugins on a multithreaded core.',
-    lead: 'Chunkwake runs Paper plugins while the engine is built around Rust and tokio.',
+    title: 'Paper plugins on a Rust and tokio core.',
+    lead: 'Ordinary Paper plugins run; compatibility with NMS and CraftBukkit is partial.',
     head: ['Core', 'Paper/Folia plugins', 'Multithreading'],
     rows: [
       {
@@ -520,12 +516,12 @@ const en: SiteCopy = {
         threads: { status: 'partial', label: 'By stages' },
       },
     ],
-    note: 'The compatibility boundary is plugins that reach into NMS and CraftBukkit internals. Vanilla classes are on the classpath and some of those plugins work; this is not promised in full.',
+    note: 'The compatibility boundary is plugins that use NMS and CraftBukkit internals. Vanilla classes are on the classpath and some of those plugins work; full compatibility is not claimed.',
   },
   features: {
     eyebrow: 'What works',
-    title: 'World, mechanics and plugins already work.',
-    lead: 'World generation, redstone, mobs, inventory and plugins are implemented. The line-by-line status matrix is in the docs.',
+    title: 'World, mechanics, plugins and operations.',
+    lead: 'This is a short list; the full status is in the feature matrix.',
     columns: [
       {
         title: 'World',
@@ -553,7 +549,7 @@ const en: SiteCopy = {
         title: 'Plugins',
         kicker: 'jvm',
         items: [
-          { label: 'The real paper-api.jar', status: 'ready' },
+          { label: 'Official paper-api.jar', status: 'ready' },
           { label: 'Events in Paper order', status: 'ready' },
           { label: 'Folia schedulers', status: 'ready' },
           { label: 'Maven libraries, loader/bootstrapper', status: 'ready' },
@@ -575,8 +571,8 @@ const en: SiteCopy = {
   },
   plugins: {
     eyebrow: 'Plugin developers',
-    title: 'Plugins compile and run as they do on Paper.',
-    lead: 'The official paper-api.jar is on the classpath. The API behaviour is implemented, so code compiles and runs as it does on Paper.',
+    title: 'Ordinary plugins compile and run as they do on Paper.',
+    lead: 'The official paper-api.jar is on the classpath; the API behaviour is implemented in api-impl.',
     bullets: [
       'Bukkit and Paper events in Paper order, with cancellation and data replacement.',
       'GlobalRegionScheduler, RegionScheduler, AsyncScheduler and EntityScheduler for every plugin.',
@@ -614,7 +610,7 @@ api-version: "26.3"`,
   architecture: {
     eyebrow: 'Architecture',
     title: 'A Rust core with plugins in the JVM.',
-    lead: 'The core and the world live in Rust. Plugins live in a real JVM next to it through a JNI bridge. If an event has no listeners, Rust never sends it anywhere.',
+    lead: 'The tick and the world stay in Rust. Only events with listeners and plugin requests cross the JNI bridge into the JVM.',
     tree: `crates/
 ├── protocol    packets 26.3, NBT, text components
 ├── net         connections, game, commands, events
@@ -652,11 +648,11 @@ java/
       },
       jvm: {
         label: 'JVM · paper-api',
-        tip: 'A real JVM with the official paper-api.jar and api-impl next to it.',
+        tip: 'A JVM with the official paper-api.jar and api-impl.',
       },
       plugins: {
         label: 'plugins/*.jar',
-        tip: 'Ordinary Paper plugins from plugins/. Nothing needs a rewrite.',
+        tip: 'Ordinary Paper plugins from plugins/.',
       },
     },
     hoverHint: 'hover a node',
@@ -664,7 +660,7 @@ java/
   roadmap: {
     eyebrow: 'Next',
     title: 'What is planned.',
-    lead: 'These features are not in a release yet. The design is described in ARCHITECTURE.md.',
+    lead: 'Not in a release yet; the design is described in ARCHITECTURE.md.',
     items: [
       { tag: 'STM tick', title: 'Parallel ticking with Paper semantics', text: 'Plugins see one main thread while executing in parallel.' },
       { tag: 'Islands', title: 'Dynamic islands instead of regions', text: 'The world is split by load, not by Folia’s fixed grid.' },
@@ -674,14 +670,14 @@ java/
     more: 'All milestones and current focus',
   },
   cta: {
-    title: 'Try it on your server.',
-    lead: 'Release builds will appear here as soon as the first tag ships. For now, build from source in a couple of minutes.',
+    title: 'Run it on your server.',
+    lead: 'There is no public release yet; build the server from source.',
     command: 'chunkwake setup --dir ./server',
     docs: 'Open documentation',
     download: 'Download page',
   },
   footer: {
-    tagline: 'A Minecraft Java Edition 26.3 server in Rust. Compatible with Paper and Folia plugins.',
+    tagline: 'A Minecraft Java Edition 26.3 server in Rust. Paper and Folia plugins run through paper-api.jar.',
     project: 'Project',
     docs: 'Documentation',
     legal: 'License',
@@ -705,7 +701,7 @@ java/
   support: {
     eyebrow: 'Support',
     title: 'Support the project.',
-    lead: 'If the project is useful, support it with crypto.',
+    lead: 'Donations are accepted in BTC, USDT on TON and TRX on TRON.',
     network: 'Network',
     address: 'Address',
     scan: 'QR code to scan',
@@ -717,7 +713,7 @@ java/
     title: 'Download Chunkwake',
     lead: 'One binary: game data and the plugin API are embedded. Java is only needed to run plugins.',
     emptyTitle: 'No releases yet',
-    emptyText: 'The first build will appear here after the first tag. Until then, build the server from source with one command; CI artifacts are published in Actions, but downloading them requires a GitHub account.',
+    emptyText: 'The first build will appear after the first tag. Until then, build the server from source; CI artifacts in Actions require a GitHub account.',
     windows: 'Windows x86_64',
     linux: 'Linux x86_64',
     source: 'Build from source',
@@ -733,8 +729,6 @@ java/
     reqRust: 'Rust stable',
     reqJdk: 'JDK 21+ — only for building game data',
     reqJava: 'Java 25+ — only for running plugins',
-    osDetected: 'OS detected automatically',
-    osUnknown: 'Windows x86_64 / Linux x86_64 (musl)',
   },
   docs: {
     label: 'Documentation',

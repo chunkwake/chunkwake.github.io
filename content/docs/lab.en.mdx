@@ -99,7 +99,7 @@ The first comparative run requires `--accept-vanilla-eula`; the choice is rememb
 
 ## A/B p99
 
-A separate bench answers the "tick tail" question: `scripts/ab_p99.ps1` runs five rounds of three 15-second windows on Chunkwake and Paper, and `scripts/analyze_ab_p99.py` computes p50/p95/p99, TPS from `Server.getCurrentTick()` and paired comparisons.
+The separate bench measures the tick tail: `scripts/ab_p99.ps1` runs five rounds of three 15-second windows on Chunkwake and Paper, and `scripts/analyze_ab_p99.py` computes p50/p95/p99, TPS from `Server.getCurrentTick()` and paired comparisons.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/ab_p99.ps1 -Rounds 5 -SampleMs 15000

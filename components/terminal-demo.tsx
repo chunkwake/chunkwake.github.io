@@ -26,7 +26,7 @@ const ui = {
     recorded: 'Записано',
     transcript: 'Текст сессии',
     badge: 'реальная запись',
-    source: 'бинарник',
+    source: 'сборка',
   },
   en: {
     play: 'Play',
@@ -42,7 +42,7 @@ const ui = {
     recorded: 'Recorded',
     transcript: 'Session text',
     badge: 'real recording',
-    source: 'binary',
+    source: 'build',
   },
 } as const;
 

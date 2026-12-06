@@ -63,14 +63,12 @@ export function DownloadPanel({
   lang: string;
 }) {
   const [os, setOs] = useState<OS>('windows');
-  const [detected, setDetected] = useState(false);
   const text = ui[lang === 'en' ? 'en' : 'ru'];
 
   useEffect(() => {
     const ua = navigator.userAgent.toLowerCase();
     if (ua.includes('linux')) setOs('linux');
     if (ua.includes('windows')) setOs('windows');
-    setDetected(true);
   }, []);
 
   const command = 'cargo build --release -p chunkwake-server';
@@ -236,7 +234,11 @@ export function DownloadPanel({
             $
           </span>
           <code>{command}</code>
-          <CopyButton text={command} label="Copy command" copiedLabel="Copied" />
+          <CopyButton
+            text={command}
+            label={lang === 'en' ? 'Copy command' : 'Скопировать команду'}
+            copiedLabel={lang === 'en' ? 'Copied' : 'Скопировано'}
+          />
         </div>
       </div>
 
@@ -246,7 +248,6 @@ export function DownloadPanel({
           <li>{copy.download.reqRust}</li>
           <li>{copy.download.reqJdk}</li>
           <li>{copy.download.reqJava}</li>
-          <li>{detected ? copy.download.osDetected : copy.download.osUnknown}</li>
         </ul>
       </div>
     </div>

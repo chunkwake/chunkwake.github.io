@@ -1,6 +1,6 @@
 ---
 title: Questions and answers
-description: A short take on readiness, plugins, Java, migration and releases.
+description: Readiness, plugins, Java, migration and releases.
 icon: CircleQuestionMark
 ---
 
@@ -10,7 +10,7 @@ Chunkwake is early-stage. Make a backup and test it on a clone first. The [featu
 
 ## Do ordinary Paper plugins work?
 
-Yes. Chunkwake loads `plugins/*.jar`, reads `plugin.yml` and `paper-plugin.yml`, and provides Paper-ordered events and Folia schedulers. Test plugins that reach into NMS, CraftBukkit or Netty one by one. Plugins need Java 25+. Verified plugins, versions and limits are on the [compatibility page](/en/compatibility). The restored gate is 100 of 100; ProtocolLib and CraftEngine enable.
+Ordinary ones — yes. Chunkwake loads `plugins/*.jar`, reads `plugin.yml` and `paper-plugin.yml`, and provides Paper-ordered events and Folia schedulers. Test plugins that reach into NMS, CraftBukkit or Netty one by one. Plugins need Java 25+. Verified plugins, versions and limits are on the [compatibility page](/en/compatibility). The plugin gate is 100 of 100; ProtocolLib and CraftEngine enable.
 
 ## Does the server itself need Java?
 
@@ -22,11 +22,11 @@ Yes. Anvil worlds, `level.dat`, `server.properties` and plugins carry over. The 
 
 ## How is this different from Folia?
 
-On Folia, ordinary plugins are disabled unless they declare `folia-supported`. On Chunkwake, Folia schedulers are available to every plugin and the regional model is not forced on plugins that do not expect it. Code that assumes one main thread still needs testing.
+On Folia, ordinary plugins are disabled unless they declare `folia-supported`. On Chunkwake, Folia schedulers are available to every plugin and the regional model is not forced on plugins that do not use it. Code that assumes one main thread still needs testing.
 
 ## How much faster is it?
 
-On the project bench, startup takes 0.6–0.9 s versus 6.6–11.4 s for vanilla, and 20 bots joining gives p95 11–26 ms versus 845–860 ms. A/B with 1000 cows: p99 0.786 ms versus 12.949 ms for Paper, 5 of 5 rounds, p=0.031, TPS 20 on both. Numbers depend on the world, plugins and hardware. See the [benchmarks](/en/benchmarks) and [docs/perf.md](https://github.com/chunkwake/core/blob/ver/26.3/docs/perf.md).
+On the project bench, startup takes 0.6–0.9 s versus 6.6–11.4 s for vanilla, and 20 bots joining gives p95 11–26 ms versus 845–860 ms. A/B with 1000 cows: Chunkwake has a lower p99 in 5 of 5 rounds, p=0.031, TPS 20 on both. Numbers depend on the world, plugins and hardware. Exact figures and caveats are on the [benchmarks page](/en/benchmarks) and in [docs/perf.md](https://github.com/chunkwake/core/blob/ver/26.3/docs/perf.md).
 
 ## Where do I get a build?
 
