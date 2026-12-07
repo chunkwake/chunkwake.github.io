@@ -25,25 +25,25 @@
     {
       "type": "input",
       "text": "help",
-      "at": 672
+      "at": 673
     },
     {
       "type": "output",
       "level": "info",
-      "text": "Available commands (90):",
-      "at": 812
+      "text": "Available commands (92):",
+      "at": 813
     },
     {
       "type": "output",
-      "text": "advancement, attribute, ban, ban-ip, banlist, bossbar, clear, clone, damage, data, debug, defaultgamemode, deop, dialog, difficulty, effect, enchant, execute, experience, fill, fillbiome, forceload, gamemode, gamerule, give, help, item, kick, kill, list, locate, loot, me, msg, mspt, op, pardon, pardon-ip, particle, perf, place, playsound, posteffect, publish, random, recipe, reload, return, ride, rotate, save-all, save-off, save-on, say, scoreboard, seed, setblock, setidletimeout, setworldspawn, spawnpoint, spectate, spreadplayers, stop, stopsound, stopwatch, summon, swing, tag, team, teammsg, teleport, tell, tellraw, tick, time, title, tm, top, tp, tps, transfer, trigger, unpublish, version, w, waypoint, weather, whitelist, worldborder, xp",
-      "at": 892
+      "text": "advancement, attribute, ban, ban-ip, banlist, bossbar, clear, clone, damage, data, debug, defaultgamemode, deop, dialog, difficulty, effect, enchant, execute, experience, fill, fillbiome, forceload, function, gamemode, gamerule, give, help, item, kick, kill, list, locate, loot, me, msg, mspt, op, pardon, pardon-ip, particle, perf, place, playsound, posteffect, publish, random, recipe, reload, return, ride, rotate, save-all, save-off, save-on, say, schedule, scoreboard, seed, setblock, setidletimeout, setworldspawn, spawnpoint, spectate, spreadplayers, stop, stopsound, stopwatch, summon, swing, tag, team, teammsg, teleport, tell, tellraw, tick, time, title, tm, top, tp, tps, transfer, trigger, unpublish, version, w, waypoint, weather, whitelist, worldborder, xp",
+      "at": 893
     }
   ],
-  "capturedAt": "2026-11-30T16:08:14.041Z",
+  "capturedAt": "2026-12-07T16:12:53.944Z",
   "core": {
     "repo": "chunkwake/core",
     "branch": "ver/26.3",
-    "coreSha": "c661c39905544c9f932e22c5a7d9a5527df1277a"
+    "coreSha": "d03c76de3f2a8130af778b4cb01fce2badde0c60"
   },
   "binary": {
     "version": "26.3",

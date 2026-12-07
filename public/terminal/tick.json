@@ -19,7 +19,7 @@
     {
       "type": "output",
       "level": "info",
-      "text": "TPS: 20.0 MSPT: 0.0 interval: 50.3 ms",
+      "text": "TPS: 20.0 MSPT: 0.1 interval: 49.2 ms",
       "at": 140
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "type": "output",
-      "text": "MSPT  0.01  p50  0.01  p99  0.05  max  0.05  avg p50 p99 worst",
+      "text": "MSPT  0.05  p50  0.00  p99  1.01  max  1.01  avg p50 p99 worst",
       "at": 1132
     },
     {
@@ -60,12 +60,12 @@
     },
     {
       "type": "output",
-      "text": "░░░░░░░░░░░░░░░░░░░░ system    1%",
+      "text": "█████░░░░░░░░░░░░░░░ system   25%",
       "at": 1292
     },
     {
       "type": "output",
-      "text": "  1   1   1   0",
+      "text": " 61   6  21  13",
       "at": 1372
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "type": "output",
-      "text": "rss 249.7 MiB  host 9%",
+      "text": "rss 250.7 MiB  host 8%",
       "at": 1532
     },
     {
@@ -99,11 +99,11 @@
       "at": 1852
     }
   ],
-  "capturedAt": "2026-11-30T16:08:17.346Z",
+  "capturedAt": "2026-12-07T16:12:57.595Z",
   "core": {
     "repo": "chunkwake/core",
     "branch": "ver/26.3",
-    "coreSha": "c661c39905544c9f932e22c5a7d9a5527df1277a"
+    "coreSha": "d03c76de3f2a8130af778b4cb01fce2badde0c60"
   },
   "binary": {
     "version": "26.3",
