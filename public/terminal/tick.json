@@ -19,91 +19,91 @@
     {
       "type": "output",
       "level": "info",
-      "text": "TPS: 20.0 MSPT: 0.1 interval: 49.2 ms",
+      "text": "TPS: 20.0 MSPT: 0.0 interval: 50.2 ms",
       "at": 140
     },
     {
       "type": "input",
       "text": "top",
-      "at": 672
+      "at": 671
     },
     {
       "type": "output",
       "level": "info",
       "text": "A Chunkwake Server · 26.3 up 00:00:01",
-      "at": 812
+      "at": 811
     },
     {
       "type": "output",
       "text": "",
-      "at": 892
+      "at": 891
     },
     {
       "type": "output",
       "text": "TICK",
-      "at": 972
+      "at": 971
     },
     {
       "type": "output",
       "text": "TPS  20.0 /  20.0 /  20.0 /  20.0  now 1m 5m 15m",
-      "at": 1052
+      "at": 1051
     },
     {
       "type": "output",
-      "text": "MSPT  0.05  p50  0.00  p99  1.01  max  1.01  avg p50 p99 worst",
-      "at": 1132
+      "text": "MSPT  0.01  p50  0.00  p99  0.05  max  0.05  avg p50 p99 worst",
+      "at": 1131
     },
     {
       "type": "output",
       "text": "CPU",
-      "at": 1212
+      "at": 1211
     },
     {
       "type": "output",
       "text": "█████░░░░░░░░░░░░░░░ system   25%",
-      "at": 1292
+      "at": 1291
     },
     {
       "type": "output",
-      "text": " 61   6  21  13",
-      "at": 1372
+      "text": "  1   1   0 100",
+      "at": 1371
     },
     {
       "type": "output",
       "text": "MEMORY",
-      "at": 1452
+      "at": 1451
     },
     {
       "type": "output",
-      "text": "rss 250.7 MiB  host 8%",
-      "at": 1532
+      "text": "rss 243.2 MiB  host 10%",
+      "at": 1531
     },
     {
       "type": "output",
       "text": "WORLD",
-      "at": 1612
+      "at": 1611
     },
     {
       "type": "output",
       "text": "players 0/20  mobs 0  items 0  chunks 0",
-      "at": 1692
+      "at": 1691
     },
     {
       "type": "output",
       "text": "NET",
-      "at": 1772
+      "at": 1771
     },
     {
       "type": "output",
       "text": "ping —",
-      "at": 1852
+      "at": 1851
     }
   ],
-  "capturedAt": "2026-12-07T16:12:57.595Z",
+  "capturedAt": "2026-12-14T21:33:23.077Z",
   "core": {
     "repo": "chunkwake/core",
     "branch": "ver/26.3",
-    "coreSha": "d03c76de3f2a8130af778b4cb01fce2badde0c60"
+    "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
   },
   "binary": {
     "version": "26.3",

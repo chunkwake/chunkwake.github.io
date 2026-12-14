@@ -25,53 +25,53 @@
     {
       "type": "input",
       "text": "seed",
-      "at": 673
+      "at": 672
     },
     {
       "type": "output",
       "level": "info",
-      "text": "Seed: 7954368989851014014",
-      "at": 813
+      "text": "Seed: 3986033715391817324",
+      "at": 812
     },
     {
       "type": "input",
       "text": "setblock 0 64 0 stone",
-      "at": 1345
+      "at": 1343
     },
     {
       "type": "output",
       "level": "info",
       "text": "Changed the block at 0, 64, 0",
-      "at": 1485
+      "at": 1483
     },
     {
       "type": "input",
       "text": "fill 0 64 0 2 64 2 glass",
-      "at": 2020
+      "at": 2016
     },
     {
       "type": "output",
       "level": "info",
       "text": "Successfully filled 9 block(s)",
-      "at": 2160
+      "at": 2156
     },
     {
       "type": "input",
       "text": "save-all",
-      "at": 2691
+      "at": 2687
     },
     {
       "type": "output",
       "level": "info",
       "text": "Saved the game",
-      "at": 2831
+      "at": 2827
     }
   ],
-  "capturedAt": "2026-12-07T16:13:03.227Z",
+  "capturedAt": "2026-12-14T21:33:27.885Z",
   "core": {
     "repo": "chunkwake/core",
     "branch": "ver/26.3",
-    "coreSha": "d03c76de3f2a8130af778b4cb01fce2badde0c60"
+    "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
   },
   "binary": {
     "version": "26.3",

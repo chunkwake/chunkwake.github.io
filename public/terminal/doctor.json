@@ -32,11 +32,11 @@
       "at": 260
     }
   ],
-  "capturedAt": "2026-12-07T16:12:48.904Z",
+  "capturedAt": "2026-12-14T21:33:16.668Z",
   "core": {
     "repo": "chunkwake/core",
     "branch": "ver/26.3",
-    "coreSha": "d03c76de3f2a8130af778b4cb01fce2badde0c60"
+    "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
   },
   "binary": {
     "version": "26.3",
