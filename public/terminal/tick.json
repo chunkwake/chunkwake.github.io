@@ -25,85 +25,85 @@
     {
       "type": "input",
       "text": "top",
-      "at": 671
+      "at": 672
     },
     {
       "type": "output",
       "level": "info",
       "text": "A Chunkwake Server · 26.3 up 00:00:01",
-      "at": 811
+      "at": 812
     },
     {
       "type": "output",
       "text": "",
-      "at": 891
+      "at": 892
     },
     {
       "type": "output",
       "text": "TICK",
-      "at": 971
+      "at": 972
     },
     {
       "type": "output",
       "text": "TPS  20.0 /  20.0 /  20.0 /  20.0  now 1m 5m 15m",
-      "at": 1051
+      "at": 1052
     },
     {
       "type": "output",
-      "text": "MSPT  0.01  p50  0.00  p99  0.05  max  0.05  avg p50 p99 worst",
-      "at": 1131
+      "text": "MSPT  0.01  p50  0.00  p99  0.08  max  0.08  avg p50 p99 worst",
+      "at": 1132
     },
     {
       "type": "output",
       "text": "CPU",
-      "at": 1211
+      "at": 1212
     },
     {
       "type": "output",
-      "text": "█████░░░░░░░░░░░░░░░ system   25%",
-      "at": 1291
+      "text": "░░░░░░░░░░░░░░░░░░░░ system    0%",
+      "at": 1292
     },
     {
       "type": "output",
-      "text": "  1   1   0 100",
-      "at": 1371
+      "text": "  0   0   0   0",
+      "at": 1372
     },
     {
       "type": "output",
       "text": "MEMORY",
-      "at": 1451
+      "at": 1452
     },
     {
       "type": "output",
-      "text": "rss 243.2 MiB  host 10%",
-      "at": 1531
+      "text": "rss 245.4 MiB  host 12%",
+      "at": 1532
     },
     {
       "type": "output",
       "text": "WORLD",
-      "at": 1611
+      "at": 1612
     },
     {
       "type": "output",
       "text": "players 0/20  mobs 0  items 0  chunks 0",
-      "at": 1691
+      "at": 1692
     },
     {
       "type": "output",
       "text": "NET",
-      "at": 1771
+      "at": 1772
     },
     {
       "type": "output",
       "text": "ping —",
-      "at": 1851
+      "at": 1852
     }
   ],
-  "capturedAt": "2026-12-14T21:33:23.077Z",
+  "capturedAt": "2026-12-21T12:19:15.086Z",
   "core": {
     "repo": "chunkwake/core",
     "branch": "ver/26.3",
-    "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
+    "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
   },
   "binary": {
     "version": "26.3",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:33:28.110Z",
+  "generatedAt": "2026-12-21T12:19:19.967Z",
   "demos": [
     {
       "id": "cli-help",
@@ -13,11 +13,11 @@
         "ru": "Все команды установки, диагностики, бэкапов и наблюдения.",
         "en": "Setup, diagnostics, backups and observability in one place."
       },
-      "capturedAt": "2026-12-14T21:33:16.641Z",
+      "capturedAt": "2026-12-21T12:19:08.716Z",
       "core": {
         "repo": "chunkwake/core",
         "branch": "ver/26.3",
-        "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
+        "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
         "version": "26.3",
@@ -36,11 +36,11 @@
         "ru": "Что записано в server.properties и какие значения ждут своей очереди.",
         "en": "What is written to server.properties and which values are reserved."
       },
-      "capturedAt": "2026-12-14T21:33:16.675Z",
+      "capturedAt": "2026-12-21T12:19:08.757Z",
       "core": {
         "repo": "chunkwake/core",
         "branch": "ver/26.3",
-        "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
+        "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
         "version": "26.3",
@@ -59,11 +59,11 @@
         "ru": "Консоль принимает те же команды, что и чат, без слэша.",
         "en": "The console accepts the same commands as chat, without the slash."
       },
-      "capturedAt": "2026-12-14T21:33:20.285Z",
+      "capturedAt": "2026-12-21T12:19:12.277Z",
       "core": {
         "repo": "chunkwake/core",
         "branch": "ver/26.3",
-        "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
+        "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
         "version": "26.3",
@@ -82,11 +82,11 @@
         "ru": "Doctor проверяет порт, встроенные данные и Java для плагинов.",
         "en": "Doctor checks the port, embedded data and Java for plugins."
       },
-      "capturedAt": "2026-12-14T21:33:16.668Z",
+      "capturedAt": "2026-12-21T12:19:08.746Z",
       "core": {
         "repo": "chunkwake/core",
         "branch": "ver/26.3",
-        "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
+        "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
         "version": "26.3",
@@ -105,11 +105,11 @@
         "ru": "Две команды Chunkwake: короткая строка и полный снимок по подсистемам.",
         "en": "Two Chunkwake commands: a short line and a full breakdown by subsystem."
       },
-      "capturedAt": "2026-12-14T21:33:23.077Z",
+      "capturedAt": "2026-12-21T12:19:15.086Z",
       "core": {
         "repo": "chunkwake/core",
         "branch": "ver/26.3",
-        "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
+        "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
         "version": "26.3",
@@ -128,11 +128,11 @@
         "ru": "Ванильные команды на настоящем плоском мире, без подключённого клиента.",
         "en": "Vanilla commands against a real flat world, with no client attached."
       },
-      "capturedAt": "2026-12-14T21:33:27.885Z",
+      "capturedAt": "2026-12-21T12:19:19.954Z",
       "core": {
         "repo": "chunkwake/core",
         "branch": "ver/26.3",
-        "coreSha": "7e4532ad83049089d470c65ebd8d1d40b3df3f8e"
+        "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
         "version": "26.3",
