@@ -3,6 +3,10 @@
  * Pull docs/feature-matrix.md from chunkwake/core and turn it into a small
  * JSON file the site can render without hitting GitHub at runtime.
  *
+ * Only tables whose header row starts with `Фича | Статус` are treated as
+ * feature rows. Prose appendices in the same document (plugin gate logs, A/B
+ * runs, audit tables) are not part of the matrix and must not leak into it.
+ *
  * Usage:
  *   node scripts/sync-feature-matrix.mjs           # always fetch
  *   node scripts/sync-feature-matrix.mjs --cache   # reuse a fresh local copy
@@ -20,9 +24,6 @@ const branch = 'ver/26.3';
 const source = `https://raw.githubusercontent.com/chunkwake/core/${branch}/docs/feature-matrix.md`;
 const outputPath = path.join(root, 'content', 'data', 'feature-matrix.json');
 const cacheMaxAgeMs = 6 * 60 * 60 * 1000;
-
-const args = new Set(process.argv.slice(2));
-const useCache = args.has('--cache');
 
 const statusMap = new Map([
   ['готово', 'ready'],
@@ -83,7 +84,7 @@ function splitRow(line) {
   return cells.map((cell) => cell.trim());
 }
 
-function parse(markdown) {
+export function parseFeatureMatrix(markdown) {
   const lines = markdown.replace(/^\uFEFF/, '').split(/\r?\n/);
   const sections = [];
   const totals = { ready: 0, partial: 0, missing: 0, unknown: 0, total: 0 };
@@ -95,6 +96,7 @@ function parse(markdown) {
       current = {
         id: `section-${sections.length + 1}`,
         title: stripInline(heading[1]),
+        acceptsRows: false,
         counts: { ready: 0, partial: 0, missing: 0, unknown: 0, total: 0 },
         rows: [],
       };
@@ -106,7 +108,15 @@ function parse(markdown) {
 
     const cells = splitRow(line);
     if (cells.length < 3) continue;
-    if (cells[0].toLowerCase() === 'фича') continue;
+
+    // The matrix tables are `Фича | Статус | ...`. Other tables in the
+    // document (plugin gate journals, measurement appendices) have different
+    // headers and must be ignored entirely.
+    if (cells[0].toLowerCase() === 'фича') {
+      current.acceptsRows = cells.some((cell) => cell.toLowerCase() === 'статус');
+      continue;
+    }
+    if (!current.acceptsRows) continue;
     if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;
 
     const [name, rawStatus, third, ...rest] = cells;
@@ -135,12 +145,28 @@ function parse(markdown) {
   const kept = sections.filter((section) => section.rows.length > 0);
   kept.forEach((section, index) => {
     section.id = `section-${index + 1}`;
+    delete section.acceptsRows;
     section.rows.forEach((row, rowIndex) => {
       row.id = `${section.id}-row-${rowIndex + 1}`;
     });
   });
 
   return { sections: kept, totals };
+}
+
+export function validateFeatureMatrix(data) {
+  const { totals, sections } = data;
+  const sum = totals.ready + totals.partial + totals.missing + totals.unknown;
+  if (sum !== totals.total) {
+    throw new Error(`totals mismatch: ${sum} rows counted, total=${totals.total}`);
+  }
+  const sectionRows = sections.reduce((total, section) => total + section.rows.length, 0);
+  if (sectionRows !== totals.total) {
+    throw new Error(`section rows ${sectionRows} do not add up to total ${totals.total}`);
+  }
+  if (sections.some((section) => section.rows.length === 0)) {
+    throw new Error('empty matrix section in parsed data');
+  }
 }
 
 async function readExisting() {
@@ -158,6 +184,8 @@ function isFresh(data) {
 }
 
 async function main() {
+  const args = new Set(process.argv.slice(2));
+  const useCache = args.has('--cache');
   const existing = await readExisting();
 
   if (useCache && isFresh(existing)) {
@@ -189,12 +217,13 @@ async function main() {
     return;
   }
 
-  const { sections, totals } = parse(markdown);
+  const { sections, totals } = parseFeatureMatrix(markdown);
   if (totals.total === 0) {
     console.error('feature-matrix: parsed zero rows; keeping the existing file');
     if (!existing) process.exitCode = 1;
     return;
   }
+  validateFeatureMatrix({ sections, totals });
 
   const data = {
     source,
@@ -209,8 +238,10 @@ async function main() {
   await writeFile(outputPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 
   console.log(
-    `feature-matrix: ${totals.total} rows (${totals.ready} ready, ${totals.partial} partial, ${totals.missing} missing) from ${branch}`,
+    `feature-matrix: ${totals.total} rows (${totals.ready} ready, ${totals.partial} partial, ${totals.missing} missing, ${totals.unknown} unknown) from ${branch}`,
   );
 }
 
-await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}

@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Chunkwake — сервер Minecraft на Rust',
     short_name: 'Chunkwake',
     description:
-      'Серверное ядро Minecraft 26.3 на Rust с плагинами Paper/Folia и встроенными данными игры.',
+      'Серверное ядро Minecraft 26.3 на Rust с плагинами Paper/Folia через paper-api.jar внутри процесса.',
     start_url: '/ru/',
     scope: '/',
     display: 'standalone',
@@ -32,6 +32,38 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable',
+      },
+    ],
+    shortcuts: [
+      {
+        name: 'Документация',
+        short_name: 'Документация',
+        description: 'Быстрый старт, эксплуатация и разработка плагинов',
+        url: '/ru/docs/',
+        icons: [{ src: '/icon-192.png', sizes: '192x192' }],
+      },
+      {
+        name: 'Замеры',
+        short_name: 'Замеры',
+        description: 'A/B p99, лабораторный стенд, память и хранилище',
+        url: '/ru/benchmarks/',
+        icons: [{ src: '/icon-192.png', sizes: '192x192' }],
+      },
+      {
+        name: 'Загрузка',
+        short_name: 'Загрузка',
+        description: 'Релизы и контрольные суммы',
+        url: '/ru/download/',
+        icons: [{ src: '/icon-192.png', sizes: '192x192' }],
+      },
+    ],
+    screenshots: [
+      {
+        src: '/og-ru.png',
+        sizes: '1200x630',
+        type: 'image/png',
+        form_factor: 'wide',
+        label: 'Chunkwake — сервер Minecraft на Rust',
       },
     ],
   };

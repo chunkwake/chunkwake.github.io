@@ -175,8 +175,21 @@ function parseAb(resultsText, docText) {
 
   const dateMatch = docText.match(/(\d{2})\.(\d{2})\.(\d{4})/);
   const date = dateMatch ? `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}` : null;
+  const machine = docText.match(/^-\s*([^\n]*Ryzen[^\n]*?)(?:\n|$)/m)?.[1]?.trim() ?? null;
+  const jdk = docText.match(/^-\s*(JDK\s+\d+[^\n]*?)(?:,\s*Paper|\n|$)/m)?.[1]?.trim() ?? null;
+  const windowMs = Number(
+    docText.replace(/\s+/g, ' ').match(/Окно:\s*([\d\s]+)\s*мс/)?.[1]?.replace(/\s+/g, '') ?? '',
+  );
 
-  return { date, rounds, scenarios, sourceUrl: urls.abResults };
+  return {
+    date,
+    rounds,
+    machine,
+    jdk,
+    ...(windowMs ? { windowMs } : {}),
+    scenarios,
+    sourceUrl: urls.abResults,
+  };
 }
 
 /* ─── Lab table + prose numbers ───────────────────────────────────────────── */
@@ -238,6 +251,10 @@ function parsePerf(perfText) {
 
     const dateMatch = perfText.match(/##\s*Стенд против ванили \((\d{4}-\d{2}-\d{2}),\s*HEAD ([0-9a-f]+)\)/);
     const startupMatch = perfText.match(/Запуск:\s*Chunkwake\s*([\d.,–-]+)\s*с,\s*ваниль\s*([\d.,–-]+)\s*с/);
+    const setting = perfText.match(/Плоский мир,\s*обзор\s*(\d+),\s*(Java [^\n,]+?)\s+с настройками JVM/i);
+    const flags = perfText.match(
+      /--bots\s+(\d+)\s+--warmup\s+(\d+)\s+--duration\s+(\d+)\s+--repetitions\s+(\d+)/,
+    );
 
     if (scenarios.length > 0) {
       out.lab = {
@@ -246,10 +263,31 @@ function parsePerf(perfText) {
         startup: startupMatch
           ? { chunkwake: startupMatch[1], vanilla: startupMatch[2] }
           : null,
+        view: setting?.[1] ?? null,
+        java: setting?.[2]?.trim() ?? null,
+        ...(flags
+          ? {
+              bots: Number(flags[1]),
+              warmup: Number(flags[2]),
+              duration: Number(flags[3]),
+              repetitions: Number(flags[4]),
+            }
+          : {}),
         scenarios,
         sourceUrl: urls.perf,
       };
     }
+  }
+
+  const machine = perfText
+    .replace(/\s+/g, ' ')
+    .match(/Машина\s*—\s*(.+?),\s*(.+?),\s*сборка\s*`([^`]+)`/);
+  if (machine) {
+    out.hardware = {
+      cpu: machine[1].trim(),
+      os: machine[2].trim(),
+      build: machine[3].trim(),
+    };
   }
 
   const compression = findTable(tables, ['уровень deflate', 'данные', 'в секторах']);
@@ -348,6 +386,7 @@ const next = {
   syncedAt: new Date().toISOString(),
   ...(existing?.ab ? { ab: existing.ab } : {}),
   ...(existing?.lab ? { lab: existing.lab } : {}),
+  ...(existing?.hardware ? { hardware: existing.hardware } : {}),
   ...(existing?.compression ? { compression: existing.compression } : {}),
   ...(existing?.storage ? { storage: existing.storage } : {}),
   ...(existing?.cpu ? { cpu: existing.cpu } : {}),
@@ -367,7 +406,7 @@ try {
 try {
   const perf = await fetchText(urls.perf);
   const parsed = parsePerf(perf);
-  for (const key of ['lab', 'compression', 'storage', 'cpu', 'memory']) {
+  for (const key of ['lab', 'hardware', 'compression', 'storage', 'cpu', 'memory']) {
     if (parsed[key]) {
       next[key] = parsed[key];
       results[key] = 'ok';
@@ -376,7 +415,7 @@ try {
     }
   }
 } catch (error) {
-  for (const key of ['lab', 'compression', 'storage', 'cpu', 'memory']) {
+  for (const key of ['lab', 'hardware', 'compression', 'storage', 'cpu', 'memory']) {
     results[key] = `cached (${error.message})`;
   }
 }

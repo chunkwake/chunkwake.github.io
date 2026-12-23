@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DataFreshness } from './data-freshness';
 import { Logo } from './logo';
 import type { SiteCopy } from '@/lib/dictionary';
 import { links } from '@/lib/shared';
@@ -13,6 +14,7 @@ export function SiteFooter({ lang, copy }: { lang: string; copy: SiteCopy }) {
             <Logo />
           </Link>
           <p>{f.tagline}</p>
+          <DataFreshness lang={lang === 'en' ? 'en' : 'ru'} className="cw-footer-freshness" />
           <p className="cw-footer-note">{f.disclaimer}</p>
         </div>
 

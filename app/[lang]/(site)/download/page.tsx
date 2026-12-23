@@ -31,6 +31,9 @@ export default async function DownloadPage({ params }: { params: Promise<{ lang:
         <p>{copy.download.lead}</p>
         <DataFreshness lang={lang} />
       </header>
+      <h2 className="sr-only">
+        {lang === 'en' ? 'Release files and checksums' : 'Файлы релиза и контрольные суммы'}
+      </h2>
       <DownloadPanel copy={copy} release={releaseData.release} lang={lang} />
     </div>
   );

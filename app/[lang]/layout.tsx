@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import { getCopy } from '@/lib/dictionary';
 import { i18n } from '@/lib/i18n';
 import { MetricaRouteTracker } from '@/components/metrica-route-tracker';
+import { OfflineBanner, ServiceWorkerRegister } from '@/components/pwa';
+import { SiteJsonLd } from '@/components/structured-data';
 import { YandexMetrika } from '@/components/yandex-metrika';
 import '../global.css';
 
@@ -97,9 +99,12 @@ export default async function Layout({
       suppressHydrationWarning
     >
       <body className="cw-body">
+        <SiteJsonLd lang={lang === 'en' ? 'en' : 'ru'} />
+        <OfflineBanner lang={lang === 'en' ? 'en' : 'ru'} />
         {children}
         <YandexMetrika />
         <MetricaRouteTracker />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

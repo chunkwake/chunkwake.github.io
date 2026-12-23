@@ -1,14 +1,16 @@
 'use client';
 
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Search, Terminal, X } from 'lucide-react';
 import {
+  commandAnchor,
   commandGroups,
   commandTotal,
   type CommandEntry,
   type CommandGroup,
   type CommandLevel,
 } from '@/lib/commands';
+import { readQueryParams, replaceQueryParams } from '@/lib/url-params';
 
 type Lang = 'ru' | 'en';
 type LevelFilter = 'all' | CommandLevel;
@@ -91,7 +93,44 @@ export function CommandsReference({ lang }: { lang: string }) {
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('all');
   const [level, setLevel] = useState<LevelFilter>('all');
+  const [urlReady, setUrlReady] = useState(false);
   const deferredQuery = useDeferredValue(query.trim().toLocaleLowerCase(locale));
+
+  useEffect(() => {
+    const params = readQueryParams();
+    const nextQuery = params.get('q') ?? '';
+    const nextGroup = params.get('group');
+    const nextLevel = params.get('level');
+    setQuery(nextQuery);
+    if (nextGroup && commandGroups.some((item) => item.id === nextGroup)) setGroup(nextGroup);
+    if (nextLevel === '0' || nextLevel === '2' || nextLevel === '3' || nextLevel === '4') {
+      setLevel(Number(nextLevel) as CommandLevel);
+    }
+    setUrlReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!urlReady) return;
+    replaceQueryParams({
+      q: query.trim() || undefined,
+      group: group === 'all' ? undefined : group,
+      level: level === 'all' ? undefined : String(level),
+    });
+  }, [urlReady, query, group, level]);
+
+  // Deep links from global search (#command-tp) land on a page where the card
+  // may be below the fold. Scroll to it again after hydration.
+  useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (!hash.startsWith('command-')) return;
+    const target = document.getElementById(hash);
+    if (!target) return;
+    const timer = window.setTimeout(() => {
+      target.scrollIntoView({ block: 'center' });
+      target.focus({ preventScroll: true });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const visible = useMemo<CommandGroup[]>(() => {
     return commandGroups
@@ -221,7 +260,12 @@ export function CommandsReference({ lang }: { lang: string }) {
 
               <div className="cw-commands-list">
                 {item.commands.map((command) => (
-                  <article className="cw-command-item" key={`${item.id}-${command.name}`}>
+                  <article
+                    className="cw-command-item"
+                    id={commandAnchor(command.name)}
+                    tabIndex={-1}
+                    key={`${item.id}-${command.name}`}
+                  >
                     <div className="cw-command-item-head">
                       <code>/{command.usage}</code>
                       <div className="cw-command-badges">

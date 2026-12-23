@@ -156,6 +156,7 @@ export async function PluginsSection({ lang, copy }: { lang: string; copy: SiteC
         <div className="cw-code-stack">
           <CodeTabsServer
             badge=".java / .kt"
+            uiLang={lang === 'en' ? 'en' : 'ru'}
             tabs={[
               { id: 'java', label: 'Java', code: copy.plugins.code, lang: 'java', icon: 'java' },
               { id: 'kotlin', label: 'Kotlin', code: copy.plugins.codeKotlin, lang: 'kotlin', icon: 'kotlin' },
@@ -167,6 +168,7 @@ export async function PluginsSection({ lang, copy }: { lang: string; copy: SiteC
             title="plugin.yml"
             badge="yaml"
             className="cw-window-small"
+            uiLang={lang === 'en' ? 'en' : 'ru'}
           />
         </div>
       </div>
@@ -174,7 +176,7 @@ export async function PluginsSection({ lang, copy }: { lang: string; copy: SiteC
   );
 }
 
-export async function ArchitectureSection({ copy }: { copy: SiteCopy }) {
+export async function ArchitectureSection({ lang, copy }: { lang: string; copy: SiteCopy }) {
   return (
     <section className="cw-section cw-architecture" data-reveal>
       <div className="cw-split-head">
@@ -186,7 +188,13 @@ export async function ArchitectureSection({ copy }: { copy: SiteCopy }) {
       </div>
 
       <div className="cw-arch-grid">
-        <CodeBlock code={copy.architecture.tree} lang="text" title="workspace" badge="tree" />
+        <CodeBlock
+          code={copy.architecture.tree}
+          lang="text"
+          title="workspace"
+          badge="tree"
+          uiLang={lang === 'en' ? 'en' : 'ru'}
+        />
 
         <div className="cw-window cw-diagram-window">
           <div className="cw-window-bar">

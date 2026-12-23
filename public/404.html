@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
     <title>404 — Chunkwake</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>
@@ -23,14 +24,33 @@
   <body>
     <main>
       <div class="code">404</div>
-      <h1>Страница не найдена</h1>
-      <p>Возможно, страница переехала или была удалена. Откройте документацию или вернитесь на главную.</p>
+      <h1 id="nf-title">Страница не найдена</h1>
+      <p id="nf-text">Возможно, страница переехала или была удалена. Откройте документацию или вернитесь на главную.</p>
       <div class="actions">
-        <a class="primary" href="/ru/docs/">Документация</a>
-        <a href="/ru/">На главную</a>
-        <a href="/en/">English</a>
+        <a class="primary" id="nf-docs" href="/ru/docs/">Документация</a>
+        <a id="nf-home" href="/ru/">На главную</a>
+        <a id="nf-lang" href="/en/" hreflang="en">English</a>
       </div>
       <div class="mono">chunkwake · minecraft 26.3 · rust</div>
     </main>
+    <script>
+      (function () {
+        var path = location.pathname;
+        if (path !== '/en' && path.indexOf('/en/') !== 0) return;
+        document.documentElement.lang = 'en';
+        document.title = 'Page not found — Chunkwake';
+        document.getElementById('nf-title').textContent = 'Page not found';
+        document.getElementById('nf-text').textContent =
+          'The page may have moved or been removed. Open the documentation or return home.';
+        document.getElementById('nf-docs').textContent = 'Documentation';
+        document.getElementById('nf-docs').href = '/en/docs/';
+        document.getElementById('nf-home').textContent = 'Home';
+        document.getElementById('nf-home').href = '/en/';
+        var lang = document.getElementById('nf-lang');
+        lang.textContent = 'Русский';
+        lang.href = '/ru/';
+        lang.setAttribute('hreflang', 'ru');
+      })();
+    </script>
   </body>
 </html>

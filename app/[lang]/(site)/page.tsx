@@ -1,5 +1,6 @@
 import { Hero } from '@/components/landing/hero';
 import { BenchmarkLab } from '@/components/benchmark-lab';
+import { LatestChanges } from '@/components/landing/latest-changes';
 import { LangNotFound } from '@/components/lang-not-found';
 import {
   ArchitectureSection,
@@ -24,8 +25,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <CompatibilitySection lang={lang} copy={copy} />
       <FeaturesSection lang={lang} copy={copy} />
       <PluginsSection lang={lang} copy={copy} />
-      <ArchitectureSection copy={copy} />
+      <ArchitectureSection lang={lang} copy={copy} />
       <RoadmapSection lang={lang} copy={copy} />
+      <LatestChanges lang={lang} />
       <CtaSection lang={lang} copy={copy} />
     </>
   );

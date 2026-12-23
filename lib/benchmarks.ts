@@ -47,6 +47,9 @@ export type BenchmarksData = {
   ab?: {
     date: string | null;
     rounds: number | null;
+    machine?: string | null;
+    jdk?: string | null;
+    windowMs?: number;
     scenarios: AbScenario[];
     sourceUrl: string;
   };
@@ -54,9 +57,16 @@ export type BenchmarksData = {
     date: string | null;
     head: string | null;
     startup: { chunkwake: string; vanilla: string } | null;
+    view?: string | null;
+    java?: string | null;
+    bots?: number;
+    warmup?: number;
+    duration?: number;
+    repetitions?: number;
     scenarios: LabScenario[];
     sourceUrl: string;
   };
+  hardware?: { cpu: string; os: string; build: string };
   compression?: {
     level: string;
     data: string;

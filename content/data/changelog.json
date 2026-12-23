@@ -1,647 +1,647 @@
 {
   "source": "chunkwake/core",
   "branch": "ver/26.3",
-  "fetchedAt": "2026-11-27T05:52:38.801Z",
+  "fetchedAt": "2026-12-23T08:22:54.661Z",
   "items": [
     {
-      "sha": "86965f1d538f455fd079cf315fcffa066a886154",
-      "shortSha": "86965f1d",
-      "date": "2026-11-27T05:32:25Z",
-      "category": "core",
-      "title": "bee nests contain natural occupants",
-      "url": "https://github.com/chunkwake/core/commit/86965f1d538f455fd079cf315fcffa066a886154"
-    },
-    {
-      "sha": "012a7b52c397ecd9c4e868a95e2c9bfcdb17797a",
-      "shortSha": "012a7b52",
-      "date": "2026-11-27T05:27:08Z",
-      "category": "core",
-      "title": "tropical fish variants",
-      "url": "https://github.com/chunkwake/core/commit/012a7b52c397ecd9c4e868a95e2c9bfcdb17797a"
-    },
-    {
-      "sha": "76f34a52b656997dea622681601bf35708446a3d",
-      "shortSha": "76f34a52",
-      "date": "2026-11-27T05:18:53Z",
-      "category": "core",
-      "title": "bees return to hives and die after stinging",
-      "url": "https://github.com/chunkwake/core/commit/76f34a52b656997dea622681601bf35708446a3d"
-    },
-    {
-      "sha": "77daf245f41f6028fed546ff233fa11e5fac2c6c",
-      "shortSha": "77daf245",
-      "date": "2026-11-27T05:11:40Z",
-      "category": "core",
-      "title": "bee pollination and crop growth",
-      "url": "https://github.com/chunkwake/core/commit/77daf245f41f6028fed546ff233fa11e5fac2c6c"
-    },
-    {
-      "sha": "c354974ec26ad7fb91e26ec3b8f2e67247494834",
-      "shortSha": "c354974e",
-      "date": "2026-11-27T05:02:38Z",
-      "category": "core",
-      "title": "fix bat metadata and sprint-aware dolphin grace",
-      "url": "https://github.com/chunkwake/core/commit/c354974ec26ad7fb91e26ec3b8f2e67247494834"
-    },
-    {
-      "sha": "c1a9dad260be3f92d4fef87ba8876f8cd023d999",
-      "shortSha": "c1a9dad2",
-      "date": "2026-11-27T04:51:51Z",
-      "category": "core",
-      "title": "dolphin grace for swimming players",
-      "url": "https://github.com/chunkwake/core/commit/c1a9dad260be3f92d4fef87ba8876f8cd023d999"
-    },
-    {
-      "sha": "de8b494674ee30716c18a0d6fee7cbcb19c0796e",
-      "shortSha": "de8b4946",
-      "date": "2026-11-27T04:40:52Z",
-      "category": "core",
-      "title": "pufferfish puff state and poison sting",
-      "url": "https://github.com/chunkwake/core/commit/de8b494674ee30716c18a0d6fee7cbcb19c0796e"
-    },
-    {
-      "sha": "6f45e8894253defd8b8ffcaad918d807a08a0dd8",
-      "shortSha": "6f45e889",
-      "date": "2026-11-27T04:29:08Z",
-      "category": "core",
-      "title": "axolotl species, amphibious navigation and spawn rules",
-      "url": "https://github.com/chunkwake/core/commit/6f45e8894253defd8b8ffcaad918d807a08a0dd8"
-    },
-    {
-      "sha": "be76a6b1fe956992e54f8001257da100a3001522",
-      "shortSha": "be76a6b1",
-      "date": "2026-11-27T04:23:39Z",
-      "category": "core",
-      "title": "pufferfish species and water navigation",
-      "url": "https://github.com/chunkwake/core/commit/be76a6b1fe956992e54f8001257da100a3001522"
-    },
-    {
-      "sha": "c889b91a90c03ba7531d44951f2d7f9e24e979bc",
-      "shortSha": "c889b91a",
-      "date": "2026-11-27T04:19:05Z",
-      "category": "core",
-      "title": "tropical fish species and water navigation",
-      "url": "https://github.com/chunkwake/core/commit/c889b91a90c03ba7531d44951f2d7f9e24e979bc"
-    },
-    {
-      "sha": "56c475589e2a84e2149d9777d1383922c4ab65d5",
-      "shortSha": "56c47558",
-      "date": "2026-11-27T04:14:20Z",
-      "category": "core",
-      "title": "dolphin species and breaching water navigation",
-      "url": "https://github.com/chunkwake/core/commit/56c475589e2a84e2149d9777d1383922c4ab65d5"
-    },
-    {
-      "sha": "353c5adaad7a7b434b7af0d2c89f58bec6379842",
-      "shortSha": "353c5ada",
-      "date": "2026-11-27T04:07:22Z",
-      "category": "core",
-      "title": "squid species and water navigation",
-      "url": "https://github.com/chunkwake/core/commit/353c5adaad7a7b434b7af0d2c89f58bec6379842"
-    },
-    {
-      "sha": "4da07bdfee49deb1b0ce1fc25ece95291e799a3c",
-      "shortSha": "4da07bdf",
-      "date": "2026-11-26T17:42:25Z",
-      "category": "core",
-      "title": "initialize banner patterns before base color round-trip",
-      "url": "https://github.com/chunkwake/core/commit/4da07bdfee49deb1b0ce1fc25ece95291e799a3c"
-    },
-    {
-      "sha": "9a2d54d20a317e9ddd7a1e4a8653e2afef46a7a7",
-      "shortSha": "9a2d54d2",
-      "date": "2026-11-26T17:42:13Z",
-      "category": "core",
-      "title": "send view distance radius to client",
-      "url": "https://github.com/chunkwake/core/commit/9a2d54d20a317e9ddd7a1e4a8653e2afef46a7a7"
-    },
-    {
-      "sha": "62b842b2c2496680acf46844e3fd6b6e11bc8447",
-      "shortSha": "62b842b2",
-      "date": "2026-11-26T17:42:01Z",
-      "category": "core",
-      "title": "bees, anger and hive release",
-      "url": "https://github.com/chunkwake/core/commit/62b842b2c2496680acf46844e3fd6b6e11bc8447"
-    },
-    {
-      "sha": "d3ebfe48cff23028a8c4fb2e82bc9befdb1a0529",
-      "shortSha": "d3ebfe48",
-      "date": "2026-11-26T16:58:55Z",
-      "category": "core",
-      "title": "recompute paths when blocks change",
-      "url": "https://github.com/chunkwake/core/commit/d3ebfe48cff23028a8c4fb2e82bc9befdb1a0529"
-    },
-    {
-      "sha": "0c398ed833c258c44805df31d27d4922435e95e0",
-      "shortSha": "0c398ed8",
-      "date": "2026-11-26T16:48:12Z",
-      "category": "core",
-      "title": "amphibious path navigation for drowned",
-      "url": "https://github.com/chunkwake/core/commit/0c398ed833c258c44805df31d27d4922435e95e0"
-    },
-    {
-      "sha": "8456c13105ff5329ce2cf717ac64f55043a71d8b",
-      "shortSha": "8456c131",
-      "date": "2026-11-26T16:25:56Z",
-      "category": "core",
-      "title": "flying path navigation for bat and phantom",
-      "url": "https://github.com/chunkwake/core/commit/8456c13105ff5329ce2cf717ac64f55043a71d8b"
-    },
-    {
-      "sha": "1076e225c9d62bc9865be3698eabecaa56baba8c",
-      "shortSha": "1076e225",
-      "date": "2026-11-26T16:04:38Z",
-      "category": "core",
-      "title": "water-bound path navigation for fish",
-      "url": "https://github.com/chunkwake/core/commit/1076e225c9d62bc9865be3698eabecaa56baba8c"
-    },
-    {
-      "sha": "bcb11106d5bb47a8610091bc2d4163b59803d6dd",
-      "shortSha": "bcb11106",
-      "date": "2026-11-26T15:28:36Z",
-      "category": "core",
-      "title": "bad respawn point damage cause",
-      "url": "https://github.com/chunkwake/core/commit/bcb11106d5bb47a8610091bc2d4163b59803d6dd"
-    },
-    {
-      "sha": "783e50e391d6e76d9aa3ae47a8b5d8a4719e7a04",
-      "shortSha": "783e50e3",
-      "date": "2026-11-26T15:12:36Z",
-      "category": "core",
-      "title": "apply entity_data component",
-      "url": "https://github.com/chunkwake/core/commit/783e50e391d6e76d9aa3ae47a8b5d8a4719e7a04"
-    },
-    {
-      "sha": "ed7bb9754a9b1c8c610702779efc0d3004007461",
-      "shortSha": "ed7bb975",
-      "date": "2026-11-26T14:45:47Z",
-      "category": "core",
-      "title": "salmon and glow squid water categories",
-      "url": "https://github.com/chunkwake/core/commit/ed7bb9754a9b1c8c610702779efc0d3004007461"
-    },
-    {
-      "sha": "2e0c9048a42eba628a2bfc1104e4c2c29968329d",
-      "shortSha": "2e0c9048",
-      "date": "2026-11-26T14:33:46Z",
-      "category": "core",
-      "title": "ambient and water creature categories",
-      "url": "https://github.com/chunkwake/core/commit/2e0c9048a42eba628a2bfc1104e4c2c29968329d"
-    },
-    {
-      "sha": "af42cafcfdf117f401d05cd5719d96d59a8d9495",
-      "shortSha": "af42cafc",
-      "date": "2026-11-26T14:11:58Z",
-      "category": "core",
-      "title": "local per-player caps and biome spawn costs",
-      "url": "https://github.com/chunkwake/core/commit/af42cafcfdf117f401d05cd5719d96d59a8d9495"
-    },
-    {
-      "sha": "f74a737b36a3e60d3771cf58cc942ffd8488bd57",
-      "shortSha": "f74a737b",
-      "date": "2026-11-26T13:51:11Z",
-      "category": "core",
-      "title": "sync component over network",
-      "url": "https://github.com/chunkwake/core/commit/f74a737b36a3e60d3771cf58cc942ffd8488bd57"
-    },
-    {
-      "sha": "3c297ab4ca606858a118ccc5fc0a954552888d25",
-      "shortSha": "3c297ab4",
-      "date": "2026-11-26T13:38:59Z",
-      "category": "core",
-      "title": "place items with stored NBT",
-      "url": "https://github.com/chunkwake/core/commit/3c297ab4ca606858a118ccc5fc0a954552888d25"
-    },
-    {
-      "sha": "5b7a104433367c3c5acc3f62174bfad6598d254a",
-      "shortSha": "5b7a1044",
-      "date": "2026-11-26T13:20:25Z",
-      "category": "core",
-      "title": "support lock and container_loot components",
-      "url": "https://github.com/chunkwake/core/commit/5b7a104433367c3c5acc3f62174bfad6598d254a"
-    },
-    {
-      "sha": "75da08e08a4ed09310d3ee87abe8ae3e57071d50",
-      "shortSha": "75da08e0",
-      "date": "2026-11-26T12:59:25Z",
-      "category": "core",
-      "title": "keep rarity through block entity",
-      "url": "https://github.com/chunkwake/core/commit/75da08e08a4ed09310d3ee87abe8ae3e57071d50"
-    },
-    {
-      "sha": "11e655766415d8481fac0bb3370706c4b09f99c0",
-      "shortSha": "11e65576",
-      "date": "2026-11-26T12:55:39Z",
-      "category": "core",
-      "title": "group-wide zombie baby roll",
-      "url": "https://github.com/chunkwake/core/commit/11e655766415d8481fac0bb3370706c4b09f99c0"
-    },
-    {
-      "sha": "98a3bfd616d77203a02c371cba21eb19d408106a",
-      "shortSha": "98a3bfd6",
-      "date": "2026-11-26T12:51:29Z",
+      "sha": "92bc7db2ca32acc2bc0c92d210cef9906c57cb9e",
+      "shortSha": "92bc7db2",
+      "date": "2026-12-22T09:22:08Z",
       "category": "docs",
-      "title": "play_record stat is already implemented",
-      "url": "https://github.com/chunkwake/core/commit/98a3bfd616d77203a02c371cba21eb19d408106a"
+      "title": "игровые данные блок-сущностей и строка 211",
+      "url": "https://github.com/chunkwake/core/commit/92bc7db2ca32acc2bc0c92d210cef9906c57cb9e"
     },
     {
-      "sha": "a339fb9025002e6dd8e7e8909b0bb12386c800c9",
-      "shortSha": "a339fb90",
-      "date": "2026-11-26T12:50:54Z",
+      "sha": "979c06f1b54491bf45b8e5ffa44568d76804d9f3",
+      "shortSha": "979c06f1",
+      "date": "2026-12-22T09:22:05Z",
       "category": "core",
-      "title": "baby animals and chunk-group age",
-      "url": "https://github.com/chunkwake/core/commit/a339fb9025002e6dd8e7e8909b0bb12386c800c9"
+      "title": "тест сохранения SpawnData и Items блок-сущностей плагина",
+      "url": "https://github.com/chunkwake/core/commit/979c06f1b54491bf45b8e5ffa44568d76804d9f3"
     },
     {
-      "sha": "9461314a7e531f6afb62fa88a6359aea7d104c32",
-      "shortSha": "9461314a",
-      "date": "2026-11-26T12:44:25Z",
+      "sha": "4f6bed21d4005fd7bcdc581016495b6f939797a3",
+      "shortSha": "4f6bed21",
+      "date": "2026-12-22T09:21:59Z",
       "category": "core",
-      "title": "support the rarity component",
-      "url": "https://github.com/chunkwake/core/commit/9461314a7e531f6afb62fa88a6359aea7d104c32"
+      "title": "игровые данные блок-сущностей по умолчанию для генератора",
+      "url": "https://github.com/chunkwake/core/commit/4f6bed21d4005fd7bcdc581016495b6f939797a3"
     },
     {
-      "sha": "c6b0fb007a6ee10880fe12f5d2be3529b8dfad2d",
-      "shortSha": "c6b0fb00",
-      "date": "2026-11-26T12:33:43Z",
+      "sha": "b08029ecf4e5f4ac127c66bd1b375052aadfbeb9",
+      "shortSha": "b08029ec",
+      "date": "2026-12-22T09:21:55Z",
       "category": "core",
-      "title": "exact 6x9x6 damage box",
-      "url": "https://github.com/chunkwake/core/commit/c6b0fb007a6ee10880fe12f5d2be3529b8dfad2d"
+      "title": "SpawnData спавнеров структур и тесты игровых данных",
+      "url": "https://github.com/chunkwake/core/commit/b08029ecf4e5f4ac127c66bd1b375052aadfbeb9"
     },
     {
-      "sha": "0c04ddc88dbb782642116b74362aff6bd1122d6f",
-      "shortSha": "0c04ddc8",
-      "date": "2026-11-26T12:28:40Z",
+      "sha": "8c18b88465794c6fd28c8adcc398efcaf72d11cf",
+      "shortSha": "8c18b884",
+      "date": "2026-12-22T09:05:11Z",
       "category": "core",
-      "title": "exit podium and first-kill egg",
-      "url": "https://github.com/chunkwake/core/commit/0c04ddc88dbb782642116b74362aff6bd1122d6f"
+      "title": "собрать parity_observe и починить doctor без встроенных данных",
+      "url": "https://github.com/chunkwake/core/commit/8c18b88465794c6fd28c8adcc398efcaf72d11cf"
     },
     {
-      "sha": "38d3c22346bf702ed9c30a6b6a76201d4be6d8e7",
-      "shortSha": "38d3c223",
-      "date": "2026-11-26T12:20:16Z",
-      "category": "core",
-      "title": "send rocket item stack for star particles",
-      "url": "https://github.com/chunkwake/core/commit/38d3c22346bf702ed9c30a6b6a76201d4be6d8e7"
+      "sha": "0cd471da35460880628748dc90d351d2175ad4e7",
+      "shortSha": "0cd471da",
+      "date": "2026-12-22T08:25:28Z",
+      "category": "docs",
+      "title": "биомы LimitedRegion и ответ генератора",
+      "url": "https://github.com/chunkwake/core/commit/0cd471da35460880628748dc90d351d2175ad4e7"
     },
     {
-      "sha": "2aa30a85f286c76824840c612b8dec9fcb81f4f4",
-      "shortSha": "2aa30a85",
-      "date": "2026-11-26T12:09:27Z",
+      "sha": "bf7c1b472abbb7c9f0a7a089b6f2068aeeb143a3",
+      "shortSha": "bf7c1b47",
+      "date": "2026-12-22T08:25:27Z",
       "category": "core",
-      "title": "area damage and fireworks death cause",
-      "url": "https://github.com/chunkwake/core/commit/2aa30a85f286c76824840c612b8dec9fcb81f4f4"
+      "title": "setBiome и getBiome сохраняются в ответе генератора",
+      "url": "https://github.com/chunkwake/core/commit/bf7c1b472abbb7c9f0a7a089b6f2068aeeb143a3"
     },
     {
-      "sha": "1a0941006334de7908a96012afdf20adae1508f3",
-      "shortSha": "1a094100",
-      "date": "2026-11-26T11:57:41Z",
+      "sha": "da26f176b1a4c7103fe6cbff788ab294770f702a",
+      "shortSha": "da26f176",
+      "date": "2026-12-22T08:03:18Z",
       "category": "core",
-      "title": "projectiles knock items off",
-      "url": "https://github.com/chunkwake/core/commit/1a0941006334de7908a96012afdf20adae1508f3"
+      "title": "рельеф у построек столбцом, плоское дерево биомов, пояса правил",
+      "url": "https://github.com/chunkwake/core/commit/da26f176b1a4c7103fe6cbff788ab294770f702a"
     },
     {
-      "sha": "5b6354dbd1ff198d0c43905e21fe3a399b217ec2",
-      "shortSha": "5b6354db",
-      "date": "2026-11-26T11:46:44Z",
+      "sha": "d8b84783d3caf1ee3c53f1153be2593a0a467240",
+      "shortSha": "d8b84783",
+      "date": "2026-12-22T07:58:38Z",
       "category": "core",
-      "title": "apply NBT to boats and minecarts",
-      "url": "https://github.com/chunkwake/core/commit/5b6354dbd1ff198d0c43905e21fe3a399b217ec2"
+      "title": "волна света ищет столбец один раз на клетку",
+      "url": "https://github.com/chunkwake/core/commit/d8b84783d3caf1ee3c53f1153be2593a0a467240"
     },
     {
-      "sha": "c52590865d141d6cba034f8a9a37bd102450c950",
-      "shortSha": "c5259086",
-      "date": "2026-11-26T11:36:45Z",
+      "sha": "e65163f13c4179bb2dc88a87a753b547540b33bd",
+      "shortSha": "e65163f1",
+      "date": "2026-12-22T07:53:36Z",
       "category": "core",
-      "title": "place shulker boxes in front",
-      "url": "https://github.com/chunkwake/core/commit/c52590865d141d6cba034f8a9a37bd102450c950"
+      "title": "урезать правила поверхности по биомам чанка",
+      "url": "https://github.com/chunkwake/core/commit/e65163f13c4179bb2dc88a87a753b547540b33bd"
     },
     {
-      "sha": "63d6d82cd360330ec436a53138931d28cbce83d4",
-      "shortSha": "63d6d82c",
-      "date": "2026-11-26T11:32:22Z",
+      "sha": "edbcfb7aed09e8974f541d6820637353dde97438",
+      "shortSha": "edbcfb7a",
+      "date": "2026-12-22T07:51:00Z",
       "category": "core",
-      "title": "skull and pumpkin rituals before equipment",
-      "url": "https://github.com/chunkwake/core/commit/63d6d82cd360330ec436a53138931d28cbce83d4"
+      "title": "заполнение рельефа без акифера над поверхностью",
+      "url": "https://github.com/chunkwake/core/commit/edbcfb7aed09e8974f541d6820637353dde97438"
     },
     {
-      "sha": "660d7767f4952c13dfb0daa353169abfc9b29f0e",
-      "shortSha": "660d7767",
-      "date": "2026-11-26T11:24:02Z",
+      "sha": "3079d6d40514e9936f16e6b7cbfa49bfe20d8a1a",
+      "shortSha": "3079d6d4",
+      "date": "2026-12-22T07:46:35Z",
       "category": "core",
-      "title": "equip armor onto armor stands",
-      "url": "https://github.com/chunkwake/core/commit/660d7767f4952c13dfb0daa353169abfc9b29f0e"
+      "title": "векторные циклы и пул буферов в функциях плотности",
+      "url": "https://github.com/chunkwake/core/commit/3079d6d40514e9936f16e6b7cbfa49bfe20d8a1a"
     },
     {
-      "sha": "ec60b44c66d4959099da7ecf29ba8bc22c7408d1",
-      "shortSha": "ec60b44c",
-      "date": "2026-11-26T11:19:02Z",
+      "sha": "fae87ebae6ea5d8eb1162b7e88f56f8792e6732c",
+      "shortSha": "fae87eba",
+      "date": "2026-12-22T07:43:43Z",
       "category": "core",
-      "title": "mob bucket water and fish spawn",
-      "url": "https://github.com/chunkwake/core/commit/ec60b44c66d4959099da7ecf29ba8bc22c7408d1"
+      "title": "шум по объёму считает y один раз, floor без libm",
+      "url": "https://github.com/chunkwake/core/commit/fae87ebae6ea5d8eb1162b7e88f56f8792e6732c"
     },
     {
-      "sha": "20a2f5cbdec5f07530aa47b6a56a697608389876",
-      "shortSha": "20a2f5cb",
-      "date": "2026-11-26T11:05:12Z",
-      "category": "core",
-      "title": "play custom player head sounds",
-      "url": "https://github.com/chunkwake/core/commit/20a2f5cbdec5f07530aa47b6a56a697608389876"
+      "sha": "c96dfbc123f23a86abc40ab78baec503ef31dfc9",
+      "shortSha": "c96dfbc1",
+      "date": "2026-12-22T08:16:38Z",
+      "category": "docs",
+      "title": "буфер LimitedRegion и соседние чанки",
+      "url": "https://github.com/chunkwake/core/commit/c96dfbc123f23a86abc40ab78baec503ef31dfc9"
     },
     {
-      "sha": "54f0afc59cc0d4c0411c0a5ffe7359f1e10bbe2f",
-      "shortSha": "54f0afc5",
-      "date": "2026-11-26T10:35:48Z",
+      "sha": "adb95c44bf3ad5f9a7e6baa991b4b6310f49b024",
+      "shortSha": "adb95c44",
+      "date": "2026-12-22T08:16:38Z",
       "category": "core",
-      "title": "push players with set_entity_motion",
-      "url": "https://github.com/chunkwake/core/commit/54f0afc59cc0d4c0411c0a5ffe7359f1e10bbe2f"
+      "title": "буфер 16 и соседние чанки 3×3 в LimitedRegion",
+      "url": "https://github.com/chunkwake/core/commit/adb95c44bf3ad5f9a7e6baa991b4b6310f49b024"
     },
     {
-      "sha": "644f4d415c86eefdc3dca45b570f23b4f19f9860",
-      "shortSha": "644f4d41",
-      "date": "2026-11-26T10:22:23Z",
-      "category": "core",
-      "title": "copy item name and tooltip components",
-      "url": "https://github.com/chunkwake/core/commit/644f4d415c86eefdc3dca45b570f23b4f19f9860"
+      "sha": "3cfc7d846eb48d6862e4ef023a05d6a29d4eb7dc",
+      "shortSha": "3cfc7d84",
+      "date": "2026-12-22T08:08:23Z",
+      "category": "docs",
+      "title": "getTileEntities кастомных популяторов",
+      "url": "https://github.com/chunkwake/core/commit/3cfc7d846eb48d6862e4ef023a05d6a29d4eb7dc"
     },
     {
-      "sha": "ade03e5c5b9e66ec356282f3282a48a732503b7c",
-      "shortSha": "ade03e5c",
-      "date": "2026-11-26T10:13:32Z",
+      "sha": "f7708b28a89d6a39a52dd632a16c1790ee9f7a29",
+      "shortSha": "f7708b28",
+      "date": "2026-12-22T08:08:23Z",
       "category": "core",
-      "title": "shield decoration and base color component",
-      "url": "https://github.com/chunkwake/core/commit/ade03e5c5b9e66ec356282f3282a48a732503b7c"
+      "title": "getTileEntities в LimitedRegion",
+      "url": "https://github.com/chunkwake/core/commit/f7708b28a89d6a39a52dd632a16c1790ee9f7a29"
     },
     {
-      "sha": "38d1176a5c61d9b4246e7bc049e829fdc99d87ea",
-      "shortSha": "38d1176a",
-      "date": "2026-11-26T09:50:30Z",
-      "category": "core",
-      "title": "seen advancements tab",
-      "url": "https://github.com/chunkwake/core/commit/38d1176a5c61d9b4246e7bc049e829fdc99d87ea"
+      "sha": "0d1e34513d43c442916cfb47c3ebb2e00e61aa00",
+      "shortSha": "0d1e3451",
+      "date": "2026-12-22T08:03:27Z",
+      "category": "docs",
+      "title": "флаги shouldGenerate кастомных генераторов",
+      "url": "https://github.com/chunkwake/core/commit/0d1e34513d43c442916cfb47c3ebb2e00e61aa00"
     },
     {
-      "sha": "3f88664b68e2fe1b407d6292e438eb342bb111a5",
-      "shortSha": "3f88664b",
-      "date": "2026-11-26T09:43:45Z",
+      "sha": "b8bd015b0b24eb43e0638c31996b0a1e6e1d50dc",
+      "shortSha": "b8bd015b",
+      "date": "2026-12-22T08:03:23Z",
       "category": "core",
-      "title": "ignore projectile damage in the second phase",
-      "url": "https://github.com/chunkwake/core/commit/3f88664b68e2fe1b407d6292e438eb342bb111a5"
+      "title": "флаги shouldGenerate и наложение базовой декорации",
+      "url": "https://github.com/chunkwake/core/commit/b8bd015b0b24eb43e0638c31996b0a1e6e1d50dc"
     },
     {
-      "sha": "a6973447ff2331be354caae652fc80e132e619d9",
-      "shortSha": "a6973447",
-      "date": "2026-11-26T09:38:58Z",
-      "category": "core",
-      "title": "ping response and game rule sync",
-      "url": "https://github.com/chunkwake/core/commit/a6973447ff2331be354caae652fc80e132e619d9"
+      "sha": "37bca944430c79674329f3746468b6fd6e80c59f",
+      "shortSha": "37bca944",
+      "date": "2026-12-22T07:30:15Z",
+      "category": "docs",
+      "title": "ShulkerDefenseAttackGoal и командные цели шалкера",
+      "url": "https://github.com/chunkwake/core/commit/37bca944430c79674329f3746468b6fd6e80c59f"
     },
     {
-      "sha": "f83ecfd6c70b2be56fc3ac2d9cff79f1db80a2f6",
-      "shortSha": "f83ecfd6",
-      "date": "2026-11-26T09:33:10Z",
+      "sha": "fbadfb581938b6f269f5bb20f6d5e2b7e9a04694",
+      "shortSha": "fbadfb58",
+      "date": "2026-12-22T07:30:08Z",
       "category": "core",
-      "title": "difficulty change and lock",
-      "url": "https://github.com/chunkwake/core/commit/f83ecfd6c70b2be56fc3ac2d9cff79f1db80a2f6"
+      "title": "ShulkerDefenseAttackGoal и командные цели шалкера",
+      "url": "https://github.com/chunkwake/core/commit/fbadfb581938b6f269f5bb20f6d5e2b7e9a04694"
     },
     {
-      "sha": "35788267b15146fac10096d19b0f32bcb6e5792a",
-      "shortSha": "35788267",
-      "date": "2026-11-26T09:27:33Z",
+      "sha": "9563d4cdc5e631199c6e9c8c677a5741910c2d84",
+      "shortSha": "9563d4cd",
+      "date": "2026-12-22T07:02:08Z",
       "category": "core",
-      "title": "entity tag query (F3+I)",
-      "url": "https://github.com/chunkwake/core/commit/35788267b15146fac10096d19b0f32bcb6e5792a"
+      "title": "Отметить plugin gate после блок-сущностей и FireBlock",
+      "url": "https://github.com/chunkwake/core/commit/9563d4cdc5e631199c6e9c8c677a5741910c2d84"
     },
     {
-      "sha": "8e7729df43560d119f23c3d5fa7fae72c3ee2c05",
-      "shortSha": "8e7729df",
-      "date": "2026-11-26T09:22:48Z",
+      "sha": "21223fbdb9a6cb1366c853077706d0b3399631ec",
+      "shortSha": "21223fbd",
+      "date": "2026-12-22T07:01:59Z",
       "category": "core",
-      "title": "block entity tag query (F3+I)",
-      "url": "https://github.com/chunkwake/core/commit/8e7729df43560d119f23c3d5fa7fae72c3ee2c05"
+      "title": "сохранять FireBlock при связывании NMS-полей",
+      "url": "https://github.com/chunkwake/core/commit/21223fbdb9a6cb1366c853077706d0b3399631ec"
     },
     {
-      "sha": "9be11437da2e396c25be76fc3568b8d57e4b56a5",
-      "shortSha": "9be11437",
-      "date": "2026-11-26T09:17:54Z",
-      "category": "core",
-      "title": "spectator teleport to entity",
-      "url": "https://github.com/chunkwake/core/commit/9be11437da2e396c25be76fc3568b8d57e4b56a5"
+      "sha": "111e42649564a58351e48a49eb2a0061c7fd9e77",
+      "shortSha": "111e4264",
+      "date": "2026-12-22T06:55:48Z",
+      "category": "docs",
+      "title": "блок-сущности кастомных генераторов",
+      "url": "https://github.com/chunkwake/core/commit/111e42649564a58351e48a49eb2a0061c7fd9e77"
     },
     {
-      "sha": "a4ba606caa0f3a2b40d00d1d91488086d03a4df7",
-      "shortSha": "a4ba606c",
-      "date": "2026-11-26T09:09:39Z",
+      "sha": "d9a422c923fe02829993c42ad8f1a184a3263096",
+      "shortSha": "d9a422c9",
+      "date": "2026-12-22T06:55:32Z",
       "category": "core",
-      "title": "drop a wither rose when a skull kills a mob",
-      "url": "https://github.com/chunkwake/core/commit/a4ba606caa0f3a2b40d00d1d91488086d03a4df7"
+      "title": "блок-сущности по умолчанию из сгенерированных блоков",
+      "url": "https://github.com/chunkwake/core/commit/d9a422c923fe02829993c42ad8f1a184a3263096"
     },
     {
-      "sha": "80520be4af796d52ee8a682d39603bf3652530ed",
-      "shortSha": "80520be4",
-      "date": "2026-11-26T09:04:26Z",
+      "sha": "d62648a9da144d58b44311c2ae98b44d4f103f9a",
+      "shortSha": "d62648a9",
+      "date": "2026-12-22T06:27:35Z",
       "category": "core",
-      "title": "vanilla loot modifiers",
-      "url": "https://github.com/chunkwake/core/commit/80520be4af796d52ee8a682d39603bf3652530ed"
+      "title": "тайминг и дальность ShulkerAttackGoal, мирная сложность и peek",
+      "url": "https://github.com/chunkwake/core/commit/d62648a9da144d58b44311c2ae98b44d4f103f9a"
     },
     {
-      "sha": "0903c47dfa6b61e57b06f89c3e4570f1bb2620d5",
-      "shortSha": "0903c47d",
-      "date": "2026-11-26T08:38:24Z",
+      "sha": "a324439b3e5df4ec3b9aa03cfc80c4db154e8648",
+      "shortSha": "a324439b",
+      "date": "2026-12-22T06:24:06Z",
       "category": "core",
-      "title": "exact precipitation tick and snow rules",
-      "url": "https://github.com/chunkwake/core/commit/0903c47dfa6b61e57b06f89c3e4570f1bb2620d5"
+      "title": "Отметить свежий plugin gate после BlockPopulator и целей мобов",
+      "url": "https://github.com/chunkwake/core/commit/a324439b3e5df4ec3b9aa03cfc80c4db154e8648"
     },
     {
-      "sha": "2234c9e8f11fa12f787db193f34eb8cfd40ac5c3",
-      "shortSha": "2234c9e8",
-      "date": "2026-11-26T08:03:50Z",
-      "category": "core",
-      "title": "projectile shooter, Tameable and ExperienceOrb",
-      "url": "https://github.com/chunkwake/core/commit/2234c9e8f11fa12f787db193f34eb8cfd40ac5c3"
+      "sha": "6382c82880dcef3ec3dcc81ca75eccd0453ae564",
+      "shortSha": "6382c828",
+      "date": "2026-12-22T06:20:54Z",
+      "category": "docs",
+      "title": "BlockPopulator кастомных генераторов",
+      "url": "https://github.com/chunkwake/core/commit/6382c82880dcef3ec3dcc81ca75eccd0453ae564"
     },
     {
-      "sha": "bb37ea06c4de3e5a3560b40d62ae5948ba561846",
-      "shortSha": "bb37ea06",
-      "date": "2026-11-26T07:35:36Z",
+      "sha": "20014fecacd11079926dc35dbb7947bbb63d62ac",
+      "shortSha": "20014fec",
+      "date": "2026-12-22T06:20:39Z",
       "category": "core",
-      "title": "live container inventories",
-      "url": "https://github.com/chunkwake/core/commit/bb37ea06c4de3e5a3560b40d62ae5948ba561846"
+      "title": "Применять BlockPopulator кастомных ChunkGenerator",
+      "url": "https://github.com/chunkwake/core/commit/20014fecacd11079926dc35dbb7947bbb63d62ac"
     },
     {
-      "sha": "024b4e74b1b74e5f11db0a2c5a2f4ad19c718e1e",
-      "shortSha": "024b4e74",
-      "date": "2026-11-26T07:12:04Z",
+      "sha": "426280c7feb13b5feb40ff8ce844079c51283a5b",
+      "shortSha": "426280c7",
+      "date": "2026-12-22T06:14:33Z",
       "category": "core",
-      "title": "fix warnings for CI",
-      "url": "https://github.com/chunkwake/core/commit/024b4e74b1b74e5f11db0a2c5a2f4ad19c718e1e"
+      "title": "ванильный выбор цели и приоритеты стража",
+      "url": "https://github.com/chunkwake/core/commit/426280c7feb13b5feb40ff8ce844079c51283a5b"
     },
     {
-      "sha": "69c0785595a117d8798755eb6eeb75c0ecdeee75",
-      "shortSha": "69c07855",
-      "date": "2026-11-26T07:07:24Z",
+      "sha": "68450c3d000c0f8670d63ab4fc8d64025c2e73ff",
+      "shortSha": "68450c3d",
+      "date": "2026-12-22T06:12:07Z",
       "category": "core",
-      "title": "full window slots for plugins",
-      "url": "https://github.com/chunkwake/core/commit/69c0785595a117d8798755eb6eeb75c0ecdeee75"
+      "title": "вертикальный полёт Ghast и ванильные цели/взгляд",
+      "url": "https://github.com/chunkwake/core/commit/68450c3d000c0f8670d63ab4fc8d64025c2e73ff"
     },
     {
-      "sha": "4ccb8c56b939b27dc8bf4cc7e7caee79f5195067",
-      "shortSha": "4ccb8c56",
-      "date": "2026-11-26T06:45:54Z",
+      "sha": "7715a07afcb8fa1fb580b3fb8cdfd56d68b49eed",
+      "shortSha": "7715a07a",
+      "date": "2026-12-22T06:07:32Z",
       "category": "core",
-      "title": "container contents and legacy ItemMeta",
-      "url": "https://github.com/chunkwake/core/commit/4ccb8c56b939b27dc8bf4cc7e7caee79f5195067"
+      "title": "привести BlazeAttackGoal к ванильным приоритетам и ближнему бою",
+      "url": "https://github.com/chunkwake/core/commit/7715a07afcb8fa1fb580b3fb8cdfd56d68b49eed"
     },
     {
-      "sha": "b5411a2c8d47b1e6ea66c6f6f45f1b3fd1fbb218",
-      "shortSha": "b5411a2c",
-      "date": "2026-11-26T06:45:41Z",
+      "sha": "9e8c3754ec0dc19d7f230edc6252d5250292b8d6",
+      "shortSha": "9e8c3754",
+      "date": "2026-12-22T06:03:53Z",
       "category": "core",
-      "title": "format workspace for CI",
-      "url": "https://github.com/chunkwake/core/commit/b5411a2c8d47b1e6ea66c6f6f45f1b3fd1fbb218"
+      "title": "Отметить свежий plugin gate после ChunkGenerator и Blocks",
+      "url": "https://github.com/chunkwake/core/commit/9e8c3754ec0dc19d7f230edc6252d5250292b8d6"
     },
     {
-      "sha": "bca85d65c0e69371cb339c892ea01d52d9ff8f49",
-      "shortSha": "bca85d65",
-      "date": "2026-11-26T05:08:23Z",
-      "category": "core",
-      "title": "tab list header and footer",
-      "url": "https://github.com/chunkwake/core/commit/bca85d65c0e69371cb339c892ea01d52d9ff8f49"
+      "sha": "c58d755953481ec04ed1993880a61d4f251ca9db",
+      "shortSha": "c58d7559",
+      "date": "2026-12-22T06:02:00Z",
+      "category": "docs",
+      "title": "кастомный ChunkGenerator и границы динамических миров",
+      "url": "https://github.com/chunkwake/core/commit/c58d755953481ec04ed1993880a61d4f251ca9db"
     },
     {
-      "sha": "5b6ece53f7ef98b4c4f179d3619a68f5e5d43d1f",
-      "shortSha": "5b6ece53",
-      "date": "2026-11-26T04:58:14Z",
+      "sha": "d6bf68a10cadef16b924d3bc1e84e1c3954df17f",
+      "shortSha": "d6bf68a1",
+      "date": "2026-12-22T06:01:55Z",
       "category": "core",
-      "title": "allow flight and flying state",
-      "url": "https://github.com/chunkwake/core/commit/5b6ece53f7ef98b4c4f179d3619a68f5e5d43d1f"
+      "title": "Применять кастомный ChunkGenerator динамических миров",
+      "url": "https://github.com/chunkwake/core/commit/d6bf68a10cadef16b924d3bc1e84e1c3954df17f"
     },
     {
-      "sha": "5fb3d6af5e0262dbe579309495c304960c68d365",
-      "shortSha": "5fb3d6af",
-      "date": "2026-11-26T04:48:34Z",
+      "sha": "a763a3b440bf41f48a71a57020f19555d5968a5a",
+      "shortSha": "a763a3b4",
+      "date": "2026-12-22T06:01:49Z",
       "category": "core",
-      "title": "entity visibility for plugins",
-      "url": "https://github.com/chunkwake/core/commit/5fb3d6af5e0262dbe579309495c304960c68d365"
+      "title": "Связать NMS-поля Blocks с реальными блоками из blocks.json",
+      "url": "https://github.com/chunkwake/core/commit/a763a3b440bf41f48a71a57020f19555d5968a5a"
     },
     {
-      "sha": "463f83471e1ee31cb430247b8fce290824afc84a",
-      "shortSha": "463f8347",
-      "date": "2026-11-26T04:38:38Z",
+      "sha": "940d89226ebe9b95a6801d9d5badd3e89969cac3",
+      "shortSha": "940d8922",
+      "date": "2026-12-22T06:01:44Z",
       "category": "core",
-      "title": "velocity get/set for mobs, non-mobs and players",
-      "url": "https://github.com/chunkwake/core/commit/463f83471e1ee31cb430247b8fce290824afc84a"
+      "title": "Не падать без записи границы мира у динамического измерения",
+      "url": "https://github.com/chunkwake/core/commit/940d89226ebe9b95a6801d9d5badd3e89969cac3"
     },
     {
-      "sha": "c2f39ebd9228b391b6705e60693424ac22dbd7e7",
-      "shortSha": "c2f39ebd",
-      "date": "2026-11-26T04:26:51Z",
+      "sha": "748018fe4cbc37b0b79219a31c48a2947ba3d4f0",
+      "shortSha": "748018fe",
+      "date": "2026-12-22T05:33:59Z",
       "category": "core",
-      "title": "spawnParticle for plugins and players",
-      "url": "https://github.com/chunkwake/core/commit/c2f39ebd9228b391b6705e60693424ac22dbd7e7"
+      "title": "шлем в слоте головы отменяет страх солнца",
+      "url": "https://github.com/chunkwake/core/commit/748018fe4cbc37b0b79219a31c48a2947ba3d4f0"
     },
     {
-      "sha": "e90a90182c9849de47d0616df19fa96cfa5f291c",
-      "shortSha": "e90a9018",
-      "date": "2026-11-26T04:09:22Z",
-      "category": "core",
-      "title": "legacy data byte and chunk PDC",
-      "url": "https://github.com/chunkwake/core/commit/e90a90182c9849de47d0616df19fa96cfa5f291c"
+      "sha": "37df92e55a57eaa28e34ab9b42e058bdbad94085",
+      "shortSha": "37df92e5",
+      "date": "2026-12-22T05:28:46Z",
+      "category": "docs",
+      "title": "слияние чешуйницы и актуальные пробелы мобов",
+      "url": "https://github.com/chunkwake/core/commit/37df92e55a57eaa28e34ab9b42e058bdbad94085"
     },
     {
-      "sha": "967953ea06ad0ddcb1ace6cc36d4d65bf4d9e7fb",
-      "shortSha": "967953ea",
-      "date": "2026-11-26T04:05:58Z",
+      "sha": "53e32097ac1da275afb15496952901d1707d7f30",
+      "shortSha": "53e32097",
+      "date": "2026-12-22T05:28:34Z",
       "category": "core",
-      "title": "real PlayerTextures for player profiles",
-      "url": "https://github.com/chunkwake/core/commit/967953ea06ad0ddcb1ace6cc36d4d65bf4d9e7fb"
+      "title": "чешуйница прячется в блок-хозяин",
+      "url": "https://github.com/chunkwake/core/commit/53e32097ac1da275afb15496952901d1707d7f30"
     },
     {
-      "sha": "e78dc60ec50a58a20fc36f94f2b819d5e862e8f4",
-      "shortSha": "e78dc60e",
-      "date": "2026-11-26T04:03:30Z",
+      "sha": "9d0895ab5331e20f634dbb0e957311825659ba14",
+      "shortSha": "9d0895ab",
+      "date": "2026-12-22T05:02:46Z",
       "category": "core",
-      "title": "refresh inventory and add block/world helpers",
-      "url": "https://github.com/chunkwake/core/commit/e78dc60ec50a58a20fc36f94f2b819d5e862e8f4"
+      "title": "Пересылать setPlayerProfile в Rust и обновлять скин в таб-листе",
+      "url": "https://github.com/chunkwake/core/commit/9d0895ab5331e20f634dbb0e957311825659ba14"
     },
     {
-      "sha": "013327d2fb095f6dde07f3bb13021e8f25200ceb",
-      "shortSha": "013327d2",
-      "date": "2026-11-26T03:45:13Z",
+      "sha": "c89281582fc58583e6fa5eefcf61a15944623480",
+      "shortSha": "c8928158",
+      "date": "2026-12-22T04:57:32Z",
       "category": "core",
-      "title": "lightning, explosions and arrows for plugins",
-      "url": "https://github.com/chunkwake/core/commit/013327d2fb095f6dde07f3bb13021e8f25200ceb"
+      "title": "Отметить PlayerProfile и свежий plugin gate в документации",
+      "url": "https://github.com/chunkwake/core/commit/c89281582fc58583e6fa5eefcf61a15944623480"
     },
     {
-      "sha": "de37fbe6b86ca55459581d0dfa9d30db269f5df5",
-      "shortSha": "de37fbe6",
-      "date": "2026-11-25T17:57:02Z",
+      "sha": "df19ccbbc14649692525d445455dc81476b2e251",
+      "shortSha": "df19ccbb",
+      "date": "2026-12-22T04:55:43Z",
       "category": "core",
-      "title": "play and stop sounds for plugins",
-      "url": "https://github.com/chunkwake/core/commit/de37fbe6b86ca55459581d0dfa9d30db269f5df5"
+      "title": "Завершать PlayerProfile через session server и проверять подпись текстур",
+      "url": "https://github.com/chunkwake/core/commit/df19ccbbc14649692525d445455dc81476b2e251"
     },
     {
-      "sha": "fd6447260a55dde8971905963052473c3cb5da56",
-      "shortSha": "fd644726",
-      "date": "2026-11-25T17:33:46Z",
+      "sha": "e8f0821df3d1b628e28f7bdbfef85664537b381c",
+      "shortSha": "e8f0821d",
+      "date": "2026-12-22T04:37:57Z",
       "category": "core",
-      "title": "expose IP bans from banned-ips.json",
-      "url": "https://github.com/chunkwake/core/commit/fd6447260a55dde8971905963052473c3cb5da56"
+      "title": "Уточнить в матрице расхождения структур и стен",
+      "url": "https://github.com/chunkwake/core/commit/e8f0821df3d1b628e28f7bdbfef85664537b381c"
     },
     {
-      "sha": "98ab579c4868f288379f2fcd51da55b9cf12124f",
-      "shortSha": "98ab579c",
-      "date": "2026-11-25T17:33:12Z",
+      "sha": "384084c76fe4211221f4b3745bc1ebc05496177b",
+      "shortSha": "384084c7",
+      "date": "2026-12-22T04:28:33Z",
       "category": "core",
-      "title": "spawn and enumerate non-mob entities for plugins",
-      "url": "https://github.com/chunkwake/core/commit/98ab579c4868f288379f2fcd51da55b9cf12124f"
+      "title": "Обновлять граничные стены шаблонов до обхода блоков",
+      "url": "https://github.com/chunkwake/core/commit/384084c76fe4211221f4b3745bc1ebc05496177b"
     },
     {
-      "sha": "e502b3328df97dcb665c4b7a65ada3c28eb2df6d",
-      "shortSha": "e502b332",
-      "date": "2026-11-25T17:12:33Z",
+      "sha": "8e9d3634bd748be3385027c32a2f89c14467dce5",
+      "shortSha": "8e9d3634",
+      "date": "2026-12-22T03:47:16Z",
       "category": "core",
-      "title": "file-backed BanList for names and IPs",
-      "url": "https://github.com/chunkwake/core/commit/e502b3328df97dcb665c4b7a65ada3c28eb2df6d"
+      "title": "Расширить живую Via-пробу на старые версии",
+      "url": "https://github.com/chunkwake/core/commit/8e9d3634bd748be3385027c32a2f89c14467dce5"
     },
     {
-      "sha": "edebb71d7d2e10f73378310802408dca5e6e1fa7",
-      "shortSha": "edebb71d",
-      "date": "2026-11-25T17:07:58Z",
+      "sha": "1880b12e23734a741da734bf264b3f2331d7adfa",
+      "shortSha": "1880b12e",
+      "date": "2026-12-22T03:47:16Z",
       "category": "core",
-      "title": "read operators and whitelisted players from access files",
-      "url": "https://github.com/chunkwake/core/commit/edebb71d7d2e10f73378310802408dca5e6e1fa7"
+      "title": "Не инициализировать ProtocolBridge до создания Bukkit-сервера",
+      "url": "https://github.com/chunkwake/core/commit/1880b12e23734a741da734bf264b3f2331d7adfa"
     },
     {
-      "sha": "991aa25ea54cba70d0df270d5c3f201c5f3d37f9",
-      "shortSha": "991aa25e",
-      "date": "2026-11-25T17:03:57Z",
+      "sha": "df6565f32407af55889215bd24585bc33e15adcc",
+      "shortSha": "df6565f3",
+      "date": "2026-12-22T03:39:56Z",
       "category": "core",
-      "title": "adapt BaseItemStack back to Bukkit ItemStack",
-      "url": "https://github.com/chunkwake/core/commit/991aa25ea54cba70d0df270d5c3f201c5f3d37f9"
+      "title": "Разбирать общие кадры Via кодеком сервера, а не клиента",
+      "url": "https://github.com/chunkwake/core/commit/df6565f32407af55889215bd24585bc33e15adcc"
     },
     {
-      "sha": "52b5c1774e24ba7b73146d4b80ce386ac93bf386",
-      "shortSha": "52b5c177",
-      "date": "2026-11-25T17:03:21Z",
+      "sha": "7149f652c392feab3d4256ae73aca6fa1e87e306",
+      "shortSha": "7149f652",
+      "date": "2026-12-22T03:30:50Z",
       "category": "core",
-      "title": "main scoreboard backed by Rust",
-      "url": "https://github.com/chunkwake/core/commit/52b5c1774e24ba7b73146d4b80ce386ac93bf386"
+      "title": "Вернуть формат set_entity_data с маркером 0xFF",
+      "url": "https://github.com/chunkwake/core/commit/7149f652c392feab3d4256ae73aca6fa1e87e306"
     },
     {
-      "sha": "7aa128f0a30082b1df5d28f101c815115250c376",
-      "shortSha": "7aa128f0",
-      "date": "2026-11-25T16:19:57Z",
+      "sha": "f518461c1e040e135036eeb1a8503c3535b16866",
+      "shortSha": "f518461c",
+      "date": "2026-12-22T03:23:52Z",
       "category": "core",
-      "title": "read and update whitelist/ban files",
-      "url": "https://github.com/chunkwake/core/commit/7aa128f0a30082b1df5d28f101c815115250c376"
+      "title": "Отключать плагины-тени Via без ошибки setEnabled",
+      "url": "https://github.com/chunkwake/core/commit/f518461c1e040e135036eeb1a8503c3535b16866"
     },
     {
-      "sha": "55b66a756c48f5e6c63f8b97d55f6aa544a1fafa",
-      "shortSha": "55b66a75",
-      "date": "2026-11-25T16:14:56Z",
+      "sha": "3e83dd538d20839b8db6e9122dd56072751cb002",
+      "shortSha": "3e83dd53",
+      "date": "2026-12-22T03:18:56Z",
       "category": "core",
-      "title": "adapt ItemStack for block interactions",
-      "url": "https://github.com/chunkwake/core/commit/55b66a756c48f5e6c63f8b97d55f6aa544a1fafa"
+      "title": "Подготовить зафиксированные страницы стека перед FFM upcall",
+      "url": "https://github.com/chunkwake/core/commit/3e83dd538d20839b8db6e9122dd56072751cb002"
+    },
+    {
+      "sha": "d33c73a6d1610e16ff6d307a853a72cb80b9187f",
+      "shortSha": "d33c73a6",
+      "date": "2026-12-22T02:58:37Z",
+      "category": "core",
+      "title": "Обновлять стены шаблонов при постановке и зеркалить их стороны",
+      "url": "https://github.com/chunkwake/core/commit/d33c73a6d1610e16ff6d307a853a72cb80b9187f"
+    },
+    {
+      "sha": "2eb607b4dde986973c84d18b0072d02ae54a6cd6",
+      "shortSha": "2eb607b4",
+      "date": "2026-12-22T02:47:57Z",
+      "category": "core",
+      "title": "Читать маску прочных граней блоков из light.csv",
+      "url": "https://github.com/chunkwake/core/commit/2eb607b4dde986973c84d18b0072d02ae54a6cd6"
+    },
+    {
+      "sha": "d19f9b9f87a89d000ce6c95060b87a69f8b1e2e9",
+      "shortSha": "d19f9b9f",
+      "date": "2026-12-22T00:58:11Z",
+      "category": "core",
+      "title": "Реализовать jfr через встроенную JVM",
+      "url": "https://github.com/chunkwake/core/commit/d19f9b9f87a89d000ce6c95060b87a69f8b1e2e9"
+    },
+    {
+      "sha": "5e577672ba9350033f4cd3deeb5b3c8cab911d6e",
+      "shortSha": "5e577672",
+      "date": "2026-12-22T00:57:42Z",
+      "category": "core",
+      "title": "Не перекрывать ванильные команды заглушками CommandMap",
+      "url": "https://github.com/chunkwake/core/commit/5e577672ba9350033f4cd3deeb5b3c8cab911d6e"
+    },
+    {
+      "sha": "f5eeef7e3e12fed55f8853e4e69fc69fa385930e",
+      "shortSha": "f5eeef7e",
+      "date": "2026-12-22T00:44:32Z",
+      "category": "core",
+      "title": "Поддержать legacy-имена шаблонов знамён",
+      "url": "https://github.com/chunkwake/core/commit/f5eeef7e3e12fed55f8853e4e69fc69fa385930e"
+    },
+    {
+      "sha": "729d3e68fdd8d4869f6858a7ff65e7f95c7feb4d",
+      "shortSha": "729d3e68",
+      "date": "2026-12-22T00:43:04Z",
+      "category": "core",
+      "title": "Сделать PDC наследником CraftPersistentDataContainer",
+      "url": "https://github.com/chunkwake/core/commit/729d3e68fdd8d4869f6858a7ff65e7f95c7feb4d"
+    },
+    {
+      "sha": "ae20498482107405257c798304aa07ef1ae770bf",
+      "shortSha": "ae204984",
+      "date": "2026-12-22T00:42:43Z",
+      "category": "core",
+      "title": "Перенести компоненты предмета и custom_data через ItemStack.CODEC",
+      "url": "https://github.com/chunkwake/core/commit/ae20498482107405257c798304aa07ef1ae770bf"
+    },
+    {
+      "sha": "1c46e09034b4944390c1461603161346bf1239af",
+      "shortSha": "1c46e090",
+      "date": "2026-12-22T00:42:24Z",
+      "category": "core",
+      "title": "Добавить legacy-поля Enchantment для старых плагинов",
+      "url": "https://github.com/chunkwake/core/commit/1c46e09034b4944390c1461603161346bf1239af"
+    },
+    {
+      "sha": "1e0761e34ff7f434f6708fcc74ccd60dc8e875c2",
+      "shortSha": "1e0761e3",
+      "date": "2026-12-22T00:21:35Z",
+      "category": "core",
+      "title": "Расширить NBT-шимы под NBT-API и SNBT",
+      "url": "https://github.com/chunkwake/core/commit/1e0761e34ff7f434f6708fcc74ccd60dc8e875c2"
+    },
+    {
+      "sha": "d67996024b78e840b83c034af38efe50af900dfe",
+      "shortSha": "d6799602",
+      "date": "2026-12-21T17:58:56Z",
+      "category": "core",
+      "title": "Вернуть папку обновлений в CraftServer",
+      "url": "https://github.com/chunkwake/core/commit/d67996024b78e840b83c034af38efe50af900dfe"
+    },
+    {
+      "sha": "9208951e35b9f5b2fd30eeae0608ea03d970174d",
+      "shortSha": "9208951e",
+      "date": "2026-12-21T17:58:47Z",
+      "category": "core",
+      "title": "Совместить Simple Voice Chat с сигнатурой ServerPlayer",
+      "url": "https://github.com/chunkwake/core/commit/9208951e35b9f5b2fd30eeae0608ea03d970174d"
+    },
+    {
+      "sha": "710b4b540fbf2aa2ab84b9c81e2a5c9fee57a559",
+      "shortSha": "710b4b54",
+      "date": "2026-12-21T17:28:24Z",
+      "category": "core",
+      "title": "Уточнить сущности города Края в матрице",
+      "url": "https://github.com/chunkwake/core/commit/710b4b540fbf2aa2ab84b9c81e2a5c9fee57a559"
+    },
+    {
+      "sha": "b258966fb017caa5126a7fa8e4a6865b55ce7aec",
+      "shortSha": "b258966f",
+      "date": "2026-12-21T17:27:08Z",
+      "category": "core",
+      "title": "Спавнить мобов и сущности структур",
+      "url": "https://github.com/chunkwake/core/commit/b258966fb017caa5126a7fa8e4a6865b55ce7aec"
+    },
+    {
+      "sha": "87a8340f2a5bd0c13bdbaee792da1de45da4e66d",
+      "shortSha": "87a8340f",
+      "date": "2026-12-21T16:27:08Z",
+      "category": "core",
+      "title": "Добавить NMS-шим ClientboundLevelParticlesPacket",
+      "url": "https://github.com/chunkwake/core/commit/87a8340f2a5bd0c13bdbaee792da1de45da4e66d"
+    },
+    {
+      "sha": "a64cee42b25177313a63d10405f6736f1bd94814",
+      "shortSha": "a64cee42",
+      "date": "2026-12-21T16:11:02Z",
+      "category": "core",
+      "title": "Добавить поле invalid в LifecycleCommands для cloud-paper",
+      "url": "https://github.com/chunkwake/core/commit/a64cee42b25177313a63d10405f6736f1bd94814"
+    },
+    {
+      "sha": "0acccf781518b1ef7be786d7bfa5fdbb72e430ee",
+      "shortSha": "0acccf78",
+      "date": "2026-12-21T16:11:02Z",
+      "category": "core",
+      "title": "Добавить CommandNode.removeCommand в патч Brigadier",
+      "url": "https://github.com/chunkwake/core/commit/0acccf781518b1ef7be786d7bfa5fdbb72e430ee"
+    },
+    {
+      "sha": "91024277e1cce5b60a5783a84e9f7e6f7964a98d",
+      "shortSha": "91024277",
+      "date": "2026-12-21T16:05:47Z",
+      "category": "core",
+      "title": "Расширить NMS-прокси CraftEngine до 475 из 504",
+      "url": "https://github.com/chunkwake/core/commit/91024277e1cce5b60a5783a84e9f7e6f7964a98d"
+    },
+    {
+      "sha": "2c03600472900670287f5120a691d5608f52750e",
+      "shortSha": "2c036004",
+      "date": "2026-12-21T15:27:01Z",
+      "category": "core",
+      "title": "Реализовать test_instance_block_action",
+      "url": "https://github.com/chunkwake/core/commit/2c03600472900670287f5120a691d5608f52750e"
+    },
+    {
+      "sha": "0b4d8b78a5450b4820675a1488aaa1f323eb09bf",
+      "shortSha": "0b4d8b78",
+      "date": "2026-12-21T15:05:47Z",
+      "category": "core",
+      "title": "Реализовать jigsaw_generate и keepJigsaws",
+      "url": "https://github.com/chunkwake/core/commit/0b4d8b78a5450b4820675a1488aaa1f323eb09bf"
+    },
+    {
+      "sha": "f17c82ff6aba5ee85495bf4538c049a228b1e926",
+      "shortSha": "f17c82ff",
+      "date": "2026-12-21T14:39:25Z",
+      "category": "core",
+      "title": "Реализовать редакторы jigsaw, structure и test block",
+      "url": "https://github.com/chunkwake/core/commit/f17c82ff6aba5ee85495bf4538c049a228b1e926"
+    },
+    {
+      "sha": "e7b2e6e555c339447965fbf6934076b596dbd058",
+      "shortSha": "e7b2e6e5",
+      "date": "2026-12-21T14:39:25Z",
+      "category": "core",
+      "title": "Поправить ожидание текста scoreboard reset",
+      "url": "https://github.com/chunkwake/core/commit/e7b2e6e555c339447965fbf6934076b596dbd058"
+    },
+    {
+      "sha": "aa0fd07c8fd6eba28bbadaedaf436954770699ef",
+      "shortSha": "aa0fd07c",
+      "date": "2026-12-21T14:05:22Z",
+      "category": "core",
+      "title": "Обработать служебные serverbound-пакеты",
+      "url": "https://github.com/chunkwake/core/commit/aa0fd07c8fd6eba28bbadaedaf436954770699ef"
+    },
+    {
+      "sha": "433b445371ff5ad47e88156916f69e3dc638cabf",
+      "shortSha": "433b4453",
+      "date": "2026-12-21T13:49:22Z",
+      "category": "core",
+      "title": "Слать клиенту чанки плоского мира",
+      "url": "https://github.com/chunkwake/core/commit/433b445371ff5ad47e88156916f69e3dc638cabf"
+    },
+    {
+      "sha": "33328518c298b3ce2f8886c9a208792aa90c6037",
+      "shortSha": "33328518",
+      "date": "2026-12-21T13:49:15Z",
+      "category": "core",
+      "title": "Реализовать spectator_action и set_camera",
+      "url": "https://github.com/chunkwake/core/commit/33328518c298b3ce2f8886c9a208792aa90c6037"
+    },
+    {
+      "sha": "56f2999b1f13aa6a8e6f6781148b6a71366d758b",
+      "shortSha": "56f2999b",
+      "date": "2026-12-21T13:12:47Z",
+      "category": "core",
+      "title": "Выровнять деревья execute, data, playsound и stopsound по 26.3",
+      "url": "https://github.com/chunkwake/core/commit/56f2999b1f13aa6a8e6f6781148b6a71366d758b"
+    },
+    {
+      "sha": "adb5510eed7970af7a026e8a4cbd5aaad99195fe",
+      "shortSha": "adb5510e",
+      "date": "2026-12-21T13:01:53Z",
+      "category": "core",
+      "title": "Выровнять дерево /scoreboard и добавить players list и reset без цели",
+      "url": "https://github.com/chunkwake/core/commit/adb5510eed7970af7a026e8a4cbd5aaad99195fe"
+    },
+    {
+      "sha": "5259c2a5461d226bf3d84b31e3dfc4b2566ff263",
+      "shortSha": "5259c2a5",
+      "date": "2026-12-21T12:49:29Z",
+      "category": "core",
+      "title": "Добавить /scoreboard players get и operation",
+      "url": "https://github.com/chunkwake/core/commit/5259c2a5461d226bf3d84b31e3dfc4b2566ff263"
+    },
+    {
+      "sha": "3c6e2a89dc8d35b44e19006ba7c95a710f3260a5",
+      "shortSha": "3c6e2a89",
+      "date": "2026-12-21T12:38:45Z",
+      "category": "core",
+      "title": "Исправить аргументы перевода /data get block",
+      "url": "https://github.com/chunkwake/core/commit/3c6e2a89dc8d35b44e19006ba7c95a710f3260a5"
+    },
+    {
+      "sha": "6796785a6dc0fc2d3d29fa5f4a6b24e5289bb900",
+      "shortSha": "6796785a",
+      "date": "2026-12-21T12:37:31Z",
+      "category": "core",
+      "title": "Реализовать командные блоки в мире и пакет set_command_block",
+      "url": "https://github.com/chunkwake/core/commit/6796785a6dc0fc2d3d29fa5f4a6b24e5289bb900"
     }
   ]
 }

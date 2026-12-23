@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, Check, Copy, ExternalLink } from 'lucide-react';
+import { CalendarDays, Check, Copy, ExternalLink, LoaderCircle } from 'lucide-react';
 
 const repo = 'chunkwake/chunkwake.github.io';
 const branch = 'main';
@@ -9,6 +9,7 @@ const branch = 'main';
 const ui = {
   ru: {
     copy: 'Скопировать Markdown',
+    loading: 'Загрузка Markdown…',
     copied: 'Markdown скопирован',
     failed: 'Не удалось скопировать',
     github: 'Открыть на GitHub',
@@ -16,6 +17,7 @@ const ui = {
   },
   en: {
     copy: 'Copy Markdown',
+    loading: 'Loading Markdown…',
     copied: 'Markdown copied',
     failed: 'Copy failed',
     github: 'Open on GitHub',
@@ -33,28 +35,24 @@ export function DocsActions({
   updated?: string;
 }) {
   const t = ui[lang === 'en' ? 'en' : 'ru'];
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [state, setState] = useState<'idle' | 'loading' | 'copied' | 'failed'>('idle');
+  const resetTimer = useRef<number | null>(null);
   const markdownRef = useRef<string | null>(null);
+
+  useEffect(
+    () => () => {
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    },
+    [],
+  );
 
   const rawUrl = `https://raw.githubusercontent.com/${repo}/${branch}/${file}`;
   const githubUrl = `https://github.com/${repo}/blob/${branch}/${file}`;
   const date = updated ? updated.slice(0, 10) : null;
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch(rawUrl, { cache: 'force-cache' })
-      .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
-      .then((markdown) => {
-        if (!cancelled) markdownRef.current = markdown;
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [rawUrl]);
-
-  function resetLater() {
-    window.setTimeout(() => setState('idle'), 1800);
+  function resetLater(delay = 1800) {
+    if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setState('idle'), delay);
   }
 
   function write(markdown: string) {
@@ -85,13 +83,16 @@ export function DocsActions({
   }
 
   function copyMarkdown() {
+    if (state === 'loading') return;
     if (markdownRef.current) {
       write(markdownRef.current);
       return;
     }
 
-    // The prefetch may still be in flight; fetch once more as a fallback.
-    fetch(rawUrl)
+    // Fetch on demand instead of requesting raw Markdown from GitHub on every
+    // docs page view. The result is cached for the lifetime of this page.
+    setState('loading');
+    fetch(rawUrl, { cache: 'force-cache' })
       .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
       .then((markdown) => {
         markdownRef.current = markdown;
@@ -105,9 +106,28 @@ export function DocsActions({
 
   return (
     <div className="cw-doc-actions">
-      <button type="button" className="cw-doc-action" onClick={copyMarkdown}>
-        {state === 'copied' ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-        {state === 'copied' ? t.copied : state === 'failed' ? t.failed : t.copy}
+      <button
+        type="button"
+        className="cw-doc-action"
+        onClick={copyMarkdown}
+        disabled={state === 'loading'}
+      >
+        {state === 'copied' ? (
+          <Check size={13} aria-hidden="true" />
+        ) : state === 'loading' ? (
+          <LoaderCircle size={13} aria-hidden="true" className="cw-spin" />
+        ) : (
+          <Copy size={13} aria-hidden="true" />
+        )}
+        <span aria-live="polite">
+          {state === 'copied'
+            ? t.copied
+            : state === 'loading'
+              ? t.loading
+              : state === 'failed'
+                ? t.failed
+                : t.copy}
+        </span>
       </button>
 
       <a className="cw-doc-action" href={githubUrl} target="_blank" rel="noreferrer">

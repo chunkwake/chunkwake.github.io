@@ -2,10 +2,15 @@ import { copy } from '@/lib/dictionary';
 import { benchmarkPageMeta } from '@/lib/benchmark-meta';
 import { benchmarksData, labScenarios } from '@/lib/benchmarks';
 import changelog from '@/content/data/changelog.json';
-import { featureMatrix } from '@/lib/feature-matrix';
+import { featureMatrix, getSectionTitle } from '@/lib/feature-matrix';
 import type { Lang } from '@/lib/i18n';
 import { milestones, statusPageMeta } from '@/lib/milestones';
-import { pluginData, pluginGate, pluginStatusLabels } from '@/lib/plugins';
+import {
+  pluginData,
+  pluginGate,
+  pluginKindLabels,
+  pluginStatusLabels,
+} from '@/lib/plugins';
 import { releaseData } from '@/lib/release';
 
 type StaticSearchPage = {
@@ -44,6 +49,21 @@ function page(
       searchBreadcrumbs: [locale === 'ru' ? 'Сайт' : 'Site'],
     },
   };
+}
+
+function plainInline(value: string) {
+  return value
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function clip(value: string, limit = 600) {
+  const text = plainInline(value);
+  if (text.length <= limit) return text;
+  return `${text.slice(0, limit).replace(/\s+\S*$/, '')}…`;
 }
 
 function homePages(locale: Lang): StaticSearchPage[] {
@@ -214,6 +234,48 @@ function compatibilityPages(locale: Lang): StaticSearchPage[] {
   ];
 }
 
+const statusLabels = {
+  ru: { ready: 'готово', partial: 'частично', missing: 'нет', unknown: 'неизвестно' },
+  en: { ready: 'ready', partial: 'partial', missing: 'not started', unknown: 'unknown' },
+} as const;
+
+function featureMatrixPages(locale: Lang): StaticSearchPage[] {
+  const labels = {
+    ru: { site: 'Сайт', matrix: 'Фич-матрица' },
+    en: { site: 'Site', matrix: 'Feature matrix' },
+  }[locale];
+  return featureMatrix.sections.flatMap((section) =>
+    section.rows.map((row) => {
+      const sectionTitle = getSectionTitle(section.title, locale);
+      const base = page(locale, `feature-${row.id}`, row.name, `${sectionTitle} · ${statusLabels[locale][row.status]}`, [
+        `${statusLabels[locale][row.status]}${row.stage ? ` · ${row.stage}` : ''}`,
+        clip(row.note, 800),
+      ]);
+      return {
+        ...base,
+        url: `/${locale}/docs/feature-matrix/#feature-${row.id}`,
+        data: {
+          ...base.data,
+          searchBreadcrumbs: [labels.site, labels.matrix, sectionTitle],
+        },
+      };
+    }),
+  );
+}
+
+function pluginPages(locale: Lang): StaticSearchPage[] {
+  return pluginData.plugins.map((plugin) => {
+    const contents = [
+      `${plugin.name} ${plugin.version} · ${pluginStatusLabels[plugin.status][locale]} · ${pluginKindLabels[plugin.kind][locale]}`,
+      plugin.summary[locale],
+      ...plugin.details[locale],
+      ...plugin.limits[locale],
+    ].map((item) => clip(item, 500));
+    const base = page(locale, `plugin-${plugin.id}`, plugin.name, plugin.summary[locale], contents);
+    return { ...base, url: `/${locale}/compatibility/#plugin-${plugin.id}` };
+  });
+}
+
 function changelogPages(locale: Lang): StaticSearchPage[] {
   const items = (changelog as { items: { date: string; title: string }[] }).items;
   return [
@@ -237,6 +299,8 @@ export function getStaticSearchPages(): StaticSearchPage[] {
     ...supportPages(locale),
     ...statusPages(locale),
     ...compatibilityPages(locale),
+    ...pluginPages(locale),
+    ...featureMatrixPages(locale),
     ...changelogPages(locale),
   ]);
 }

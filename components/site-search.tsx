@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useSearchHotkeys } from '@/lib/use-search-hotkeys';
 
 const SearchDialog = dynamic(() => import('./search-dialog'), {
@@ -10,7 +10,23 @@ const SearchDialog = dynamic(() => import('./search-dialog'), {
 
 export function SiteSearch({ lang, label }: { lang: string; label: string }) {
   const [open, setOpen] = useState(false);
-  const openSearch = useCallback(() => setOpen(true), []);
+  const [initialQuery, setInitialQuery] = useState<string | undefined>(undefined);
+  const openSearch = useCallback(() => {
+    setInitialQuery(undefined);
+    setOpen(true);
+  }, []);
+
+  // SearchAction target: /ru/?q=... (or /en/?q=...) opens the palette filled.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const path = window.location.pathname.replace(/\/+$/, '') || '';
+    if (path !== `/${lang}`) return;
+    const query = new URLSearchParams(window.location.search).get('q')?.trim();
+    if (query) {
+      setInitialQuery(query);
+      setOpen(true);
+    }
+  }, [lang]);
 
   useSearchHotkeys(openSearch, !open);
 
@@ -31,7 +47,12 @@ export function SiteSearch({ lang, label }: { lang: string; label: string }) {
         <kbd className="cw-search-kbd">/</kbd>
       </button>
       {open ? (
-        <SearchDialog open onOpenChange={setOpen} lang={lang === 'en' ? 'en' : 'ru'} />
+        <SearchDialog
+          open
+          onOpenChange={setOpen}
+          lang={lang === 'en' ? 'en' : 'ru'}
+          initialQuery={initialQuery}
+        />
       ) : null}
     </>
   );

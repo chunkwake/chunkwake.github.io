@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { CommandLine } from '@/components/command-line';
+import { labScenarios } from '@/lib/benchmarks';
 import { featureMatrix } from '@/lib/feature-matrix';
 import type { SiteCopy } from '@/lib/dictionary';
 
 export function Hero({ lang, copy }: { lang: string; copy: SiteCopy }) {
   const totals = featureMatrix.totals;
+  const tick = labScenarios.find((scenario) => scenario.id === 'join')?.chunkwake.mspt ?? '0.4–0.5';
   const badge =
     lang === 'en'
       ? `Early stage · ${totals.ready} ready · ${totals.partial} partial`
@@ -89,7 +91,7 @@ export function Hero({ lang, copy }: { lang: string; copy: SiteCopy }) {
             </div>
             <div className="cw-side-row">
               <span className="cw-side-key">tick</span>
-              <span className="cw-side-val">0.4–0.5 ms</span>
+              <span className="cw-side-val">{tick} ms</span>
             </div>
             <div className="cw-side-row">
               <span className="cw-side-key">binary</span>

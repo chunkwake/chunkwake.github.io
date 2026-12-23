@@ -10,6 +10,7 @@ export function pageMetadata({
   description,
   image,
   type = 'website',
+  rss,
 }: {
   lang: string;
   path: string;
@@ -17,6 +18,7 @@ export function pageMetadata({
   description?: string;
   image?: string;
   type?: 'website' | 'article';
+  rss?: string;
 }): Metadata {
   const isEn = lang === 'en';
   const url = `${siteUrl}/${lang}${path}`;
@@ -34,6 +36,13 @@ export function pageMetadata({
         en: enUrl,
         'x-default': ruUrl,
       },
+      ...(rss
+        ? {
+            types: {
+              'application/rss+xml': rss,
+            },
+          }
+        : {}),
     },
     openGraph: {
       type,

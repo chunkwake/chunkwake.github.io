@@ -53,3 +53,12 @@ jobs:
         run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Check data snapshots
+        run: pnpm check:data
+
+      - name: Check static links and anchors
+        run: pnpm check:links
+
+      - name: Check responsive layout
+        run: pnpm check:responsive

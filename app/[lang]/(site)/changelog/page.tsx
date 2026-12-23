@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: text.title,
     description: text.description,
     type: 'article',
+    rss: '/rss.xml',
   });
 }
 

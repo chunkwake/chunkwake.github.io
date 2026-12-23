@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo } from './logo';
 import { LocaleSwitch } from './locale-switch';
+import { MobileNav } from './mobile-nav';
 import { SiteSearch } from './site-search';
 import type { SiteCopy } from '@/lib/dictionary';
 import { links } from '@/lib/shared';
@@ -48,6 +49,7 @@ export function SiteHeader({ lang, copy }: { lang: string; copy: SiteCopy }) {
               />
             </svg>
           </a>
+          <MobileNav lang={lang} />
         </div>
       </div>
     </header>

@@ -102,6 +102,12 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check data snapshots
+        run: pnpm check:data
+
+      - name: Check static links and anchors
+        run: pnpm check:links
+
       - name: Disable Jekyll
         run: touch out/.nojekyll
 

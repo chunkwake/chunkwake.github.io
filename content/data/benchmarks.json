@@ -1,11 +1,14 @@
 {
   "source": "chunkwake/core",
   "branch": "ver/26.3",
-  "coreSha": "86965f1d538f455fd079cf315fcffa066a886154",
-  "syncedAt": "2026-11-27T05:52:37.095Z",
+  "coreSha": "92bc7db2ca32acc2bc0c92d210cef9906c57cb9e",
+  "syncedAt": "2026-12-23T08:22:47.798Z",
   "ab": {
     "date": "2026-11-25",
     "rounds": 5,
+    "machine": "AMD Ryzen 9 7945HX, 16 ядер / 32 потока, 64 GiB RAM.",
+    "jdk": "JDK 25",
+    "windowMs": 15000,
     "scenarios": [
       {
         "id": "cows200",
@@ -131,6 +134,12 @@
       "chunkwake": "0.6–0.9",
       "vanilla": "6.6–11.4"
     },
+    "view": "2",
+    "java": "Java 25 (Temurin)",
+    "bots": 20,
+    "warmup": 20,
+    "duration": 45,
+    "repetitions": 2,
     "scenarios": [
       {
         "id": "join",
@@ -221,6 +230,11 @@
       }
     ],
     "sourceUrl": "https://raw.githubusercontent.com/chunkwake/core/ver/26.3/docs/perf.md"
+  },
+  "hardware": {
+    "cpu": "Ryzen 9 7945HX",
+    "os": "Windows 11",
+    "build": "release"
   },
   "compression": [
     {

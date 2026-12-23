@@ -1,13 +1,15 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   Check,
   ChevronRight,
   CircleDashed,
+  CircleHelp,
   Columns3,
   ExternalLink,
+  Link2,
   List,
   Minus,
   Search,
@@ -21,6 +23,7 @@ import {
   type MatrixStatus,
 } from '@/lib/feature-matrix';
 import type { Lang } from '@/lib/i18n';
+import { readQueryParams, replaceQueryParams } from '@/lib/url-params';
 
 type Filter = 'all' | MatrixStatus;
 type View = 'list' | 'board';
@@ -31,6 +34,7 @@ const ui = {
     ready: 'готово',
     partial: 'частично',
     missing: 'нет',
+    unknown: 'неизвестно',
     allSections: 'Все разделы',
     search: 'Поиск по фичам и заметкам',
     clear: 'Очистить',
@@ -42,12 +46,15 @@ const ui = {
     commit: 'коммит',
     rows: 'строк',
     note: 'Названия механик и заметки остаются на русском, как в исходной матрице.',
-    statusNote: 'Статусы: готово — поведение есть, частично — работает не всё, нет — не реализовано.',
+    statusNote:
+      'Статусы: готово — поведение есть, частично — работает не всё, нет — не реализовано, неизвестно — статус в источнике не распознан.',
     status: 'Статус',
     list: 'Список',
     board: 'Доска',
     view: 'Вид',
     close: 'Закрыть',
+    copyLink: 'Ссылка',
+    linkCopied: 'Ссылка скопирована',
     openNote: 'Открыть заметку',
     noteTitle: 'Заметка',
     emptyColumn: 'Нет строк',
@@ -58,6 +65,7 @@ const ui = {
     ready: 'ready',
     partial: 'partial',
     missing: 'not started',
+    unknown: 'unknown',
     allSections: 'All sections',
     search: 'Search features and notes',
     clear: 'Clear',
@@ -69,12 +77,15 @@ const ui = {
     commit: 'commit',
     rows: 'rows',
     note: 'Mechanic names and notes are kept in Russian, as in the source matrix.',
-    statusNote: 'Statuses: ready — the behaviour exists, partial — not everything works, not started — no implementation.',
+    statusNote:
+      'Statuses: ready — the behaviour exists, partial — not everything works, not started — no implementation, unknown — a status was not recognised in the source.',
     status: 'Status',
     list: 'List',
     board: 'Board',
     view: 'View',
     close: 'Close',
+    copyLink: 'Link',
+    linkCopied: 'Link copied',
     openNote: 'Open note',
     noteTitle: 'Note',
     emptyColumn: 'No rows',
@@ -86,8 +97,10 @@ const statusMeta: Record<MatrixStatus, { icon: typeof Check }> = {
   ready: { icon: Check },
   partial: { icon: CircleDashed },
   missing: { icon: Minus },
-  unknown: { icon: CircleDashed },
+  unknown: { icon: CircleHelp },
 };
+
+const featureHash = (row: { id: string }) => `feature-${row.id}`;
 
 function resolveHref(href: string) {
   if (/^(https?:|mailto:|#)/.test(href)) return href;
@@ -193,14 +206,124 @@ export function FeatureMatrix() {
   const [section, setSection] = useState('all');
   const [view, setView] = useState<View>('list');
   const [detail, setDetail] = useState<Detail | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [urlReady, setUrlReady] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const asideRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const closeDetail = useCallback(() => {
+    setDetail(null);
+    if (typeof window !== 'undefined' && window.location.hash.startsWith('#feature-')) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+    const target = triggerRef.current ?? previousFocusRef.current;
+    triggerRef.current = null;
+    previousFocusRef.current = null;
+    window.requestAnimationFrame(() => target?.focus());
+  }, []);
+
+  const openDetail = useCallback(
+    (row: MatrixRow, rowSection: MatrixSection, trigger?: HTMLElement | null) => {
+      if (trigger) triggerRef.current = trigger;
+      else if (!triggerRef.current) previousFocusRef.current = document.activeElement as HTMLElement | null;
+      setDetail({ row, section: rowSection });
+      if (typeof window !== 'undefined' && window.location.hash !== `#${featureHash(row)}`) {
+        window.history.replaceState(
+          null,
+          '',
+          `${window.location.pathname}${window.location.search}#${featureHash(row)}`,
+        );
+      }
+    },
+    [],
+  );
+
+  // Shareable filter state: read ?q=&status=&section=&view= after hydration
+  // and write changes back with replaceState.
+  useEffect(() => {
+    const params = readQueryParams();
+    const nextQuery = params.get('q') ?? '';
+    const nextStatus = params.get('status');
+    const nextSection = params.get('section');
+    const nextView = params.get('view');
+
+    setQuery(nextQuery);
+    if (nextStatus === 'ready' || nextStatus === 'partial' || nextStatus === 'missing' || nextStatus === 'unknown') {
+      setStatus(nextStatus);
+    }
+    if (nextSection && featureMatrix.sections.some((item) => item.id === nextSection)) {
+      setSection(nextSection);
+    }
+    if (nextView === 'list' || nextView === 'board') setView(nextView);
+    setUrlReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!urlReady) return;
+    replaceQueryParams({
+      q: query.trim() || undefined,
+      status: status === 'all' ? undefined : status,
+      section: section === 'all' ? undefined : section,
+      view: view === 'list' ? undefined : view,
+    });
+  }, [urlReady, query, status, section, view]);
+
+  // A link like #feature-section-1-row-2 comes from the site search or from a
+  // shared URL: open the matching detail panel after hydration.
+  useEffect(() => {
+    const openFromHash = () => {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (!hash.startsWith('feature-')) return;
+      const id = hash.slice('feature-'.length);
+      for (const item of featureMatrix.sections) {
+        const row = item.rows.find((candidate) => candidate.id === id);
+        if (row) {
+          previousFocusRef.current = document.activeElement as HTMLElement | null;
+          setDetail({ row, section: item });
+          return;
+        }
+      }
+    };
+
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
 
   useEffect(() => {
     if (!detail) return;
 
     closeRef.current?.focus();
+    setLinkCopied(false);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDetail(null);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeDetail();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const root = asideRef.current;
+      if (!root) return;
+      const focusable = Array.from(
+        root.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      ).filter((element) => element.offsetParent !== null);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !root.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !root.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     const previousOverflow = document.body.style.overflow;
 
@@ -211,7 +334,7 @@ export function FeatureMatrix() {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [detail]);
+  }, [detail, closeDetail]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -247,6 +370,7 @@ export function FeatureMatrix() {
 
   const board = useMemo(() => {
     const order: MatrixStatus[] = ['ready', 'partial', 'missing'];
+    if (featureMatrix.totals.unknown > 0) order.push('unknown');
     return order.map((itemStatus) => ({
       status: itemStatus,
       rows: sections.flatMap((item) =>
@@ -260,6 +384,8 @@ export function FeatureMatrix() {
   const totals = featureMatrix.totals;
   const fetchedAt = featureMatrix.fetchedAt.slice(0, 10);
   const shortSha = featureMatrix.sha256.slice(0, 7);
+  const hasUnknown = totals.unknown > 0;
+  const fetchedDate = featureMatrix.fetchedAt;
 
   function reset() {
     setQuery('');
@@ -270,7 +396,7 @@ export function FeatureMatrix() {
   function statusLabel(value: MatrixStatus) {
     if (value === 'ready') return t.ready;
     if (value === 'missing') return t.missing;
-    if (value === 'unknown') return t.partial;
+    if (value === 'unknown') return t.unknown;
     return t.partial;
   }
 
@@ -279,7 +405,20 @@ export function FeatureMatrix() {
     { id: 'ready', label: t.ready, count: totals.ready, icon: Check },
     { id: 'partial', label: t.partial, count: totals.partial, icon: CircleDashed },
     { id: 'missing', label: t.missing, count: totals.missing, icon: Minus },
+    ...(hasUnknown
+      ? [{ id: 'unknown' as Filter, label: t.unknown, count: totals.unknown, icon: CircleHelp }]
+      : []),
   ];
+
+  async function copyLink(row: MatrixRow) {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 1600);
+    } catch {
+      setLinkCopied(false);
+    }
+  }
 
   const empty = sections.length === 0;
 
@@ -303,12 +442,21 @@ export function FeatureMatrix() {
             <strong>{totals.missing}</strong>
             <span>{t.missing}</span>
           </div>
+          {hasUnknown ? (
+            <div className="cw-matrix-score cw-matrix-score-unknown">
+              <strong>{totals.unknown}</strong>
+              <span>{t.unknown}</span>
+            </div>
+          ) : null}
         </div>
 
         <div className="cw-matrix-bar" aria-hidden="true">
           <span className="is-ready" style={{ width: `${(totals.ready / totals.total) * 100}%` }} />
           <span className="is-partial" style={{ width: `${(totals.partial / totals.total) * 100}%` }} />
           <span className="is-missing" style={{ width: `${(totals.missing / totals.total) * 100}%` }} />
+          {hasUnknown ? (
+            <span className="is-unknown" style={{ width: `${(totals.unknown / totals.total) * 100}%` }} />
+          ) : null}
         </div>
       </div>
 
@@ -401,7 +549,7 @@ export function FeatureMatrix() {
           {sections.map((item) => (
             <section className="cw-matrix-section" key={item.id}>
               <div className="cw-matrix-section-head">
-                <h3>{getSectionTitle(item.title, lang)}</h3>
+                <h2>{getSectionTitle(item.title, lang)}</h2>
                 <span>
                   {item.rows.length} / {item.counts.total} {t.rows}
                 </span>
@@ -413,9 +561,10 @@ export function FeatureMatrix() {
                   return (
                     <button
                       type="button"
+                      id={featureHash(row)}
                       className={`cw-matrix-row is-${row.status}`}
                       key={row.id}
-                      onClick={() => setDetail({ row, section: item })}
+                      onClick={(event) => openDetail(row, item, event.currentTarget)}
                       aria-label={`${row.name} — ${t.openNote}`}
                     >
                       <span className="cw-matrix-row-head">
@@ -443,7 +592,7 @@ export function FeatureMatrix() {
               <section className={`cw-matrix-column is-${column.status}`} key={column.status}>
                 <header className="cw-matrix-column-head">
                   <Icon size={12} strokeWidth={2} aria-hidden="true" />
-                  <h3>{statusLabel(column.status)}</h3>
+                  <h2>{statusLabel(column.status)}</h2>
                   <span>{column.rows.length}</span>
                 </header>
 
@@ -453,7 +602,7 @@ export function FeatureMatrix() {
                       type="button"
                       className={`cw-matrix-card is-${row.status}`}
                       key={row.id}
-                      onClick={() => setDetail({ row, section: item })}
+                      onClick={(event) => openDetail(row, item, event.currentTarget)}
                       aria-label={`${row.name} — ${t.openNote}`}
                     >
                       <span className="cw-matrix-card-title">{row.name}</span>
@@ -494,7 +643,7 @@ export function FeatureMatrix() {
           {featureMatrix.branch} · {t.commit} <code>{shortSha}</code>
         </span>
         <span>
-          {t.updated}: <time dateTime={featureMatrix.fetchedAt}>{fetchedAt}</time>
+          {t.updated}: <time dateTime={fetchedDate}>{fetchedAt}</time>
         </span>
       </div>
 
@@ -508,10 +657,11 @@ export function FeatureMatrix() {
           className="cw-matrix-overlay"
           role="presentation"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setDetail(null);
+            if (event.target === event.currentTarget) closeDetail();
           }}
         >
           <aside
+            ref={asideRef}
             className="cw-matrix-detail"
             role="dialog"
             aria-modal="true"
@@ -523,10 +673,20 @@ export function FeatureMatrix() {
               </span>
               {detail.row.stage ? <code>{detail.row.stage}</code> : null}
               <button
+                type="button"
+                className="cw-matrix-detail-link"
+                onClick={() => copyLink(detail.row)}
+                aria-label={linkCopied ? t.linkCopied : t.copyLink}
+                title={linkCopied ? t.linkCopied : t.copyLink}
+              >
+                <Link2 size={13} aria-hidden="true" />
+                <span aria-live="polite">{linkCopied ? t.linkCopied : t.copyLink}</span>
+              </button>
+              <button
                 ref={closeRef}
                 type="button"
                 className="cw-matrix-detail-close"
-                onClick={() => setDetail(null)}
+                onClick={closeDetail}
                 aria-label={t.close}
               >
                 <X size={15} aria-hidden="true" />

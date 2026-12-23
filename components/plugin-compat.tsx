@@ -1,5 +1,9 @@
-﻿import { AlertTriangle, ArrowUpRight, Check, X } from 'lucide-react';
+﻿'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, ArrowUpRight, Check, Search, X } from 'lucide-react';
 import type { Lang } from '@/lib/i18n';
+import { readQueryParams, replaceQueryParams } from '@/lib/url-params';
 import {
   pluginData,
   pluginGate,
@@ -9,6 +13,15 @@ import {
   type PluginEntry,
   type PluginStatus,
 } from '@/lib/plugins';
+
+type StatusFilter = 'all' | PluginStatus;
+type Sort = 'default' | 'name' | 'status';
+
+const statusOrder: Record<PluginStatus, number> = {
+  works: 0,
+  partial: 1,
+  unsupported: 2,
+};
 
 const ui = {
   ru: {
@@ -38,6 +51,17 @@ const ui = {
     matrix: 'Фич-матрица',
     dev: 'Разработка плагинов',
     about: 'О запуске плагинов',
+    search: 'Поиск по плагину, описанию или ограничению',
+    clear: 'Очистить поиск',
+    filter: 'Статус',
+    all: 'Все',
+    sort: 'Сортировка',
+    sortDefault: 'Как в списке',
+    sortName: 'По имени',
+    sortStatus: 'По статусу',
+    found: (shown: number, total: number) => `Показано ${shown} из ${total}`,
+    empty: 'Ничего не найдено. Измените запрос или сбросьте фильтры.',
+    reset: 'Сбросить фильтры',
   },
   en: {
     tested: 'plugins',
@@ -66,6 +90,17 @@ const ui = {
     matrix: 'Feature matrix',
     dev: 'Plugin development',
     about: 'Running plugins',
+    search: 'Search by plugin, summary or limit',
+    clear: 'Clear search',
+    filter: 'Status',
+    all: 'All',
+    sort: 'Sort',
+    sortDefault: 'List order',
+    sortName: 'By name',
+    sortStatus: 'By status',
+    found: (shown: number, total: number) => `Showing ${shown} of ${total}`,
+    empty: 'Nothing matched. Try another query or reset the filters.',
+    reset: 'Reset filters',
   },
 } as const;
 
@@ -92,7 +127,11 @@ function PluginCard({ plugin, locale }: { plugin: PluginEntry; locale: Lang }) {
   const limits = plugin.limits[locale];
 
   return (
-    <article className={`cw-compat-card is-${plugin.status}`}>
+    <article
+      id={`plugin-${plugin.id}`}
+      tabIndex={-1}
+      className={`cw-compat-card is-${plugin.status}`}
+    >
       <header className="cw-compat-head">
         <div className="cw-compat-name">
           <h2>{plugin.name}</h2>
@@ -145,6 +184,33 @@ function PluginCard({ plugin, locale }: { plugin: PluginEntry; locale: Lang }) {
 export function PluginCompatibility({ lang }: { lang: Lang }) {
   const t = ui[lang];
   const totals = pluginTotals();
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [sort, setSort] = useState<Sort>('default');
+  const [urlReady, setUrlReady] = useState(false);
+
+  useEffect(() => {
+    const params = readQueryParams();
+    const nextQuery = params.get('q') ?? '';
+    const nextStatus = params.get('status');
+    const nextSort = params.get('sort');
+    setQuery(nextQuery);
+    if (nextStatus === 'works' || nextStatus === 'partial' || nextStatus === 'unsupported') {
+      setStatusFilter(nextStatus);
+    }
+    if (nextSort === 'name' || nextSort === 'status' || nextSort === 'default') setSort(nextSort);
+    setUrlReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!urlReady) return;
+    replaceQueryParams({
+      q: query.trim() || undefined,
+      status: statusFilter === 'all' ? undefined : statusFilter,
+      sort: sort === 'default' ? undefined : sort,
+    });
+  }, [urlReady, query, statusFilter, sort]);
+
   const gateIssues = pluginGate
     ? pluginGate.failures.length > 0
       ? pluginGate.failures
@@ -152,6 +218,60 @@ export function PluginCompatibility({ lang }: { lang: Lang }) {
     : [];
   const gateIssuesLabel =
     pluginGate && pluginGate.failures.length > 0 ? t.gateFailures : t.gateExcluded;
+
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const counts = useMemo(() => {
+    const result: Record<StatusFilter, number> = {
+      all: pluginData.plugins.length,
+      works: 0,
+      partial: 0,
+      unsupported: 0,
+    };
+    for (const plugin of pluginData.plugins) result[plugin.status] += 1;
+    return result;
+  }, []);
+
+  const visible = useMemo(() => {
+    const matched = pluginData.plugins.filter((plugin) => {
+      if (statusFilter !== 'all' && plugin.status !== statusFilter) return false;
+      if (terms.length === 0) return true;
+      const haystack = [
+        plugin.name,
+        plugin.version,
+        plugin.summary[lang],
+        plugin.details[lang].join(' '),
+        plugin.limits[lang].join(' '),
+        pluginKindLabels[plugin.kind][lang],
+        pluginStatusLabels[plugin.status][lang],
+      ]
+        .join(' ')
+        .toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
+
+    if (sort === 'name') return [...matched].sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'status') {
+      return [...matched].sort(
+        (a, b) => statusOrder[a.status] - statusOrder[b.status] || a.name.localeCompare(b.name),
+      );
+    }
+    return matched;
+  }, [lang, sort, statusFilter, terms]);
+
+  const filtered = query.trim() !== '' || statusFilter !== 'all' || sort !== 'default';
+
+  function reset() {
+    setQuery('');
+    setStatusFilter('all');
+    setSort('default');
+  }
+
+  const filters: { id: StatusFilter; label: string }[] = [
+    { id: 'all', label: t.all },
+    { id: 'works', label: pluginStatusLabels.works[lang] },
+    { id: 'partial', label: pluginStatusLabels.partial[lang] },
+    { id: 'unsupported', label: pluginStatusLabels.unsupported[lang] },
+  ];
 
   return (
     <div className="cw-compat">
@@ -171,7 +291,15 @@ export function PluginCompatibility({ lang }: { lang: Lang }) {
         <div className="cw-compat-stat">
           <strong>{pluginData.testedAt}</strong>
           <span>
-            {t.verifiedOn} {pluginData.coreSha.slice(0, 8)}
+            {t.verifiedOn}{' '}
+            <a
+              href={`https://github.com/chunkwake/core/commit/${pluginData.coreSha}`}
+              target="_blank"
+              rel="noreferrer"
+              className="cw-compat-sha"
+            >
+              {pluginData.coreSha.slice(0, 8)}
+            </a>
           </span>
         </div>
       </div>
@@ -232,11 +360,71 @@ export function PluginCompatibility({ lang }: { lang: Lang }) {
         </section>
       ) : null}
 
-      <div className="cw-compat-grid">
-        {pluginData.plugins.map((plugin) => (
-          <PluginCard key={plugin.id} plugin={plugin} locale={lang} />
-        ))}
+      <div className="cw-compat-toolbar">
+        <label className="cw-compat-search">
+          <Search size={14} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t.search}
+            aria-label={t.search}
+          />
+          {query ? (
+            <button type="button" onClick={() => setQuery('')} aria-label={t.clear}>
+              <X size={13} aria-hidden="true" />
+            </button>
+          ) : null}
+        </label>
+
+        <div className="cw-compat-filters" role="group" aria-label={t.filter}>
+          {filters.map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              className={`cw-compat-chip${statusFilter === filter.id ? ' is-active' : ''} is-${filter.id}`}
+              aria-pressed={statusFilter === filter.id}
+              onClick={() => setStatusFilter(filter.id)}
+            >
+              {filter.label}
+              <span>{counts[filter.id]}</span>
+            </button>
+          ))}
+        </div>
+
+        <label className="cw-compat-sort">
+          <span>{t.sort}</span>
+          <select value={sort} onChange={(event) => setSort(event.target.value as Sort)}>
+            <option value="default">{t.sortDefault}</option>
+            <option value="status">{t.sortStatus}</option>
+            <option value="name">{t.sortName}</option>
+          </select>
+        </label>
       </div>
+
+      <div className="cw-compat-count" aria-live="polite">
+        <span>{t.found(visible.length, pluginData.plugins.length)}</span>
+        {filtered ? (
+          <button type="button" className="cw-compat-reset" onClick={reset}>
+            {t.reset}
+          </button>
+        ) : null}
+      </div>
+
+      {visible.length > 0 ? (
+        <div className="cw-compat-grid">
+          {visible.map((plugin) => (
+            <PluginCard key={plugin.id} plugin={plugin} locale={lang} />
+          ))}
+        </div>
+      ) : (
+        <div className="cw-compat-empty">
+          <p>{t.empty}</p>
+          <button type="button" className="cw-btn" onClick={reset}>
+            {t.reset}
+          </button>
+        </div>
+      )}
 
       <section className="cw-compat-note">
         <h2>{t.noteTitle}</h2>

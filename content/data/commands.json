@@ -1,6 +1,6 @@
 {
   "source": "https://raw.githubusercontent.com/chunkwake/core/ver/26.3/docs/commands.md",
-  "fetchedAt": "2026-11-13T02:23:03.878Z",
+  "fetchedAt": "2026-12-23T08:22:49.595Z",
   "groups": [
     {
       "id": "player",
@@ -493,6 +493,104 @@
             "ru": "`give players … loot`, `spawn <pos> loot`, `insert <pos> loot`, `replace block <pos> <slot> [count] loot`. Ключ — путь от `loot_table`. `kill`, `fish`, `mine` требуют источник урона или удочку. `replace entity` не объявлен.",
             "en": "`give players … loot`, `spawn <pos> loot`, `insert <pos> loot`, `replace block <pos> <slot> [count] loot`. The key is a path under `loot_table`. `kill`, `fish` and `mine` need a damage source or a fishing rod. `replace entity` is not declared."
           }
+        },
+        {
+          "name": "compute",
+          "usage": "compute",
+          "level": 2,
+          "summary": {
+            "ru": "посчитать провайдер числа",
+            "en": "посчитать провайдер числа"
+          },
+          "difference": {
+            "ru": "default, block <pos> или entity <цель>, затем integer <провайдер> или float <провайдер> [масштаб]. Число, {snbt} или id провайдера. store result получает целое (float — пол вниз после масштаба), store success — 1 и при нуле. Деление на ноль — command.compute.result.*.invalid. environment_attribute читает числовой атрибут окружения: значение по умолчанию, измерение, биом и таймлайн по времени суток; дождь затемняет gameplay/sky_light_level. Нечисловой атрибут — ошибка. enchantment_level считает amount от уровня чар в контексте лута; у /compute этого параметра нет, поэтому результат недействителен",
+            "en": "default, block <pos> или entity <цель>, затем integer <провайдер> или float <провайдер> [масштаб]. Число, {snbt} или id провайдера. store result получает целое (float — пол вниз после масштаба), store success — 1 и при нуле. Деление на ноль — command.compute.result.*.invalid. environment_attribute читает числовой атрибут окружения: значение по умолчанию, измерение, биом и таймлайн по времени суток; дождь затемняет gameplay/sky_light_level. Нечисловой атрибут — ошибка. enchantment_level считает amount от уровня чар в контексте лута; у /compute этого параметра нет, поэтому результат недействителен"
+          },
+          "untranslated": true
+        },
+        {
+          "name": "datapack",
+          "usage": "datapack list [available|enabled] / enable <name> / disable <name> / create <id> <description>",
+          "level": 2,
+          "summary": {
+            "ru": "датапаки мира",
+            "en": "датапаки мира"
+          },
+          "difference": {
+            "ru": "список в <world>/datapacks/.chunkwake-enabled.json; create пишет pack.mcmeta",
+            "en": "список в <world>/datapacks/.chunkwake-enabled.json; create пишет pack.mcmeta"
+          },
+          "untranslated": true
+        },
+        {
+          "name": "function",
+          "usage": "function <name> [{nbt}|with block|entity|storage <source> [<path>]]",
+          "level": 2,
+          "summary": {
+            "ru": "выполнить .mcfunction или тег",
+            "en": "выполнить .mcfunction или тег"
+          },
+          "difference": {
+            "ru": "файлы из датапаков; вложенность до 64. Строка с $ без аргументов пропускается. $(ключ) берётся из составного тега (строка без кавычек), $$ — один $; нет ключа — ошибка",
+            "en": "файлы из датапаков; вложенность до 64. Строка с $ без аргументов пропускается. $(ключ) берётся из составного тега (строка без кавычек), $$ — один $; нет ключа — ошибка"
+          },
+          "untranslated": true
+        },
+        {
+          "name": "schedule",
+          "usage": "schedule function <name> <time> [append|replace] / clear <name>",
+          "level": 2,
+          "summary": {
+            "ru": "отложенный запуск функции",
+            "en": "отложенный запуск функции"
+          },
+          "difference": {
+            "ru": "очередь по game_time",
+            "en": "очередь по game_time"
+          },
+          "untranslated": true
+        },
+        {
+          "name": "fetchprofile",
+          "usage": "fetchprofile",
+          "level": 2,
+          "summary": {
+            "ru": "профиль игрока",
+            "en": "профиль игрока"
+          },
+          "difference": {
+            "ru": "entity показывает профиль игрока как есть и сеть не трогает; у моба — commands.fetchprofile.no_profile. name и id сначала берут уже зашедшего игрока, иначе спрашивают Mojang (имя через api.minecraftservices.com, текстуры через session server). Успех — четыре зелёные ссылки: скопировать SNBT профиля, выдать player_head, призвать mannequin, скопировать компонент с головой",
+            "en": "entity показывает профиль игрока как есть и сеть не трогает; у моба — commands.fetchprofile.no_profile. name и id сначала берут уже зашедшего игрока, иначе спрашивают Mojang (имя через api.minecraftservices.com, текстуры через session server). Успех — четыре зелёные ссылки: скопировать SNBT профиля, выдать player_head, призвать mannequin, скопировать компонент с головой"
+          },
+          "untranslated": true
+        },
+        {
+          "name": "test",
+          "usage": "test",
+          "level": 2,
+          "summary": {
+            "ru": "игровые тесты",
+            "en": "игровые тесты"
+          },
+          "difference": {
+            "ru": "create ставит test_instance_block в точке выполнения: без размера это 5×5×5, одна ось — куб, три оси — ширина, высота и глубина; ось вне 1…48 — commands.test.error.too_large и блок не пишется. clearall (радиус 200), clearthese (200) и clearthat (блок под прицелом) снимают маркеры; reset* с теми же радиусами (resetclosest — 15) заново ставит шаблон, если он есть у экземпляра. locate ищет уже поставленные маркеры. run берёт test_instance из датапака: шаблон ставится, функция запускается от угла площадки. У теста без функции команда сразу отвечает commands.test.run.running, а тик мира смотрит площадку: accept — commands.test.summary, fail или конец max_ticks (иначе 100; setup_ticks сначала только ждут) — commands.test.summary.failed. stop снимает ожидающие площадки этого измерения и отвечает commands.test.summary с их числом; пустая очередь — commands.test.no_tests. store result у clear и reset — число площадок",
+            "en": "create ставит test_instance_block в точке выполнения: без размера это 5×5×5, одна ось — куб, три оси — ширина, высота и глубина; ось вне 1…48 — commands.test.error.too_large и блок не пишется. clearall (радиус 200), clearthese (200) и clearthat (блок под прицелом) снимают маркеры; reset* с теми же радиусами (resetclosest — 15) заново ставит шаблон, если он есть у экземпляра. locate ищет уже поставленные маркеры. run берёт test_instance из датапака: шаблон ставится, функция запускается от угла площадки. У теста без функции команда сразу отвечает commands.test.run.running, а тик мира смотрит площадку: accept — commands.test.summary, fail или конец max_ticks (иначе 100; setup_ticks сначала только ждут) — commands.test.summary.failed. stop снимает ожидающие площадки этого измерения и отвечает commands.test.summary с их числом; пустая очередь — commands.test.no_tests. store result у clear и reset — число площадок"
+          },
+          "untranslated": true
+        },
+        {
+          "name": "jfr",
+          "usage": "jfr start|stop",
+          "level": 4,
+          "summary": {
+            "ru": "запись Java Flight Recorder в debug/server-*.jfr",
+            "en": "запись Java Flight Recorder в debug/server-*.jfr"
+          },
+          "difference": {
+            "ru": "Recording стандартного профиля default во встроенной JVM; start пишет debug/server-<дата>.jfr, stop останавливает запись и отдаёт кликабельный путь. Повторный start и stop без записи отвечают ванильными ошибками. Без встроенной JVM (нет плагинов/API) — commands.jfr.start.failed",
+            "en": "Recording стандартного профиля default во встроенной JVM; start пишет debug/server-<дата>.jfr, stop останавливает запись и отдаёт кликабельный путь. Повторный start и stop без записи отвечают ванильными ошибками. Без встроенной JVM (нет плагинов/API) — commands.jfr.start.failed"
+          },
+          "untranslated": true
         }
       ]
     },

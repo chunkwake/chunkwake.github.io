@@ -25,21 +25,21 @@ const ui = {
     vanillaNote: (value: string) => `у ванили ${value}`,
     paperNote: (value: string) => `у Paper ${value}`,
     methodTitle: 'Стенд и методика',
-    methodLead:
-      'Два независимых стенда. Лабораторный: 20 ботов, разминка 20 с, замер 45 с, по два прогона на сценарий. A/B: один бот, пять раундов по три 15-секундных окна, p99 по сырым тикам.',
+    methodLead: (v: { bots: number; warmup: number; duration: number; reps: number; rounds: number; windowSec: number }) =>
+      `Два независимых стенда. Лабораторный: ${v.bots} ботов, разминка ${v.warmup} с, замер ${v.duration} с, по ${v.reps} прогона на сценарий. A/B: один бот, ${v.rounds} раундов по три ${v.windowSec}-секундных окна, p99 по сырым тикам.`,
     dates: 'Даты и повторы',
     datesValue: (lab: string, ab: string) => `лаборатория ${lab} · A/B ${ab}`,
     labTitle: 'Лабораторный стенд',
-    labLead:
-      'Плоский мир, обзор 2, Java 25 (Temurin) с настройками по умолчанию. Вход — p95 задержки подключения; MSPT и память — из того же прогона. Ниже — лучше.',
+    labLead: (view: string, java: string) =>
+      `Плоский мир, обзор ${view}, ${java} с настройками по умолчанию. Вход — p95 задержки подключения; MSPT и память — из того же прогона. Ниже — лучше.`,
     labColumns: { scenario: 'Сценарий', p95: 'Вход p95', mspt: 'MSPT', memory: 'Память', tps: 'TPS' },
     chunkwake: 'Chunkwake',
     vanilla: 'Ваниль 26.3',
     startup: (cw: string, vanilla: string) =>
       `Запуск сервера: Chunkwake ${cw} с, ваниль ${vanilla} с.`,
     abTitle: 'A/B: p99 и TPS',
-    abLead:
-      '5 независимых раундов на одном железе: свежие миры, release-сборка, один бот, `view-distance=8`, плоский мир, единственный плагин `PerfProbe` 1.2.',
+    abLead: (rounds: number) =>
+      `${rounds} независимых раундов на одном железе: свежие миры, release-сборка, один бот, view-distance=8, плоский мир, единственный плагин PerfProbe 1.2.`,
     abColumns: {
       scenario: 'Сценарий',
       cw: 'p99 Chunkwake',
@@ -120,20 +120,20 @@ py -3 scripts/analyze_ab_p99.py`,
     vanillaNote: (value: string) => `vanilla ${value}`,
     paperNote: (value: string) => `Paper ${value}`,
     methodTitle: 'Bench and method',
-    methodLead:
-      'Two independent benches. Lab: 20 bots, 20 s warmup, 45 s measurement, two runs per scenario. A/B: one bot, five rounds of three 15-second windows, p99 from raw ticks.',
+    methodLead: (v: { bots: number; warmup: number; duration: number; reps: number; rounds: number; windowSec: number }) =>
+      `Two independent benches. Lab: ${v.bots} bots, ${v.warmup} s warmup, ${v.duration} s measurement, ${v.reps} runs per scenario. A/B: one bot, ${v.rounds} rounds of three ${v.windowSec}-second windows, p99 from raw ticks.`,
     dates: 'Dates and repeats',
     datesValue: (lab: string, ab: string) => `lab ${lab} · A/B ${ab}`,
     labTitle: 'Lab bench',
-    labLead:
-      'Flat world, view distance 2, Java 25 (Temurin) with default JVM settings. Join is p95 connection latency; MSPT and memory come from the same run. Lower is better.',
+    labLead: (view: string, java: string) =>
+      `Flat world, view distance ${view}, ${java} with default JVM settings. Join is p95 connection latency; MSPT and memory come from the same run. Lower is better.`,
     labColumns: { scenario: 'Scenario', p95: 'Join p95', mspt: 'MSPT', memory: 'Memory', tps: 'TPS' },
     chunkwake: 'Chunkwake',
     vanilla: 'Vanilla 26.3',
     startup: (cw: string, vanilla: string) => `Server startup: Chunkwake ${cw} s, vanilla ${vanilla} s.`,
     abTitle: 'A/B: p99 and TPS',
-    abLead:
-      '5 independent rounds on one machine: fresh worlds, release build, one bot, `view-distance=8`, flat world, the only plugin is `PerfProbe` 1.2.',
+    abLead: (rounds: number) =>
+      `${rounds} independent rounds on one machine: fresh worlds, release build, one bot, view-distance=8, flat world, the only plugin is PerfProbe 1.2.`,
     abColumns: {
       scenario: 'Scenario',
       cw: 'p99 Chunkwake',
@@ -215,10 +215,16 @@ function renderInline(value: string) {
   );
 }
 
-function shortDate(value: string | null | undefined) {
+function shortDate(value: string | null | undefined, locale: Lang) {
   if (!value) return '—';
-  const [year, month, day] = value.split('-');
-  return day ? `${day}.${month}.${year}` : value;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString(locale === 'en' ? 'en-GB' : 'ru-RU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }
 
 export function BenchmarkReport({ lang }: { lang: string }) {
@@ -229,9 +235,25 @@ export function BenchmarkReport({ lang }: { lang: string }) {
       ? { ms: 'мс', mib: 'МиБ', mb: 'МБ', kb: 'КБ' }
       : { ms: 'ms', mib: 'MiB', mb: 'MB', kb: 'KB' };
 
-  const labDate = shortDate(benchmarksData.lab?.date);
-  const abDate = shortDate(benchmarksData.ab?.date);
+  const labDate = shortDate(benchmarksData.lab?.date, locale);
+  const abDate = shortDate(benchmarksData.ab?.date, locale);
   const rounds = benchmarksData.ab?.rounds ?? 5;
+  const lab = benchmarksData.lab;
+  const hardware = benchmarksData.hardware ?? {
+    cpu: 'Ryzen 9 7945HX',
+    os: 'Windows 11',
+    build: 'release',
+  };
+  const method = {
+    bots: lab?.bots ?? 20,
+    warmup: lab?.warmup ?? 20,
+    duration: lab?.duration ?? 45,
+    reps: lab?.repetitions ?? 2,
+    rounds,
+    windowSec: Math.round((benchmarksData.ab?.windowMs ?? 15000) / 1000),
+  };
+  const labView = lab?.view ?? '2';
+  const labJava = lab?.java ?? 'Java 25 (Temurin)';
   const startup = benchmarksData.lab?.startup ?? { chunkwake: '0.6–0.9', vanilla: '6.6–11.4' };
   const join = labScenarios.find((scenario) => scenario.id === 'join');
   const cows = abScenarios.find((scenario) => scenario.id === 'cows1000');
@@ -288,32 +310,36 @@ export function BenchmarkReport({ lang }: { lang: string }) {
         <div className="cw-bench-section-head">
           <div>
             <h2>{t.methodTitle}</h2>
-            <p>{renderInline(t.methodLead)}</p>
+            <p>{renderInline(t.methodLead(method))}</p>
           </div>
           <Cpu size={18} aria-hidden="true" />
         </div>
         <dl className="cw-bench-specs">
           <div>
             <dt>CPU</dt>
-            <dd>Ryzen 9 7945HX</dd>
+            <dd>{hardware.cpu}</dd>
           </div>
           <div>
             <dt>{locale === 'ru' ? 'ОС' : 'OS'}</dt>
-            <dd>Windows 11</dd>
+            <dd>{hardware.os}</dd>
           </div>
           <div>
             <dt>{locale === 'ru' ? 'Сборка' : 'Build'}</dt>
             <dd>
-              <code>release</code>
+              <code>{hardware.build}</code>
             </dd>
           </div>
           <div>
             <dt>{locale === 'ru' ? 'Мир' : 'World'}</dt>
-            <dd>{locale === 'ru' ? 'плоский, обзор 2 / 8' : 'flat, view 2 / 8'}</dd>
+            <dd>
+              {locale === 'ru'
+                ? `плоский, обзор ${labView} / 8`
+                : `flat, view ${labView} / 8`}
+            </dd>
           </div>
           <div>
-            <dt>{locale === 'ru' ? 'Java' : 'Java'}</dt>
-            <dd>Temurin 25</dd>
+            <dt>Java</dt>
+            <dd>{labJava}</dd>
           </div>
           <div>
             <dt>{t.dates}</dt>
@@ -326,7 +352,7 @@ export function BenchmarkReport({ lang }: { lang: string }) {
         <div className="cw-bench-section-head">
           <div>
             <h2>{t.abTitle}</h2>
-            <p>{renderInline(t.abLead)}</p>
+            <p>{renderInline(t.abLead(rounds))}</p>
           </div>
           <Gauge size={18} aria-hidden="true" />
         </div>
@@ -390,7 +416,7 @@ export function BenchmarkReport({ lang }: { lang: string }) {
         <div className="cw-bench-section-head">
           <div>
             <h2>{t.labTitle}</h2>
-            <p>{t.labLead}</p>
+            <p>{t.labLead(labView, labJava)}</p>
           </div>
           <Terminal size={18} aria-hidden="true" />
         </div>
@@ -593,14 +619,14 @@ export function BenchmarkReport({ lang }: { lang: string }) {
           </div>
           <Terminal size={18} aria-hidden="true" />
         </div>
-        <CodeBlock code={t.code} lang="bash" title={t.labCodeTitle} badge="shell" />
+        <CodeBlock code={t.code} lang="bash" title={t.labCodeTitle} badge="shell" uiLang={locale} />
         <div className="cw-bench-links">
           <a href={`/${locale}/docs/lab`}>{locale === 'ru' ? 'Лаборатория' : 'Laboratory'} →</a>
           <a href={links.perf} target="_blank" rel="noreferrer">
             docs/perf.md ↗
           </a>
         </div>
-        <CodeBlock code={t.abCode} lang="powershell" title={t.abCodeTitle} badge="shell" />
+        <CodeBlock code={t.abCode} lang="powershell" title={t.abCodeTitle} badge="shell" uiLang={locale} />
         <div className="cw-bench-links">
           <a href={`${links.github}/tree/ver/26.3/benchmarks/ab-p99`} target="_blank" rel="noreferrer">
             benchmarks/ab-p99 ↗

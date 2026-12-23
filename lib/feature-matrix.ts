@@ -50,6 +50,10 @@ const sectionTitles: Record<string, Record<Lang, string>> = {
   'Игрок и команды': { ru: 'Игрок и команды', en: 'Player and commands' },
   'Не начато': { ru: 'Не начато', en: 'Not started' },
   'Плагины (Paper API)': { ru: 'Плагины (Paper API)', en: 'Plugins (Paper API)' },
+  'Ранее не начатое (аудит 2026-11-08)': {
+    ru: 'Ранее не начатое (аудит 2026-11-08)',
+    en: 'Previously not started (2026-11-08 audit)',
+  },
 };
 
 export function getSectionTitle(title: string, lang: Lang) {

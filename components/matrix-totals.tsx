@@ -13,7 +13,13 @@ export function MatrixTotals() {
     return (
       <p>
         Feature matrix: <strong>{totals.ready}</strong> mechanics ready, <strong>{totals.partial}</strong>{' '}
-        partial, <strong>{totals.missing}</strong> not started. Line-by-line status is on the{' '}
+        partial, <strong>{totals.missing}</strong> not started
+        {totals.unknown > 0 ? (
+          <>
+            , <strong>{totals.unknown}</strong> unknown
+          </>
+        ) : null}
+        . Line-by-line status is on the{' '}
         <Link href="/en/docs/feature-matrix">feature matrix page</Link>.
       </p>
     );
@@ -22,7 +28,13 @@ export function MatrixTotals() {
   return (
     <p>
       В фич-матрице: <strong>{totals.ready}</strong> механик готово, <strong>{totals.partial}</strong>{' '}
-      частично, <strong>{totals.missing}</strong> не начато. Построчные статусы — на{' '}
+      частично, <strong>{totals.missing}</strong> не начато
+      {totals.unknown > 0 ? (
+        <>
+          , <strong>{totals.unknown}</strong> с нераспознанным статусом
+        </>
+      ) : null}
+      . Построчные статусы — на{' '}
       <Link href="/ru/docs/feature-matrix">странице фич-матрицы</Link>.
     </p>
   );

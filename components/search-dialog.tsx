@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStaticSearch } from 'fumadocs-core/search/client';
+import { commandAnchor } from '@/lib/commands';
 import commandsData from '@/content/data/commands.json';
 
 type RawItem = {
@@ -30,6 +31,8 @@ type CommandGroup = {
     name: string;
     usage: string;
     summary: Record<'ru' | 'en', string>;
+    difference: Record<'ru' | 'en', string>;
+    extension?: boolean;
   }[];
 };
 
@@ -44,6 +47,9 @@ const quickLinks = {
     ['Замеры', '/ru/benchmarks'],
     ['Статус', '/ru/status'],
     ['Скачать', '/ru/download'],
+    ['Миграция', '/ru/docs/migrating'],
+    ['Фич-матрица', '/ru/docs/feature-matrix'],
+    ['Поддержка', '/ru/support'],
   ],
   en: [
     ['Documentation', '/en/docs'],
@@ -55,8 +61,19 @@ const quickLinks = {
     ['Benchmarks', '/en/benchmarks'],
     ['Status', '/en/status'],
     ['Download', '/en/download'],
+    ['Migration', '/en/docs/migrating'],
+    ['Feature matrix', '/en/docs/feature-matrix'],
+    ['Support', '/en/support'],
   ],
 } as const;
+
+function pluralRu(count: number, forms: [string, string, string]) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return forms[0];
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return forms[1];
+  return forms[2];
+}
 
 const ui = {
   ru: {
@@ -69,8 +86,9 @@ const ui = {
     navigation: 'навигация',
     open: 'открыть',
     closeKey: 'закрыть',
-    results: 'результатов',
-    linksLabel: 'быстрых ссылок',
+    resultsLabel: (count: number) => `${count} ${pluralRu(count, ['результат', 'результата', 'результатов'])}`,
+    linksLabel: (count: number) =>
+      `${count} ${pluralRu(count, ['быстрая ссылка', 'быстрые ссылки', 'быстрых ссылок'])}`,
     commandLabel: 'команда',
     error: 'Поиск недоступен. Попробуйте ещё раз.',
   },
@@ -84,8 +102,8 @@ const ui = {
     navigation: 'navigate',
     open: 'open',
     closeKey: 'close',
-    results: 'results',
-    linksLabel: 'quick links',
+    resultsLabel: (count: number) => `${count} ${count === 1 ? 'result' : 'results'}`,
+    linksLabel: (count: number) => `${count} quick ${count === 1 ? 'link' : 'links'}`,
     commandLabel: 'command',
     error: 'Search is unavailable. Try again.',
   },
@@ -106,21 +124,45 @@ function flattenItems(items: RawItem[]): RawItem[] {
 function commandRows(query: string, lang: 'ru' | 'en', label: string): Row[] {
   const needle = query.trim().toLowerCase().replace(/^[/>]\s*/, '');
   if (!needle) return [];
+  const terms = needle.split(/\s+/).filter(Boolean);
 
   const groups = (commandsData as { groups: CommandGroup[] }).groups;
   const matches: { score: number; row: Row }[] = [];
 
   for (const group of groups) {
     for (const command of group.commands) {
-      const name = command.name.toLowerCase();
-      const score = name === needle ? 0 : name.startsWith(needle) ? 1 : name.includes(needle) ? 2 : -1;
-      if (score < 0) continue;
+      // Search by name and aliases, arguments, translated description and
+      // the "difference from vanilla" note. A Russian query like «телепорт»
+      // must find /tp even though its name is Latin.
+      const names = command.name
+        .toLowerCase()
+        .split('/')
+        .map((name) => name.trim())
+        .filter(Boolean);
+      const haystack = [
+        command.name,
+        command.usage,
+        command.summary[lang],
+        command.difference[lang],
+        group.title[lang],
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!terms.every((term) => haystack.includes(term))) continue;
+
+      const score = names.includes(needle)
+        ? 0
+        : names.some((name) => name.startsWith(needle))
+          ? 1
+          : names.join(' ').includes(needle)
+            ? 2
+            : 3;
 
       matches.push({
         score,
         row: {
           id: `command-${command.name}`,
-          url: `/${lang}/docs/commands`,
+          url: `/${lang}/docs/commands/#${commandAnchor(command.name)}`,
           kind: 'command',
           title: `/${command.name}`,
           crumb: `${label} · ${group.title[lang]}`,
@@ -132,7 +174,7 @@ function commandRows(query: string, lang: 'ru' | 'en', label: string): Row[] {
 
   return matches
     .sort((a, b) => a.score - b.score || a.row.title.localeCompare(b.row.title))
-    .slice(0, 6)
+    .slice(0, 8)
     .map((match) => match.row);
 }
 
@@ -176,10 +218,12 @@ export default function SearchDialog({
   open,
   onOpenChange,
   lang,
+  initialQuery,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   lang: 'ru' | 'en';
+  initialQuery?: string;
 }) {
   const t = ui[lang];
   const router = useRouter();
@@ -192,6 +236,13 @@ export default function SearchDialog({
   const { search, onSearchChange, isLoading, data, error } = useStaticSearch({
     locale: lang,
   });
+  const initialApplied = useRef(false);
+
+  useEffect(() => {
+    if (!initialQuery || initialApplied.current) return;
+    initialApplied.current = true;
+    onSearchChange(initialQuery);
+  }, [initialQuery, onSearchChange]);
 
   const rows = useMemo(() => {
     const items = (data?.items ?? []) as RawItem[];
@@ -314,7 +365,7 @@ export default function SearchDialog({
           placeholder={t.placeholder}
           aria-label={t.label}
           role="combobox"
-          aria-expanded="true"
+          aria-expanded={displayRows.length > 0}
           aria-autocomplete="list"
           aria-haspopup="listbox"
           aria-controls="cw-search-list"
@@ -376,7 +427,9 @@ export default function SearchDialog({
         </span>
         <span className="cw-search-count">
           {displayRows.length > 0
-            ? `${displayRows.length} ${search.trim() ? t.results : t.linksLabel}`
+            ? search.trim()
+              ? t.resultsLabel(displayRows.length)
+              : t.linksLabel(displayRows.length)
             : ''}
         </span>
       </div>

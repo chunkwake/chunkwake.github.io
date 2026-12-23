@@ -12,8 +12,9 @@ import {
   Rocket,
   Users,
 } from 'lucide-react';
-import { benchmarks } from '@/lib/benchmarks';
+import { benchmarks as benchmarkMetrics, benchmarksData } from '@/lib/benchmarks';
 import type { Lang } from '@/lib/i18n';
+import { handleTabListKeyDown } from '@/lib/tablist';
 
 const icons = {
   startup: Rocket,
@@ -31,8 +32,8 @@ const ui = {
     lead: 'Одинаковый мир, боты и сценарии на обоих серверах. Переключайте замеры и смотрите, где появляется разница.',
     vanilla: 'Ваниль 26.3',
     chunkwake: 'Chunkwake',
-    method:
-      'Ryzen 9 7945HX, release: лабораторный стенд на 20 ботах (обзор 2, разминка 20 с, замер 45 с) и A/B p99 на 1000 коровах (5 раундов, обзор 8).',
+    method: (v: { cpu: string; build: string; bots: number; view: string; warmup: number; duration: number; rounds: number; windowSec: number }) =>
+      `${v.cpu}, ${v.build}: лабораторный стенд на ${v.bots} ботах (обзор ${v.view}, разминка ${v.warmup} с, замер ${v.duration} с) и A/B p99 на 1000 коровах (${v.rounds} раундов по ${v.windowSec} с).`,
     source: 'Полная методика и сырые данные',
     replay: 'Повторить',
     lower: 'Ниже — лучше',
@@ -44,8 +45,8 @@ const ui = {
     lead: 'The same world, bots and scenarios on both servers. Switch metrics to see where the difference appears.',
     vanilla: 'Vanilla 26.3',
     chunkwake: 'Chunkwake',
-    method:
-      'Ryzen 9 7945HX, release: the 20-bot lab bench (view 2, 20 s warmup, 45 s measurement) and the 1000-cow A/B p99 run (5 rounds, view 8).',
+    method: (v: { cpu: string; build: string; bots: number; view: string; warmup: number; duration: number; rounds: number; windowSec: number }) =>
+      `${v.cpu}, ${v.build}: the ${v.bots}-bot lab bench (view ${v.view}, ${v.warmup} s warmup, ${v.duration} s measurement) and the 1000-cow A/B p99 run (${v.rounds} rounds, ${v.windowSec} s windows).`,
     source: 'Full method and raw data',
     replay: 'Replay',
     lower: 'Lower is better',
@@ -55,7 +56,18 @@ const ui = {
 
 export function BenchmarkLab({ lang }: { lang: string }) {
   const t = ui[lang === 'en' ? 'en' : 'ru'];
-  const [active, setActive] = useState(benchmarks[0].id);
+  const benchmarks = benchmarkMetrics;
+  const method = {
+    cpu: benchmarksData.hardware?.cpu ?? 'Ryzen 9 7945HX',
+    build: benchmarksData.hardware?.build ?? 'release',
+    bots: benchmarksData.lab?.bots ?? 20,
+    view: benchmarksData.lab?.view ?? '2',
+    warmup: benchmarksData.lab?.warmup ?? 20,
+    duration: benchmarksData.lab?.duration ?? 45,
+    rounds: benchmarksData.ab?.rounds ?? 5,
+    windowSec: Math.round((benchmarksData.ab?.windowMs ?? 15000) / 1000),
+  };
+  const [active, setActive] = useState(benchmarkMetrics[0].id);
   const [round, setRound] = useState(0);
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -101,7 +113,12 @@ export function BenchmarkLab({ lang }: { lang: string }) {
       </div>
 
       <div className="cw-bench-panel">
-        <div className="cw-bench-tabs" role="tablist" aria-label={t.eyebrow}>
+        <div
+          className="cw-bench-tabs"
+          role="tablist"
+          aria-label={t.eyebrow}
+          onKeyDown={handleTabListKeyDown}
+        >
           {benchmarks.map((item) => {
             const Icon = icons[item.id as keyof typeof icons] ?? Rocket;
             return (
@@ -110,6 +127,7 @@ export function BenchmarkLab({ lang }: { lang: string }) {
                 type="button"
                 role="tab"
                 aria-selected={item.id === active}
+                tabIndex={item.id === active ? 0 : -1}
                 className={`cw-bench-tab${item.id === active ? ' is-active' : ''}`}
                 onClick={() => {
                   setActive(item.id);
@@ -177,7 +195,7 @@ export function BenchmarkLab({ lang }: { lang: string }) {
         <div className="cw-bench-foot">
           <Info size={12} aria-hidden="true" />
           <span>
-            {metric.detail[lang === 'en' ? 'en' : 'ru']} {t.method} {t.speed}{' '}
+            {metric.detail[lang === 'en' ? 'en' : 'ru']} {t.method(method)} {t.speed}{' '}
             <Link href={`/${lang}/benchmarks`}>
               {t.source} ↗
             </Link>

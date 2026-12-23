@@ -4,8 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import type { SiteCopy } from '@/lib/dictionary';
 import type { ReleaseAsset, ReleaseInfo } from '@/lib/release';
 import { formatBytes } from '@/lib/release';
-import { links } from '@/lib/shared';
+import { links, mcVersion } from '@/lib/shared';
 import { CopyButton } from '@/components/copy-button';
+import { handleTabListKeyDown } from '@/lib/tablist';
 
 type OS = 'windows' | 'linux';
 
@@ -23,6 +24,12 @@ const ui = {
     copyHash: 'Скопировать SHA-256',
     copied: 'Скопировано',
     build: 'Или собрать из исходников',
+    verify: 'Проверить SHA-256 после скачивания',
+    verifyNote:
+      'Сверьте хеш скачанного файла с суммой выше. Команды ниже используют имена файлов этого релиза.',
+    verifyWindows: 'Windows PowerShell',
+    verifyLinux: 'Linux и macOS',
+    copyVerify: 'Скопировать команду проверки',
   },
   en: {
     published: 'published',
@@ -37,6 +44,12 @@ const ui = {
     copyHash: 'Copy SHA-256',
     copied: 'Copied',
     build: 'Or build from source',
+    verify: 'Verify SHA-256 after download',
+    verifyNote:
+      'Compare the downloaded file hash with the checksum above. The commands below use the file names from this release.',
+    verifyWindows: 'Windows PowerShell',
+    verifyLinux: 'Linux and macOS',
+    copyVerify: 'Copy verification command',
   },
 } as const;
 
@@ -82,6 +95,20 @@ export function DownloadPanel({
   );
   const checksums = checksumFile(release);
   const platformLabel = os === 'windows' ? copy.download.windows : copy.download.linux;
+  const windowsName =
+    platformAssets(release, 'windows')[0]?.name ?? `chunkwake-${mcVersion}-windows-x86_64.zip`;
+  const linuxName =
+    platformAssets(release, 'linux')[0]?.name ?? `chunkwake-${mcVersion}-linux-x86_64.tar.gz`;
+  const verifyCommands = [
+    {
+      label: text.verifyWindows,
+      command: `Get-FileHash .\\${windowsName} -Algorithm SHA256`,
+    },
+    {
+      label: text.verifyLinux,
+      command: `sha256sum ${linuxName}`,
+    },
+  ];
 
   return (
     <div className="cw-download">
@@ -111,13 +138,19 @@ export function DownloadPanel({
         </div>
       )}
 
-      <div className="cw-download-tabs" role="tablist" aria-label={text.platform}>
+      <div
+        className="cw-download-tabs"
+        role="tablist"
+        aria-label={text.platform}
+        onKeyDown={handleTabListKeyDown}
+      >
         {platforms.map((platform) => (
           <button
             key={platform.key}
             type="button"
             role="tab"
             aria-selected={os === platform.key}
+            tabIndex={os === platform.key ? 0 : -1}
             className={os === platform.key ? 'is-active' : ''}
             onClick={() => setOs(platform.key)}
           >
@@ -239,6 +272,31 @@ export function DownloadPanel({
             label={lang === 'en' ? 'Copy command' : 'Скопировать команду'}
             copiedLabel={lang === 'en' ? 'Copied' : 'Скопировано'}
           />
+        </div>
+      </div>
+
+      <div className="cw-download-verify">
+        <div>
+          <h3>{text.verify}</h3>
+          <p>{text.verifyNote}</p>
+        </div>
+        <div className="cw-download-verify-list">
+          {verifyCommands.map((item) => (
+            <div className="cw-download-verify-row" key={item.label}>
+              <span>{item.label}</span>
+              <div className="cw-command cw-command-wide">
+                <span className="cw-command-prompt" aria-hidden="true">
+                  $
+                </span>
+                <code>{item.command}</code>
+                <CopyButton
+                  text={item.command}
+                  label={text.copyVerify}
+                  copiedLabel={text.copied}
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

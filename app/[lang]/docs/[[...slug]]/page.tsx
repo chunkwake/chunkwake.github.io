@@ -5,10 +5,14 @@ import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layo
 import { DocsActions } from '@/components/docs-actions';
 import { getMDXComponents } from '@/components/mdx';
 import { LangNotFound } from '@/components/lang-not-found';
+import { DocJsonLd, JsonLd } from '@/components/structured-data';
+import { getFaqJsonLd } from '@/lib/faq-jsonld';
 import { isLang } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
 import { docsRoute } from '@/lib/shared';
 import docsMeta from '@/content/data/docs-meta.json';
+import commandsData from '@/content/data/commands.json';
+import { featureMatrix } from '@/lib/feature-matrix';
 
 export default async function Page({
   params,
@@ -24,13 +28,34 @@ export default async function Page({
   const file = `content/docs/${page.slugs.length > 0 ? page.slugs.join('/') : 'index'}${
     lang === 'en' ? '.en' : ''
   }.mdx`;
-  const updated = (docsMeta as { updated: Record<string, string> }).updated[file];
+  // Pages that render synced data report the sync time; plain MDX pages use
+  // the last git change of the file itself.
+  const generated =
+    page.slugs[0] === 'feature-matrix'
+      ? featureMatrix.fetchedAt
+      : page.slugs[0] === 'commands'
+        ? (commandsData as { fetchedAt?: string }).fetchedAt
+        : undefined;
+  const updated = generated ?? (docsMeta as { updated: Record<string, string> }).updated[file];
+  const docsPath = page.slugs.length > 0 ? `${docsRoute}/${page.slugs.join('/')}` : docsRoute;
+
+  const path = page.slugs.length > 0 ? `${docsRoute}/${page.slugs.join('/')}` : docsRoute;
 
   return (
     <DocsPage toc={page.data.toc}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsActions lang={lang} file={file} updated={updated} />
+      <DocJsonLd
+        lang={lang === 'en' ? 'en' : 'ru'}
+        title={page.data.title}
+        description={page.data.description}
+        path={docsPath}
+        updated={updated}
+      />
+      {page.slugs[0] === 'faq' ? (
+        <JsonLd data={getFaqJsonLd(lang === 'en' ? 'en' : 'ru')} />
+      ) : null}
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>

@@ -18,7 +18,11 @@
     "sync:changelog": "node scripts/sync-changelog.mjs",
     "terminal:record": "node scripts/record-terminal.mjs",
     "images:generate": "node scripts/generate-images.mjs",
-    "types:check": "next typegen && tsc --noEmit"
+    "types:check": "next typegen && tsc --noEmit",
+    "check:data": "node scripts/check-data.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:responsive": "node scripts/check-responsive.mjs",
+    "check:site": "node scripts/check-data.mjs && node scripts/check-links.mjs && node scripts/check-responsive.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.12.1",
