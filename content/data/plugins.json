@@ -8,8 +8,8 @@
     "enabled": 100,
     "jars": 104,
     "note": {
-      "ru": "Гейт 24.11.2026: 100 из 100 включились, 104 jar'а с библиотеками, без failed/loaderr/skipped/panics. Набор собран заново из доступных плагинов 26.3 и не совпадает побайтно со старым 83/83.",
-      "en": "The gate of 2026-11-24: 100 of 100 enabled, 104 jars including libraries, no failed/loaderr/skipped/panics. The set was rebuilt from available 26.3 plugins and is not byte-identical to the old 83/83."
+      "ru": "Гейт 24.11.2026: 100 из 100 включились, 104 jar'а с библиотеками, без failed/loaderr/skipped/panics. Набор собран заново из доступных плагинов 26.4.1 и не совпадает побайтно со старым 83/83.",
+      "en": "The gate of 2026-11-24: 100 of 100 enabled, 104 jars including libraries, no failed/loaderr/skipped/panics. The set was rebuilt from available 26.4.1 plugins and is not byte-identical to the old 83/83."
     },
     "failures": [],
     "excluded": [
@@ -116,7 +116,7 @@
       { "name": "TAB", "version": "6.2.1" },
       { "name": "Skript", "version": "2.17.1" },
       { "name": "ProtocolLib", "version": "5.4.0" },
-      { "name": "Pl3xMap", "version": "26.3-557" },
+      { "name": "Pl3xMap", "version": "26.4.1-557" },
       { "name": "GravesX", "version": "2026.4.9.3" },
       { "name": "Orebfuscator", "version": "5.6.2" },
       { "name": "AxiomPaper", "version": "6.0.1" },
@@ -340,8 +340,8 @@
       "kind": "protocol",
       "url": "https://github.com/dmulloy2/ProtocolLib",
       "summary": {
-        "ru": "Включается и получает события пакетов; версия 26.3 распознаётся с информационным предупреждением.",
-        "en": "Enables and receives packet events; 26.3 is recognised with an informational warning."
+        "ru": "Включается и получает события пакетов; версия 26.4.1 распознаётся с информационным предупреждением.",
+        "en": "Enables and receives packet events; 26.4.1 is recognised with an informational warning."
       },
       "details": {
         "ru": [
@@ -482,8 +482,8 @@
       "kind": "api",
       "url": "https://github.com/NEZNAMY/TAB",
       "summary": {
-        "ru": "Инициализируется на Paper 26.3 и обновляет таб-лист.",
-        "en": "Initialises on Paper 26.3 and updates the tab list."
+        "ru": "Инициализируется на Paper 26.4.1 и обновляет таб-лист.",
+        "en": "Initialises on Paper 26.4.1 and updates the tab list."
       },
       "details": {
         "ru": [

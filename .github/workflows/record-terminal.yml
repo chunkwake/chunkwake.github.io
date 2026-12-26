@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: chunkwake/core
-          ref: ver/26.3
+          ref: ver/26.4.1
           path: _core
 
       - name: Setup Node
@@ -56,11 +56,11 @@ jobs:
             _core/server.jar
             _core/generated
             _core/target/vanilla-cache
-          key: vanilla-26.3-Linux-${{ hashFiles('_core/crates/datacache/**', '_core/crates/data/build.rs') }}
+          key: vanilla-26.4.1-Linux-${{ hashFiles('_core/crates/datacache/**', '_core/crates/data/build.rs') }}
 
       - name: Download server.jar
         working-directory: _core
-        run: bash .github/scripts/fetch-vanilla-jar.sh "26.3"
+        run: bash .github/scripts/fetch-vanilla-jar.sh "26.4.1"
 
       - name: Build Chunkwake
         working-directory: _core

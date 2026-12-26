@@ -71,7 +71,7 @@ function baseSvg(content) {
 function header(lang) {
   return `${mark(80, 66, 2.2)}
     <text x="150" y="106" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="30" font-weight="600" fill="${text}" letter-spacing="-0.8">chunk<tspan fill="${accent}">wake</tspan></text>
-    <text x="1120" y="90" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="${subtle}" letter-spacing="1.4">MINECRAFT 26.3</text>
+    <text x="1120" y="90" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="${subtle}" letter-spacing="1.4">MINECRAFT 26.4.1</text>
     <text x="1120" y="112" text-anchor="end" font-family="Consolas, monospace" font-size="12" fill="${subtle}" letter-spacing="1.4">RUST + JVM</text>
     <rect x="80" y="150" width="1040" height="1" fill="${border}"/>`;
 }
@@ -102,7 +102,7 @@ function landingSvg(lang) {
     <rect x="80" y="444" width="180" height="1" fill="url(#line)"/>
     ${stat(80, String(matrix.totals.ready), ru ? 'механик готово' : 'mechanics ready', lang)}
     ${stat(330, String(matrix.totals.partial), ru ? 'частично' : 'partial', lang)}
-    ${stat(580, '26.3', 'Minecraft', lang)}
+    ${stat(580, '26.4.1', 'Minecraft', lang)}
     ${footer(lang)}
   `);
 }

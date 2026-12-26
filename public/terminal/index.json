@@ -16,11 +16,11 @@
       "capturedAt": "2026-12-21T12:19:08.716Z",
       "core": {
         "repo": "chunkwake/core",
-        "branch": "ver/26.3",
+        "branch": "ver/26.4.1",
         "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
-        "version": "26.3",
+        "version": "26.4.1",
         "profile": "debug"
       }
     },
@@ -39,11 +39,11 @@
       "capturedAt": "2026-12-21T12:19:08.757Z",
       "core": {
         "repo": "chunkwake/core",
-        "branch": "ver/26.3",
+        "branch": "ver/26.4.1",
         "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
-        "version": "26.3",
+        "version": "26.4.1",
         "profile": "debug"
       }
     },
@@ -62,11 +62,11 @@
       "capturedAt": "2026-12-21T12:19:12.277Z",
       "core": {
         "repo": "chunkwake/core",
-        "branch": "ver/26.3",
+        "branch": "ver/26.4.1",
         "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
-        "version": "26.3",
+        "version": "26.4.1",
         "profile": "debug"
       }
     },
@@ -85,11 +85,11 @@
       "capturedAt": "2026-12-21T12:19:08.746Z",
       "core": {
         "repo": "chunkwake/core",
-        "branch": "ver/26.3",
+        "branch": "ver/26.4.1",
         "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
-        "version": "26.3",
+        "version": "26.4.1",
         "profile": "debug"
       }
     },
@@ -108,11 +108,11 @@
       "capturedAt": "2026-12-21T12:19:15.086Z",
       "core": {
         "repo": "chunkwake/core",
-        "branch": "ver/26.3",
+        "branch": "ver/26.4.1",
         "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
-        "version": "26.3",
+        "version": "26.4.1",
         "profile": "debug"
       }
     },
@@ -131,11 +131,11 @@
       "capturedAt": "2026-12-21T12:19:19.954Z",
       "core": {
         "repo": "chunkwake/core",
-        "branch": "ver/26.3",
+        "branch": "ver/26.4.1",
         "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
       },
       "binary": {
-        "version": "26.3",
+        "version": "26.4.1",
         "profile": "debug"
       }
     }

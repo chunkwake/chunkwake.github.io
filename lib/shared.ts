@@ -2,7 +2,7 @@ import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'Chunkwake';
 export const appVersion = '0.1.0';
-export const mcVersion = '26.3';
+export const mcVersion = '26.4.1';
 export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 export const docsContentRoute = '/llms.mdx/docs';
@@ -11,7 +11,7 @@ export const gitConfig = {
   user: 'chunkwake',
   repo: 'core',
   siteRepo: 'chunkwake.github.io',
-  branch: 'ver/26.3',
+  branch: 'ver/26.4.1',
 };
 
 export const links = {
@@ -26,7 +26,7 @@ export const links = {
   architecture: `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/ARCHITECTURE.md`,
   contributing: `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/CONTRIBUTING.md`,
   java: 'https://adoptium.net/',
-  paperApi: 'https://jd.papermc.io/paper/26.3/',
+  paperApi: 'https://jd.papermc.io/paper/26.4.1/',
 };
 
 const getContentUrl = createGetUrl(docsContentRoute);

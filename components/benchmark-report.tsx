@@ -34,7 +34,7 @@ const ui = {
       `Плоский мир, обзор ${view}, ${java} с настройками по умолчанию. Вход — p95 задержки подключения; MSPT и память — из того же прогона. Ниже — лучше.`,
     labColumns: { scenario: 'Сценарий', p95: 'Вход p95', mspt: 'MSPT', memory: 'Память', tps: 'TPS' },
     chunkwake: 'Chunkwake',
-    vanilla: 'Ваниль 26.3',
+    vanilla: 'Ваниль 26.4.1',
     startup: (cw: string, vanilla: string) =>
       `Запуск сервера: Chunkwake ${cw} с, ваниль ${vanilla} с.`,
     abTitle: 'A/B: p99 и TPS',
@@ -129,7 +129,7 @@ py -3 scripts/analyze_ab_p99.py`,
       `Flat world, view distance ${view}, ${java} with default JVM settings. Join is p95 connection latency; MSPT and memory come from the same run. Lower is better.`,
     labColumns: { scenario: 'Scenario', p95: 'Join p95', mspt: 'MSPT', memory: 'Memory', tps: 'TPS' },
     chunkwake: 'Chunkwake',
-    vanilla: 'Vanilla 26.3',
+    vanilla: 'Vanilla 26.4.1',
     startup: (cw: string, vanilla: string) => `Server startup: Chunkwake ${cw} s, vanilla ${vanilla} s.`,
     abTitle: 'A/B: p99 and TPS',
     abLead: (rounds: number) =>
@@ -628,7 +628,7 @@ export function BenchmarkReport({ lang }: { lang: string }) {
         </div>
         <CodeBlock code={t.abCode} lang="powershell" title={t.abCodeTitle} badge="shell" uiLang={locale} />
         <div className="cw-bench-links">
-          <a href={`${links.github}/tree/ver/26.3/benchmarks/ab-p99`} target="_blank" rel="noreferrer">
+          <a href={`${links.github}/tree/ver/26.4.1/benchmarks/ab-p99`} target="_blank" rel="noreferrer">
             benchmarks/ab-p99 ↗
           </a>
         </div>

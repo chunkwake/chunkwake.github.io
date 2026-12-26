@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const branch = 'ver/26.3';
+const branch = 'ver/26.4.1';
 const source = `https://raw.githubusercontent.com/chunkwake/core/${branch}/docs/feature-matrix.md`;
 const outputPath = path.join(root, 'content', 'data', 'feature-matrix.json');
 const cacheMaxAgeMs = 6 * 60 * 60 * 1000;

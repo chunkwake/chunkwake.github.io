@@ -87,7 +87,7 @@ export function Hero({ lang, copy }: { lang: string; copy: SiteCopy }) {
             </div>
             <div className="cw-side-row">
               <span className="cw-side-key">plugins</span>
-              <span className="cw-side-val">paper-api 26.3</span>
+              <span className="cw-side-val">paper-api 26.4.1</span>
             </div>
             <div className="cw-side-row">
               <span className="cw-side-key">tick</span>

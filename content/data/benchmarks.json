@@ -1,8 +1,8 @@
 {
   "source": "chunkwake/core",
-  "branch": "ver/26.3",
+  "branch": "ver/26.4.1",
   "coreSha": "92bc7db2ca32acc2bc0c92d210cef9906c57cb9e",
-  "syncedAt": "2026-12-23T08:22:47.798Z",
+  "syncedAt": "2026-12-26T12:51:34.843Z",
   "ab": {
     "date": "2026-11-25",
     "rounds": 5,
@@ -125,7 +125,7 @@
         }
       }
     ],
-    "sourceUrl": "https://raw.githubusercontent.com/chunkwake/core/ver/26.3/benchmarks/ab-p99/results.md"
+    "sourceUrl": "https://raw.githubusercontent.com/chunkwake/core/ver/26.4.1/benchmarks/ab-p99/results.md"
   },
   "lab": {
     "date": "2026-11-10",
@@ -229,7 +229,7 @@
         }
       }
     ],
-    "sourceUrl": "https://raw.githubusercontent.com/chunkwake/core/ver/26.3/docs/perf.md"
+    "sourceUrl": "https://raw.githubusercontent.com/chunkwake/core/ver/26.4.1/docs/perf.md"
   },
   "hardware": {
     "cpu": "Ryzen 9 7945HX",

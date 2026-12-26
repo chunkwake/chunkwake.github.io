@@ -55,7 +55,7 @@ const ui = {
   ru: {
     eyebrow: 'Журнал',
     title: 'Последние коммиты',
-    lead: 'Ветка `ver/26.3`, свежие сверху; ссылка ведёт на коммит в GitHub.',
+    lead: 'Ветка `ver/26.4.1`, свежие сверху; ссылка ведёт на коммит в GitHub.',
     count: 'коммитов',
     last: 'последний',
     note: 'Загружаются последние 80 коммитов, показываем по 30 с кнопкой «Показать ещё». Заголовки — авторские, поэтому на английской странице они остаются на языке оригинала.',
@@ -74,7 +74,7 @@ const ui = {
   en: {
     eyebrow: 'Log',
     title: 'Latest commits',
-    lead: 'The `ver/26.3` branch, newest first; each link opens the commit on GitHub.',
+    lead: 'The `ver/26.4.1` branch, newest first; each link opens the commit on GitHub.',
     count: 'commits',
     last: 'latest',
     note: 'The latest 80 commits are loaded and shown 30 at a time with a Show more button. Titles are author-written, so they stay in their original language on this page.',

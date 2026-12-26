@@ -8,7 +8,7 @@ Installation, configuration, service management, logs and backups. For the short
 
 ## First start
 
-Game data and the plugin API are embedded in the binary: `server.jar` and Java are not needed to start. On first start the game data archive is extracted to `generated/26.3` (about 27 MB) and the API to `api/` (about 37 MB). This happens once; later starts do not extract the archive again.
+Game data and the plugin API are embedded in the binary: `server.jar` and Java are not needed to start. On first start the game data archive is extracted to `generated/26.4.1` (about 27 MB) and the API to `api/` (about 37 MB). This happens once; later starts do not extract the archive again.
 
 ```bash
 chunkwake setup --dir /srv/chunkwake
@@ -72,7 +72,7 @@ Details: [Observability](/en/docs/observability) — dashboard, `/top`, `chunkwa
 
 ## systemd service
 
-The ready-made unit is in [`contrib/systemd/chunkwake.service`](https://github.com/chunkwake/core/blob/ver/26.3/contrib/systemd/chunkwake.service). Create a user, copy the unit and adjust the paths.
+The ready-made unit is in [`contrib/systemd/chunkwake.service`](https://github.com/chunkwake/core/blob/ver/26.4.1/contrib/systemd/chunkwake.service). Create a user, copy the unit and adjust the paths.
 
 ```bash
 useradd --system --home /srv/chunkwake --shell /usr/sbin/nologin chunkwake
@@ -172,7 +172,7 @@ The backend port must be reachable **only by the proxy** — loopback or firewal
 
 ## Platforms
 
-Prebuilt binaries are produced for Windows x86_64 and Linux x86_64. The Linux build links against musl, not glibc: the same file runs on Debian, Ubuntu, Alpine and in containers without installed libraries. The artifact is named `chunkwake-26.3-<os>-<arch>` and contains `chunkwake` (`chunkwake.exe` on Windows), `README.md` and `LICENSE`.
+Prebuilt binaries are produced for Windows x86_64 and Linux x86_64. The Linux build links against musl, not glibc: the same file runs on Debian, Ubuntu, Alpine and in containers without installed libraries. The artifact is named `chunkwake-26.4.1-<os>-<arch>` and contains `chunkwake` (`chunkwake.exe` on Windows), `README.md` and `LICENSE`.
 
 ## Troubleshooting
 

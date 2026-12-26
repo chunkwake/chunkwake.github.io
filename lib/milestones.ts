@@ -60,8 +60,8 @@ export const milestones: Milestone[] = [
     state: 'done',
     title: { ru: 'Фундамент', en: 'Foundations' },
     summary: {
-      ru: 'Репозиторий, ветка `ver/26.3`, workspace, CI с fmt/clippy/test на Windows и Linux, лицензия, `ARCHITECTURE.md` и критерии.',
-      en: 'Repository, `ver/26.3` branch, workspace, CI with fmt/clippy/test on Windows and Linux, licence, `ARCHITECTURE.md` and criteria.',
+      ru: 'Репозиторий, ветка `ver/26.4.1`, workspace, CI с fmt/clippy/test на Windows и Linux, лицензия, `ARCHITECTURE.md` и критерии.',
+      en: 'Repository, `ver/26.4.1` branch, workspace, CI with fmt/clippy/test on Windows and Linux, licence, `ARCHITECTURE.md` and criteria.',
     },
   },
   {
@@ -69,8 +69,8 @@ export const milestones: Milestone[] = [
     state: 'done',
     title: { ru: 'Протокол', en: 'Protocol' },
     summary: {
-      ru: 'Пакеты 26.3, status ping, вход offline и online через Mojang, configuration-фаза с реестрами.',
-      en: '26.3 packets, status ping, offline and online login through Mojang, configuration phase with registries.',
+      ru: 'Пакеты 26.4.1, status ping, вход offline и online через Mojang, configuration-фаза с реестрами.',
+      en: '26.4.1 packets, status ping, offline and online login through Mojang, configuration phase with registries.',
     },
   },
   {

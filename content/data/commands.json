@@ -1,5 +1,5 @@
 {
-  "source": "https://raw.githubusercontent.com/chunkwake/core/ver/26.3/docs/commands.md",
+  "source": "https://raw.githubusercontent.com/chunkwake/core/ver/26.4.1/docs/commands.md",
   "fetchedAt": "2026-12-23T08:22:49.595Z",
   "groups": [
     {
@@ -679,8 +679,8 @@
             "en": "Show or change a world rule."
           },
           "difference": {
-            "ru": "59 правил 26.3; тик читает часть.",
-            "en": "59 rules from 26.3; the tick reads a subset."
+            "ru": "59 правил 26.4.1; тик читает часть.",
+            "en": "59 rules from 26.4.1; the tick reads a subset."
           }
         },
         {
@@ -692,8 +692,8 @@
             "en": "Set, add or query time."
           },
           "difference": {
-            "ru": "`query` возвращает `time` и `gametime`, как в 26.3 (`daytime` ещё принимается).",
-            "en": "`query` returns `time` and `gametime` as in 26.3 (`daytime` is still accepted)."
+            "ru": "`query` возвращает `time` и `gametime`, как в 26.4.1 (`daytime` ещё принимается).",
+            "en": "`query` returns `time` and `gametime` as in 26.4.1 (`daytime` is still accepted)."
           }
         },
         {

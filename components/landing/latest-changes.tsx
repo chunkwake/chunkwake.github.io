@@ -41,14 +41,14 @@ const ui = {
   ru: {
     eyebrow: 'Обновления',
     title: 'Последние изменения в ядре.',
-    lead: 'Свежие коммиты ветки `ver/26.3` и снимок core, из которого собрана эта страница.',
+    lead: 'Свежие коммиты ветки `ver/26.4.1` и снимок core, из которого собрана эта страница.',
     all: 'Весь журнал разработки',
     changes: 'Что нового',
   },
   en: {
     eyebrow: 'Updates',
     title: 'Latest core changes.',
-    lead: 'Recent commits on `ver/26.3` and the core snapshot this page was built from.',
+    lead: 'Recent commits on `ver/26.4.1` and the core snapshot this page was built from.',
     all: 'Full development log',
     changes: 'What changed',
   },

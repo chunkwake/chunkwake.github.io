@@ -1,7 +1,7 @@
 {
   "source": "chunkwake/core",
-  "branch": "ver/26.3",
-  "fetchedAt": "2026-12-23T08:22:54.661Z",
+  "branch": "ver/26.4.1",
+  "fetchedAt": "2026-12-26T12:51:36.971Z",
   "items": [
     {
       "sha": "92bc7db2ca32acc2bc0c92d210cef9906c57cb9e",
@@ -608,7 +608,7 @@
       "shortSha": "56f2999b",
       "date": "2026-12-21T13:12:47Z",
       "category": "core",
-      "title": "Выровнять деревья execute, data, playsound и stopsound по 26.3",
+      "title": "Выровнять деревья execute, data, playsound и stopsound по 26.4.1",
       "url": "https://github.com/chunkwake/core/commit/56f2999b1f13aa6a8e6f6781148b6a71366d758b"
     },
     {

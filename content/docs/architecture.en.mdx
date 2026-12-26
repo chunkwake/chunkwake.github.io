@@ -14,7 +14,7 @@ Networking, the world and worldgen run in Rust. The JVM does not own the tick: i
 
 | Crate | Responsibility |
 |---|---|
-| `protocol` | Packets 26.3, VarInt, NBT, text components |
+| `protocol` | Packets 26.4.1, VarInt, NBT, text components |
 | `net` | Connections, game, commands, mechanics, events |
 | `worldgen` | Noise, biomes, surfaces, carvers, structures |
 | `world` | Chunks, palettes, Anvil, light |
@@ -49,4 +49,4 @@ Not shipped yet, but described in `ARCHITECTURE.md`:
 - the world as an event log with rollback and replay;
 - a Panama FFM bridge with shared memory instead of JNI.
 
-Details: [ARCHITECTURE.md](https://github.com/chunkwake/core/blob/ver/26.3/ARCHITECTURE.md).
+Details: [ARCHITECTURE.md](https://github.com/chunkwake/core/blob/ver/26.4.1/ARCHITECTURE.md).

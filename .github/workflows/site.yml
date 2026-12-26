@@ -53,7 +53,7 @@ jobs:
             exit 0
           fi
 
-          core_sha=$(git ls-remote https://github.com/chunkwake/core.git refs/heads/ver/26.3 | cut -f1)
+          core_sha=$(git ls-remote https://github.com/chunkwake/core.git refs/heads/ver/26.4.1 | cut -f1)
           deployed=$(curl -fsSL --retry 2 --max-time 15 \
             "https://chunkwake.github.io/data/source.json?t=$(date +%s)" \
             | jq -r '.coreSha // empty' 2>/dev/null || true)

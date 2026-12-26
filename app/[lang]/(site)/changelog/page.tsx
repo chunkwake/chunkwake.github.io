@@ -11,14 +11,14 @@ const meta = {
     title: 'Журнал разработки',
     description:
       'Коммиты ядра Chunkwake: плагины, редстоун, жители, производительность и API. Ссылки ведут на GitHub.',
-    lead: 'Коммиты `ver/26.3` с датами и ссылками. Лента собирается при сборке сайта.',
+    lead: 'Коммиты `ver/26.4.1` с датами и ссылками. Лента собирается при сборке сайта.',
   },
   en: {
     eyebrow: 'changelog',
     title: 'Development log',
     description:
       'Chunkwake core commits: plugins, redstone, villagers, performance and API. Links open the commits on GitHub.',
-    lead: '`ver/26.3` commits with dates and links. The feed is built when the site is built.',
+    lead: '`ver/26.4.1` commits with dates and links. The feed is built when the site is built.',
   },
 } as const;
 

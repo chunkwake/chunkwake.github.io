@@ -18,7 +18,7 @@
     },
     {
       "type": "output",
-      "text": "Chunkwake  ·  Minecraft 26.3 server",
+      "text": "Chunkwake  ·  Minecraft 26.4.1 server",
       "at": 120
     },
     {
@@ -235,11 +235,11 @@
   "capturedAt": "2026-12-21T12:19:08.716Z",
   "core": {
     "repo": "chunkwake/core",
-    "branch": "ver/26.3",
+    "branch": "ver/26.4.1",
     "coreSha": "b73a862b765f899417f792163f25e70caa066c74"
   },
   "binary": {
-    "version": "26.3",
+    "version": "26.4.1",
     "profile": "debug"
   },
   "fixture": "flat world, no players"

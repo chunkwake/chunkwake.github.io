@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repo = 'chunkwake/core';
-const branch = 'ver/26.3';
+const branch = 'ver/26.4.1';
 const remote = `https://github.com/${repo}.git`;
 const outputPath = path.join(root, 'content', 'data', 'source.json');
 const releasePath = path.join(root, 'content', 'data', 'release.json');

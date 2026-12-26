@@ -8,7 +8,7 @@ icon: ServerCog
 
 ## Первый запуск
 
-Данные игры и API плагинов встроены в бинарник: `server.jar` и Java для запуска не нужны. При первом старте архив распаковывается в `generated/26.3` (около 27 МБ), API — в `api/` (около 37 МБ). Это происходит один раз; потом архив не распаковывается.
+Данные игры и API плагинов встроены в бинарник: `server.jar` и Java для запуска не нужны. При первом старте архив распаковывается в `generated/26.4.1` (около 27 МБ), API — в `api/` (около 37 МБ). Это происходит один раз; потом архив не распаковывается.
 
 ```bash
 chunkwake setup --dir /srv/chunkwake
@@ -72,7 +72,7 @@ chunkwake doctor --dir /srv/chunkwake
 
 ## Служба systemd
 
-Готовый юнит лежит в [`contrib/systemd/chunkwake.service`](https://github.com/chunkwake/core/blob/ver/26.3/contrib/systemd/chunkwake.service). Создайте пользователя, скопируйте юнит и поправьте пути.
+Готовый юнит лежит в [`contrib/systemd/chunkwake.service`](https://github.com/chunkwake/core/blob/ver/26.4.1/contrib/systemd/chunkwake.service). Создайте пользователя, скопируйте юнит и поправьте пути.
 
 ```bash
 useradd --system --home /srv/chunkwake --shell /usr/sbin/nologin chunkwake
@@ -172,7 +172,7 @@ Backend-порт должен быть доступен **только прок�
 
 ## Платформы
 
-Готовые бинарники собираются под Windows x86_64 и Linux x86_64. Linux-сборка линкуется с musl, а не с glibc: тот же файл работает на Debian, Ubuntu, Alpine и в контейнерах без установленных библиотек. Артефакт называется `chunkwake-26.3-<os>-<arch>`; внутри `chunkwake` (`chunkwake.exe` на Windows), `README.md` и `LICENSE`.
+Готовые бинарники собираются под Windows x86_64 и Linux x86_64. Linux-сборка линкуется с musl, а не с glibc: тот же файл работает на Debian, Ubuntu, Alpine и в контейнерах без установленных библиотек. Артефакт называется `chunkwake-26.4.1-<os>-<arch>`; внутри `chunkwake` (`chunkwake.exe` на Windows), `README.md` и `LICENSE`.
 
 ## Если что-то пошло не так
 

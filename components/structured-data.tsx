@@ -13,12 +13,12 @@ export function JsonLd({ data }: { data: unknown }) {
 const siteText = {
   ru: {
     description:
-      'Серверное ядро Minecraft 26.3 на Rust: ванильное поведение и плагины Paper/Folia через paper-api.jar в JVM внутри процесса.',
+      'Серверное ядро Minecraft 26.4.1 на Rust: ванильное поведение и плагины Paper/Folia через paper-api.jar в JVM внутри процесса.',
     docs: 'Документация',
   },
   en: {
     description:
-      'A Minecraft 26.3 server core written in Rust: vanilla behaviour and Paper/Folia plugins through paper-api.jar in an in-process JVM.',
+      'A Minecraft 26.4.1 server core written in Rust: vanilla behaviour and Paper/Folia plugins through paper-api.jar in an in-process JVM.',
     docs: 'Documentation',
   },
 } as const;

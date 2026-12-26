@@ -55,9 +55,9 @@ chunkwake-lab bench --chunkwake ./target/release/chunkwake \
 
 В PowerShell используйте `target\debug\chunkwake-lab.exe` и `target\release\chunkwake.exe`.
 
-`--jar` необязателен: без него лаборатория скачает `server.jar` по манифесту Mojang в `target/chunkwake-lab/cache/26.3/` и проверит размер и SHA-1. Если указанный файл отсутствует, он тоже будет скачан.
+`--jar` необязателен: без него лаборатория скачает `server.jar` по манифесту Mojang в `target/chunkwake-lab/cache/26.4.1/` и проверит размер и SHA-1. Если указанный файл отсутствует, он тоже будет скачан.
 
-Java выбирается в порядке `--java PATH` → `CHUNKWAKE_JAVA` из окружения или `.env` → `java` из `PATH`. Для Minecraft 26.3 нужна Java 25 или новее; лаборатория проверяет её до запуска.
+Java выбирается в порядке `--java PATH` → `CHUNKWAKE_JAVA` из окружения или `.env` → `java` из `PATH`. Для Minecraft 26.4.1 нужна Java 25 или новее; лаборатория проверяет её до запуска.
 
 ## Профили нагрузки
 

@@ -98,18 +98,18 @@ function coreInfo() {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
-    return { repo: 'chunkwake/core', branch: branch || 'ver/26.3', coreSha: sha };
+    return { repo: 'chunkwake/core', branch: branch || 'ver/26.4.1', coreSha: sha };
   } catch {
     return {
       repo: 'chunkwake/core',
-      branch: 'ver/26.3',
+      branch: 'ver/26.4.1',
       coreSha: process.env.CHUNKWAKE_CORE_SHA || null,
     };
   }
 }
 
 function binaryInfo() {
-  let version = '26.3';
+  let version = '26.4.1';
   try {
     const help = execFileSync(binary, ['--help'], { encoding: 'utf8', env });
     const match = /Minecraft\s+([0-9][^\s]*)/.exec(help);

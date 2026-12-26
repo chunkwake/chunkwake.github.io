@@ -4,7 +4,7 @@ description: Реализованные команды Chunkwake, уровни �
 icon: Terminal
 ---
 
-Дерево команд объявлено один раз в `crates/net/src/play/commands/registry.rs`. Из него собираются пакет `commands` для клиента, подсказки tab-complete и проверка прав, поэтому дерево, права и выполнение не могут разойтись. Форма узлов сверяется с ванильным `reports/commands.json` 26.3.
+Дерево команд объявлено один раз в `crates/net/src/play/commands/registry.rs`. Из него собираются пакет `commands` для клиента, подсказки tab-complete и проверка прав, поэтому дерево, права и выполнение не могут разойтись. Форма узлов сверяется с ванильным `reports/commands.json` 26.4.1.
 
 ## Живые примеры
 
@@ -70,7 +70,7 @@ icon: Terminal
 
 `advancement`, `compute`, `datapack`, `fetchprofile`, `function`, `jfr`, `recipe`, `schedule`, `test`.
 
-Часть из них требует подсистем, которых ещё нет: scoreboard в тике, загрузчик датапаков, генератор структур, рецепты для игрока. Тест `commands_parity.rs` сверяет дерево с ванильным 26.3 и падает, если этот список разойдётся с кодом.
+Часть из них требует подсистем, которых ещё нет: scoreboard в тике, загрузчик датапаков, генератор структур, рецепты для игрока. Тест `commands_parity.rs` сверяет дерево с ванильным 26.4.1 и падает, если этот список разойдётся с кодом.
 
 ## Команды плагинов
 
@@ -85,4 +85,4 @@ icon: Terminal
 - [Эксплуатация](/ru/docs/running) — служба, логи, бэкапы и Velocity.
 - [Наблюдаемость](/ru/docs/observability) — дашборд, `/top` и профиль тика.
 - [Фич-матрица](/ru/docs/feature-matrix) — что готово, что частично и чего нет.
-- [Исходная документация](https://github.com/chunkwake/core/blob/ver/26.3/docs/commands.md) — `docs/commands.md` в репозитории.
+- [Исходная документация](https://github.com/chunkwake/core/blob/ver/26.4.1/docs/commands.md) — `docs/commands.md` в репозитории.

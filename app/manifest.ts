@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Chunkwake — сервер Minecraft на Rust',
     short_name: 'Chunkwake',
     description:
-      'Серверное ядро Minecraft 26.3 на Rust с плагинами Paper/Folia через paper-api.jar внутри процесса.',
+      'Серверное ядро Minecraft 26.4.1 на Rust с плагинами Paper/Folia через paper-api.jar внутри процесса.',
     start_url: '/ru/',
     scope: '/',
     display: 'standalone',

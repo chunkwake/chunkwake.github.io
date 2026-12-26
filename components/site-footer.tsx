@@ -59,7 +59,7 @@ export function SiteFooter({ lang, copy }: { lang: string; copy: SiteCopy }) {
 
       <div className="cw-footer-bottom">
         <span>{f.trademark}</span>
-        <span className="cw-footer-mono">Minecraft 26.3 · Rust stable · GPL-3.0</span>
+        <span className="cw-footer-mono">Minecraft 26.4.1 · Rust stable · GPL-3.0</span>
       </div>
     </footer>
   );

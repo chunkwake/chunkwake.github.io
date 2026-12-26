@@ -13,7 +13,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-8FA3B8?style=flat-square&labelColor=202020&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Static export](https://img.shields.io/badge/output-static-C7A96B?style=flat-square&labelColor=202020)](https://nextjs.org/docs/app/guides/static-exports)
 [![RU / EN](https://img.shields.io/badge/lang-RU%20%2F%20EN-A6A092?style=flat-square&labelColor=202020)](#контент)
-[![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-A6A092?style=flat-square&labelColor=202020)](https://github.com/chunkwake/core/blob/ver/26.3/LICENSE)
+[![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-A6A092?style=flat-square&labelColor=202020)](https://github.com/chunkwake/core/blob/ver/26.4.1/LICENSE)
 
 [Сайт](https://chunkwake.github.io/ru/) ·
 [Документация](https://chunkwake.github.io/ru/docs/) ·
@@ -81,7 +81,7 @@
 - **Фич-матрица** — список и доска, поиск, фильтры, детали с заметками, deep-link на строку, копирование ссылки; служебные таблицы из `feature-matrix.md` в матрицу не попадают, неизвестный статус отображается явно.
 - **Справочник команд** — поиск, фильтры по разделам и уровням прав, отметки расширений Chunkwake, якоря и URL-состояние фильтров.
 - **Совместимость плагинов** — таблица проверенных версий со статусом, поиск, фильтр по статусу, сортировка, якоря и ссылка на коммит проверки в GitHub.
-- **Журнал разработки** — коммиты `ver/26.3` с датами, категориями, поиском, фильтром по категориям, «показать ещё» и ссылками на GitHub; лента в RSS и JSON Feed.
+- **Журнал разработки** — коммиты `ver/26.4.1` с датами, категориями, поиском, фильтром по категориям, «показать ещё» и ссылками на GitHub; лента в RSS и JSON Feed.
 - **Лаборатория** — как воспроизвести замеры: TUI, профили, отчёты и флаги.
 - **Свежесть данных** — commit core, из которого собран сайт, и время снимка; генерируемые страницы показывают дату своих данных.
 - **Чеклист миграции** — 20 пунктов с сохранением в `localStorage`; на странице быстрого старта есть конструктор команд `setup`/`doctor`/`run`.
@@ -102,7 +102,7 @@ pnpm dev          # http://localhost:8500
 
 `predev` синхронизирует матрицу, команды, даты документации, релизы, commit core, замеры и журнал коммитов. `prebuild` делает то же самое и дополнительно собирает OG-картинки и PWA-иконки. Если сеть недоступна, используется последняя сохранённая копия.
 
-Workflow сайта проверяет `ver/26.3` раз в час и пересобирает страницы только когда commit или релиз изменились. Записи терминала обновляются отдельным workflow `record-terminal.yml`.
+Workflow сайта проверяет `ver/26.4.1` раз в час и пересобирает страницы только когда commit или релиз изменились. Записи терминала обновляются отдельным workflow `record-terminal.yml`.
 
 ### Проверка перед PR
 
@@ -120,7 +120,7 @@ pnpm check:responsive # 320/390/768 px через headless Chrome (CDP)
 ```bash
 pnpm sync:matrix     # feature-matrix.md → content/data/feature-matrix.json
 pnpm sync:commands   # commands.md → content/data/commands.json
-pnpm sync:source     # commit ver/26.3 → content/data/source.json
+pnpm sync:source     # commit ver/26.4.1 → content/data/source.json
 pnpm sync:benchmarks # A/B p99 и lab-стенд из core → content/data/benchmarks.json
 pnpm sync:changelog  # последние коммиты core → content/data/changelog.json
 pnpm terminal:record # перезаписать public/terminal/ с локального бинарника
@@ -282,10 +282,10 @@ flowchart LR
 |---|---|---|
 | `sync-feature-matrix.mjs` | тянет `core/docs/feature-matrix.md`, разбирает таблицы в JSON | последний `content/data/feature-matrix.json` |
 | `sync-docs-meta.mjs` | собирает даты последних изменений MDX | mtime файла |
-| `sync-source.mjs` | `git ls-remote` → commit `ver/26.3` для гейта и блока свежести | последний `content/data/source.json` |
+| `sync-source.mjs` | `git ls-remote` → commit `ver/26.4.1` для гейта и блока свежести | последний `content/data/source.json` |
 | `sync-benchmarks.mjs` | `benchmarks/ab-p99/results.md` и `docs/perf.md` → p99/TPS, lab-таблицы, CPU, память, хранилище | последний `content/data/benchmarks.json` |
 | `sync-releases.mjs` | берёт последний Release, ассеты, размеры, SHA-256 из `digest` или `SHA256SUMS` | последний `content/data/release.json` |
-| `sync-changelog.mjs` | последние 80 коммитов `ver/26.3` через GitHub API | последний `content/data/changelog.json` |
+| `sync-changelog.mjs` | последние 80 коммитов `ver/26.4.1` через GitHub API | последний `content/data/changelog.json` |
 | `generate-images.mjs` | рисует OG-картинки и PWA-иконки | уже готовые файлы в `public/` |
 | `postbuild.mjs` | копирует `404.html`, создаёт `.nojekyll`, публикует `/data/*.json` | — |
 | `check-data.mjs` | проверяет парсер и инварианты фич-матрицы, гейт плагинов и замеры | — |
@@ -410,7 +410,7 @@ Pull request'ы и issue приветствуются.
 
 ## Лицензия
 
-Проект Chunkwake распространяется под [GNU GPL v3](https://github.com/chunkwake/core/blob/ver/26.3/LICENSE).
+Проект Chunkwake распространяется под [GNU GPL v3](https://github.com/chunkwake/core/blob/ver/26.4.1/LICENSE).
 
 Chunkwake — независимый проект. Он не связан с Mojang Studios, Microsoft, PaperMC или Folia и не одобрен ими. Minecraft — товарный знак Mojang Synergies AB.
 
@@ -418,7 +418,7 @@ Chunkwake — независимый проект. Он не связан с Moj
 
 ## English
 
-**chunkwake.github.io** is the static site for **Chunkwake**, a Minecraft Java Edition 26.3 server written in Rust. It contains the public documentation, command reference, operations and observability guides, benchmarks, development status and downloads.
+**chunkwake.github.io** is the static site for **Chunkwake**, a Minecraft Java Edition 26.4.1 server written in Rust. It contains the public documentation, command reference, operations and observability guides, benchmarks, development status and downloads.
 
 - **Stack:** Next.js 16, Fumadocs 16, React 19, TypeScript, Tailwind CSS 4.
 - **Output:** static export, deployed to GitHub Pages through Actions.

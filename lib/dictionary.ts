@@ -158,7 +158,7 @@ const ru: SiteCopy = {
   meta: {
     title: 'Chunkwake — сервер Minecraft на Rust',
     description:
-      'Серверное ядро Minecraft 26.3 на Rust: ванильное поведение и плагины Paper/Folia через paper-api.jar в JVM внутри процесса.',
+      'Серверное ядро Minecraft 26.4.1 на Rust: ванильное поведение и плагины Paper/Folia через paper-api.jar в JVM внутри процесса.',
   },
   nav: {
     docs: 'Документация',
@@ -184,7 +184,7 @@ const ru: SiteCopy = {
     lines: [
       { kind: 'prompt', text: 'chunkwake doctor --dir ./server' },
       { kind: 'ok', text: 'server.properties        ok' },
-      { kind: 'ok', text: 'embedded vanilla data    26.3' },
+      { kind: 'ok', text: 'embedded vanilla data    26.4.1' },
       { kind: 'ok', text: 'port                     25565' },
       { kind: 'ok', text: 'java 25 (plugins)        found' },
       { kind: 'accent', text: 'ready in 34 ms' },
@@ -195,7 +195,7 @@ const ru: SiteCopy = {
   stats: {
     eyebrow: 'Замеры',
     title: 'Запуск, тик и память на одном стенде.',
-    note: 'Ryzen 9 7945HX, release-сборка, сравнение с server.jar 26.3: 20 ботов, разминка 20 с, замер 45 с. Полная методика — в docs/perf.md.',
+    note: 'Ryzen 9 7945HX, release-сборка, сравнение с server.jar 26.4.1: 20 ботов, разминка 20 с, замер 45 с. Полная методика — в docs/perf.md.',
     items: [
       { value: '0.6–0.9', unit: 'с', label: 'Запуск сервера', sub: 'у ванили 6.6–11.4 с' },
       { value: '20', unit: 'TPS', label: '2500 коров', sub: '3.9–5.6 мс MSPT · у ванили 4.4–8.6 TPS' },
@@ -313,7 +313,7 @@ const ru: SiteCopy = {
     file: `name: HelloPlugin
 version: 1.0.0
 main: dev.chunkwake.hello.HelloPlugin
-api-version: "26.3"`,
+api-version: "26.4.1"`,
     note: 'Плагинам нужна Java 25+. Сервер найдёт её по java-path, CHUNKWAKE_JAVA или PATH.',
   },
   architecture: {
@@ -321,7 +321,7 @@ api-version: "26.3"`,
     title: 'Ядро на Rust, плагины в JVM.',
     lead: 'Тик и мир остаются в Rust. JNI-мост передаёт в JVM только события со слушателями и запросы плагинов.',
     tree: `crates/
-├── protocol    пакеты 26.3, NBT, текстовые компоненты
+├── protocol    пакеты 26.4.1, NBT, текстовые компоненты
 ├── net         соединения, игра, команды, события
 ├── worldgen    шум, биомы, поверхности, структуры
 ├── world       чанки, палитры, Anvil, свет
@@ -336,8 +336,8 @@ java/
     footnote: 'Около 170 тыс. строк Rust и 14 тыс. строк Java.',
     nodes: {
       client: {
-        label: 'Клиент 26.3',
-        tip: 'Подключается по протоколу 26.3. Status, login, configuration и play — на Rust.',
+        label: 'Клиент 26.4.1',
+        tip: 'Подключается по протоколу 26.4.1. Status, login, configuration и play — на Rust.',
       },
       net: {
         label: 'net · tokio',
@@ -386,7 +386,7 @@ java/
     download: 'Страница загрузки',
   },
   footer: {
-    tagline: 'Сервер Minecraft Java Edition 26.3 на Rust. Плагины Paper и Folia работают через paper-api.jar.',
+    tagline: 'Сервер Minecraft Java Edition 26.4.1 на Rust. Плагины Paper и Folia работают через paper-api.jar.',
     project: 'Проект',
     docs: 'Документация',
     legal: 'Лицензия',
@@ -449,7 +449,7 @@ const en: SiteCopy = {
   meta: {
     title: 'Chunkwake — a Minecraft server in Rust',
     description:
-      'A Minecraft 26.3 server core written in Rust: vanilla behaviour and Paper/Folia plugins through paper-api.jar in an in-process JVM.',
+      'A Minecraft 26.4.1 server core written in Rust: vanilla behaviour and Paper/Folia plugins through paper-api.jar in an in-process JVM.',
   },
   nav: {
     docs: 'Documentation',
@@ -475,7 +475,7 @@ const en: SiteCopy = {
     lines: [
       { kind: 'prompt', text: 'chunkwake doctor --dir ./server' },
       { kind: 'ok', text: 'server.properties        ok' },
-      { kind: 'ok', text: 'embedded vanilla data    26.3' },
+      { kind: 'ok', text: 'embedded vanilla data    26.4.1' },
       { kind: 'ok', text: 'port                     25565' },
       { kind: 'ok', text: 'java 25 (plugins)        found' },
       { kind: 'accent', text: 'ready in 34 ms' },
@@ -486,7 +486,7 @@ const en: SiteCopy = {
   stats: {
     eyebrow: 'Benchmarks',
     title: 'Startup, tick and memory on one bench.',
-    note: 'Ryzen 9 7945HX, release build, compared with server.jar 26.3: 20 bots, 20 s warmup, 45 s measurement. Full method in docs/perf.md.',
+    note: 'Ryzen 9 7945HX, release build, compared with server.jar 26.4.1: 20 bots, 20 s warmup, 45 s measurement. Full method in docs/perf.md.',
     items: [
       { value: '0.6–0.9', unit: 's', label: 'Server startup', sub: 'vanilla takes 6.6–11.4 s' },
       { value: '20', unit: 'TPS', label: '2500 cows', sub: '3.9–5.6 ms MSPT · vanilla 4.4–8.6 TPS' },
@@ -604,7 +604,7 @@ const en: SiteCopy = {
     file: `name: HelloPlugin
 version: 1.0.0
 main: dev.chunkwake.hello.HelloPlugin
-api-version: "26.3"`,
+api-version: "26.4.1"`,
     note: 'Plugins need Java 25+. The server finds it via java-path, CHUNKWAKE_JAVA or PATH.',
   },
   architecture: {
@@ -612,7 +612,7 @@ api-version: "26.3"`,
     title: 'A Rust core with plugins in the JVM.',
     lead: 'The tick and the world stay in Rust. Only events with listeners and plugin requests cross the JNI bridge into the JVM.',
     tree: `crates/
-├── protocol    packets 26.3, NBT, text components
+├── protocol    packets 26.4.1, NBT, text components
 ├── net         connections, game, commands, events
 ├── worldgen    noise, biomes, surfaces, structures
 ├── world       chunks, palettes, Anvil, light
@@ -627,8 +627,8 @@ java/
     footnote: 'About 170k lines of Rust and 14k lines of Java.',
     nodes: {
       client: {
-        label: 'Client 26.3',
-        tip: 'Connects over the 26.3 protocol. Status, login, configuration and play run in Rust.',
+        label: 'Client 26.4.1',
+        tip: 'Connects over the 26.4.1 protocol. Status, login, configuration and play run in Rust.',
       },
       net: {
         label: 'net · tokio',
@@ -677,7 +677,7 @@ java/
     download: 'Download page',
   },
   footer: {
-    tagline: 'A Minecraft Java Edition 26.3 server in Rust. Paper and Folia plugins run through paper-api.jar.',
+    tagline: 'A Minecraft Java Edition 26.4.1 server in Rust. Paper and Folia plugins run through paper-api.jar.',
     project: 'Project',
     docs: 'Documentation',
     legal: 'License',

@@ -30,7 +30,7 @@ const ui = {
     eyebrow: 'Замеры',
     title: 'Chunkwake и ваниль на одном стенде.',
     lead: 'Одинаковый мир, боты и сценарии на обоих серверах. Переключайте замеры и смотрите, где появляется разница.',
-    vanilla: 'Ваниль 26.3',
+    vanilla: 'Ваниль 26.4.1',
     chunkwake: 'Chunkwake',
     method: (v: { cpu: string; build: string; bots: number; view: string; warmup: number; duration: number; rounds: number; windowSec: number }) =>
       `${v.cpu}, ${v.build}: лабораторный стенд на ${v.bots} ботах (обзор ${v.view}, разминка ${v.warmup} с, замер ${v.duration} с) и A/B p99 на 1000 коровах (${v.rounds} раундов по ${v.windowSec} с).`,
@@ -43,7 +43,7 @@ const ui = {
     eyebrow: 'Benchmarks',
     title: 'Chunkwake and vanilla on one bench.',
     lead: 'The same world, bots and scenarios on both servers. Switch metrics to see where the difference appears.',
-    vanilla: 'Vanilla 26.3',
+    vanilla: 'Vanilla 26.4.1',
     chunkwake: 'Chunkwake',
     method: (v: { cpu: string; build: string; bots: number; view: string; warmup: number; duration: number; rounds: number; windowSec: number }) =>
       `${v.cpu}, ${v.build}: the ${v.bots}-bot lab bench (view ${v.view}, ${v.warmup} s warmup, ${v.duration} s measurement) and the 1000-cow A/B p99 run (${v.rounds} rounds, ${v.windowSec} s windows).`,

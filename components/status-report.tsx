@@ -217,7 +217,7 @@ export function StatusReport({ lang }: { lang: string }) {
           {t.sourceText} {featureMatrix.fetchedAt.slice(0, 10)} <ArrowUpRight size={12} aria-hidden="true" />
         </a>
         <a
-          href="https://github.com/chunkwake/core/blob/ver/26.3/docs/milestones.md"
+          href="https://github.com/chunkwake/core/blob/ver/26.4.1/docs/milestones.md"
           target="_blank"
           rel="noreferrer"
         >
